@@ -1,0 +1,158 @@
+"use client";
+
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { GraduationCap, BookOpen, Users, ShieldCheck, Sparkle, Compass, Target } from "lucide-react";
+import Link from "next/link";
+
+export default function WhyChooseUs() {
+  const bottomFeatures = [
+    {
+      icon: <BookOpen className="w-4 h-4 text-[#101827]" />,
+      title: "SUSTAINABLE FARMING",
+      desc: "Bio-inputs, soil testing & organic conditioners for higher crop productivity."
+    },
+    {
+      icon: <ShieldCheck className="w-4 h-4 text-[#101827]" />,
+      title: "CONSULTANCY & DPRs",
+      desc: "Detailed DPR reports & project advisory for 20+ NGOs, FPOs & SHGs."
+    },
+    {
+      icon: <GraduationCap className="w-4 h-4 text-[#101827]" />,
+      title: "SKILL & TRAINING",
+      desc: "570+ students & 2,000+ farmers trained through AQUATIC AgriX."
+    },
+    {
+      icon: <Users className="w-4 h-4 text-[#101827]" />,
+      title: "WOMEN ENTERPRISES",
+      desc: "Empowering rural women through Mahima ALF food processing & livelihoods."
+    }
+  ];
+
+  return (
+    <section id="about" className="relative w-full py-16 lg:py-24 px-2 lg:px-3 bg-background overflow-hidden uppercase font-heading">
+      
+      {/* Top Section: Story + Image */}
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center mb-16 lg:mb-20">
+        
+        {/* Left: Content */}
+        <div className="flex flex-col items-start space-y-8">
+           <div className="flex items-center gap-2">
+              <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50">ABOUT US</span>
+           </div>
+           
+           <motion.h2 
+             initial={{ opacity: 0, y: 20 }}
+             whileInView={{ opacity: 1, y: 0 }}
+             viewport={{ once: true }}
+             className="text-4xl lg:text-7xl font-black tracking-tighter text-foreground leading-[0.9]"
+           >
+             ABOUT <br />
+             <span className="text-[#87CEFA] italic font-light lowercase">aquatic </span>NATURE
+           </motion.h2>
+
+           <motion.p 
+             initial={{ opacity: 0, y: 20 }}
+             whileInView={{ opacity: 1, y: 0 }}
+             viewport={{ once: true }}
+             transition={{ delay: 0.1 }}
+             className="text-sm lg:text-base text-foreground/80 max-w-xl leading-relaxed font-bold normal-case"
+           >
+             AQUATIC Nature Private Limited is an integrated rural and agricultural development platform headquartered in Bhopal, Madhya Pradesh. Established in 2023, we provide multi-vertical solutions in sustainable agriculture, aquaculture, bio-inputs, women-led food processing, and rural financial inclusion. Our goal is to empower local communities and assist government & NGO initiatives through evidence-based planning, DPR preparation, and ground-level execution across 49+ districts.
+           </motion.p>
+
+           {/* Vision & Mission Line Accents */}
+           <motion.div
+             initial={{ opacity: 0, y: 20 }}
+             whileInView={{ opacity: 1, y: 0 }}
+             viewport={{ once: true }}
+             transition={{ delay: 0.15 }}
+             className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full pt-4 border-t border-foreground/10 normal-case"
+           >
+             <div className="space-y-1.5 border-l-2 border-[#87CEFA] pl-4">
+                <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#87CEFA] uppercase tracking-wider">
+                  <Compass className="w-3.5 h-3.5 text-[#87CEFA]" />
+                  <span>OUR VISION</span>
+                </div>
+                <p className="text-xs text-foreground/70 leading-relaxed font-medium">
+                  To be a trusted partner in sustainable agriculture, aquaculture & rural development via evidence-based planning.
+                </p>
+             </div>
+
+             <div className="space-y-1.5 border-l-2 border-[#A8D0A6] pl-4">
+                <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-foreground/70 uppercase tracking-wider">
+                  <Target className="w-3.5 h-3.5 text-[#101827] bg-[#A8D0A6] rounded-full p-0.5" />
+                  <span>OUR MISSION</span>
+                </div>
+                <p className="text-xs text-foreground/70 leading-relaxed font-medium">
+                  Empowering farmers, women & youth while supporting government initiatives through sustainable ground execution.
+                </p>
+             </div>
+           </motion.div>
+
+           <Link href="#ecosystem">
+             <motion.button 
+               initial={{ opacity: 0, y: 20 }}
+               whileInView={{ opacity: 1, y: 0 }}
+               viewport={{ once: true }}
+               transition={{ delay: 0.2 }}
+               className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] text-[10px] font-black tracking-widest px-10 py-4 rounded-full hover:scale-105 transition-transform shadow-xl shadow-[#A8D0A6]/20"
+             >
+               EXPLORE OUR ECOSYSTEM
+             </motion.button>
+           </Link>
+        </div>
+
+        {/* Right: Image */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="relative w-full aspect-[4/3.5] rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl border border-foreground/10"
+        >
+           <Image 
+             src="/images/iqra_teacher_student_interaction.png" 
+             alt="AQUATIC Nature About Us"
+             fill
+             className="object-cover"
+             priority
+           />
+        </motion.div>
+      </div>
+
+      {/* Decorative Divider (Exact match to original screenshot) */}
+      <div className="max-w-[1400px] mx-auto mb-12">
+         <div className="w-full h-px bg-foreground/5 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-1/4 h-full bg-[#A8D0A6]" />
+         </div>
+      </div>
+
+      {/* Bottom Section: Original 4-Column Feature Strip (Exact match to screenshot) */}
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        {bottomFeatures.map((f, i) => (
+          <motion.div 
+            key={i}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1 }}
+            className="flex flex-col space-y-3"
+          >
+            <div className="flex items-center gap-3">
+               <div className="w-8 h-8 rounded-lg bg-[#A8D0A6] flex items-center justify-center shadow-sm">
+                  {f.icon}
+               </div>
+               <h3 className="text-xs sm:text-sm font-black tracking-tight text-foreground">{f.title}</h3>
+            </div>
+            <p className="text-[11px] text-foreground/60 leading-relaxed font-bold normal-case">
+              {f.desc}
+            </p>
+          </motion.div>
+        ))}
+      </div>
+
+    </section>
+  );
+}
