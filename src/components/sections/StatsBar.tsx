@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, Sparkle } from "lucide-react";
 import Link from "next/link";
 
 const stats = [
@@ -35,6 +35,10 @@ export default function StatsBar() {
         {/* ── Branded Header (Exact original design layout from screenshot) ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 px-2 relative z-30">
           <div className="max-w-[600px]">
+            <div className="flex items-center gap-2 mb-2">
+              <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">COMPANY ACHIEVEMENTS</span>
+            </div>
             <h2 className="text-3xl lg:text-5xl font-extrabold text-foreground tracking-tighter leading-tight mb-4 normal-case">
               We only deliver excellence.
             </h2>
@@ -85,11 +89,11 @@ export default function StatsBar() {
             initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative w-full rounded-[2.5rem] lg:rounded-[3.5rem] overflow-hidden shadow-2xl bg-foreground/[0.02] flex flex-col border-[3px] border-[#E4F1D6]"
+            className="relative w-full rounded-[15px] overflow-hidden shadow-2xl bg-foreground/[0.02] flex flex-col border-[3px] border-[#E4F1D6]"
           >
             <div className="relative w-full aspect-video md:aspect-[21/7] overflow-hidden group cursor-pointer">
               <video
-                src="/images/1343-145690744.mp4"
+                src="/hero-fish.mp4"
                 autoPlay loop muted playsInline
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 grayscale-[0.2] group-hover:grayscale-0"
               />

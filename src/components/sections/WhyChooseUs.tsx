@@ -1,11 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { GraduationCap, BookOpen, Users, ShieldCheck, Sparkle, Compass, Target } from "lucide-react";
+import { GraduationCap, BookOpen, Users, ShieldCheck, Sparkle, Compass, Target, ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 
 export default function WhyChooseUs() {
+  const [showFullVision, setShowFullVision] = useState(false);
+  const [showFullMission, setShowFullMission] = useState(false);
+
   const bottomFeatures = [
     {
       icon: <BookOpen className="w-4 h-4 text-[#101827]" />,
@@ -30,10 +34,10 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section id="about" className="relative w-full py-16 lg:py-24 px-2 lg:px-3 bg-background overflow-hidden uppercase font-heading">
+    <section id="about" className="relative w-full py-16 lg:py-24 px-2 bg-background overflow-hidden uppercase font-heading">
       
       {/* Top Section: Story + Image */}
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center mb-16 lg:mb-20">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center mb-16 lg:mb-20">
         
         {/* Left: Content */}
         <div className="flex flex-col items-start space-y-8">
@@ -62,7 +66,7 @@ export default function WhyChooseUs() {
              AQUATIC Nature Private Limited is an integrated rural and agricultural development platform headquartered in Bhopal, Madhya Pradesh. Established in 2023, we provide multi-vertical solutions in sustainable agriculture, aquaculture, bio-inputs, women-led food processing, and rural financial inclusion. Our goal is to empower local communities and assist government & NGO initiatives through evidence-based planning, DPR preparation, and ground-level execution across 49+ districts.
            </motion.p>
 
-           {/* Vision & Mission Line Accents */}
+           {/* Vision & Mission Line Accents with Read More Toggle */}
            <motion.div
              initial={{ opacity: 0, y: 20 }}
              whileInView={{ opacity: 1, y: 0 }}
@@ -70,25 +74,43 @@ export default function WhyChooseUs() {
              transition={{ delay: 0.15 }}
              className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full pt-4 border-t border-foreground/10 normal-case"
            >
-             <div className="space-y-1.5 border-l-2 border-[#87CEFA] pl-4">
-                <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#87CEFA] uppercase tracking-wider">
-                  <Compass className="w-3.5 h-3.5 text-[#87CEFA]" />
-                  <span>OUR VISION</span>
-                </div>
-                <p className="text-xs text-foreground/70 leading-relaxed font-medium">
-                  To be a trusted partner in sustainable agriculture, aquaculture & rural development via evidence-based planning.
-                </p>
-             </div>
+              <div className="space-y-2 border-l-2 border-[#A8D0A6] pl-4">
+                 <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#A8D0A6] uppercase tracking-wider">
+                   <Compass className="w-3.5 h-3.5 text-[#A8D0A6]" />
+                   <span>OUR VISION</span>
+                 </div>
+                 <p className="text-xs text-foreground/80 leading-relaxed font-medium">
+                   {showFullVision
+                     ? "Our goal is to establish ourselves as a reliable partner in the implementation and dissemination of knowledge pertaining to sustainable agriculture, aquaculture, and rural development. We aim to achieve this by providing comprehensive solutions, empowering local communities, and assisting government initiatives through professional impact assessments, monitoring, and evidence-based planning."
+                     : "To be a trusted partner in sustainable agriculture, aquaculture & rural development via evidence-based planning."
+                   }
+                 </p>
+                 <button
+                   onClick={() => setShowFullVision(!showFullVision)}
+                   className="inline-flex items-center gap-1 text-[11px] font-mono font-black text-[#87CEFA] hover:underline uppercase tracking-wider pt-0.5"
+                 >
+                   {showFullVision ? "Read Less ↑" : "Read More →"}
+                 </button>
+              </div>
 
-             <div className="space-y-1.5 border-l-2 border-[#A8D0A6] pl-4">
-                <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-foreground/70 uppercase tracking-wider">
-                  <Target className="w-3.5 h-3.5 text-[#101827] bg-[#A8D0A6] rounded-full p-0.5" />
-                  <span>OUR MISSION</span>
-                </div>
-                <p className="text-xs text-foreground/70 leading-relaxed font-medium">
-                  Empowering farmers, women & youth while supporting government initiatives through sustainable ground execution.
-                </p>
-             </div>
+              <div className="space-y-2 border-l-2 border-[#A8D0A6] pl-4">
+                 <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-foreground/90 uppercase tracking-wider">
+                   <Target className="w-3.5 h-3.5 text-[#101827] bg-[#A8D0A6] rounded-full p-0.5" />
+                   <span>OUR MISSION</span>
+                 </div>
+                 <p className="text-xs text-foreground/80 leading-relaxed font-medium">
+                   {showFullMission
+                     ? "To provide comprehensive solutions in agriculture, aquaculture, and rural development while empowering farmers, women, and youth, and assisting government initiatives through professional impact assessment, monitoring, and sustainable implementation."
+                     : "Empowering farmers, women & youth while supporting government initiatives through sustainable ground execution."
+                   }
+                 </p>
+                 <button
+                   onClick={() => setShowFullMission(!showFullMission)}
+                   className="inline-flex items-center gap-1 text-[11px] font-mono font-black text-[#87CEFA] hover:underline uppercase tracking-wider pt-0.5"
+                 >
+                   {showFullMission ? "Read Less ↑" : "Read More →"}
+                 </button>
+              </div>
            </motion.div>
 
            <Link href="#ecosystem">
@@ -110,10 +132,10 @@ export default function WhyChooseUs() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative w-full aspect-[4/3.5] rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl border border-foreground/10"
+          className="relative w-full aspect-[4/3.5] rounded-[15px] overflow-hidden shadow-2xl border border-foreground/10"
         >
            <Image 
-             src="/images/iqra_teacher_student_interaction.png" 
+             src="/images/eco_agrix.png" 
              alt="AQUATIC Nature About Us"
              fill
              className="object-cover"

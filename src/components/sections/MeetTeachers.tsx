@@ -1,43 +1,121 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sparkle } from "lucide-react";
 
 const teamMembers = [
   {
-    name: "DR. ANIL SHARMA",
-    role: "DIRECTOR & FOUNDER",
-    image: "/images/iqra_principal_portrait.png"
+    name: "DR. ANKIT R. UPADHYAY",
+    role: "CHAIRMAN",
+    roleDetail: "AQUATIC Nature Private Limited",
+    image: "/images/Dr._Ankit_R_Upadhyay_team.jpeg",
+    objectPosition: "50% 5%",
+    bio: "As the Chairman of AQUATIC Nature Private Limited, Dr. Ankit R. Upadhyay provides strategic leadership to advance the Company's mission of sustainable development, environmental conservation, and rural transformation. With over 5 years of professional experience in rural development and sustainability planning, he guides the organization in delivering innovative solutions across agriculture, aquaculture, environmental management, and community development. He is also a motivational speaker who inspires youth, entrepreneurs, and communities to build a more sustainable and prosperous future.",
+    qualification: "Ph.D. in Environmental Science"
   },
   {
-    name: "MRS. SARAH KHAN",
-    role: "AQUACONS CONSULTANCY LEAD",
-    image: "/images/iqra_teacher_math_portrait.jpg"
+    name: "MR. SUDHEER KOL",
+    role: "MANAGING DIRECTOR (MD)",
+    roleDetail: "AQUATIC Nature Private Limited",
+    image: "/images/Mr._Sudheer_Kol.jpeg",
+    bio: "As the Managing Director of AQUATIC Nature Private Limited, Mr. Sudheer Kol leads the Company's operations, business development, and technical initiatives in aquaculture and allied sectors. Holding a Master of Fisheries Science (Aquaculture), he brings strong technical expertise and practical experience in sustainable aquaculture, fisheries management, and value chain development. His leadership is focused on promoting innovation, enhancing productivity, and creating sustainable livelihood opportunities for farming communities.",
+    qualification: "Master of Fisheries Science (Aquaculture)"
   },
   {
-    name: "MR. DAVID AHMED",
-    role: "AQUATIC AGRIX TRAINING HEAD",
-    image: "/images/iqra_teacher_math_portrait1.jpg"
+    name: "MISS RAMAN DEEP KAUR",
+    role: "EXECUTIVE DIRECTOR (ED) & CEO",
+    roleDetail: "AQUATIC Nature Private Limited",
+    image: "/images/Miss_Raman_Deep_Kaur.jpeg",
+    bio: "Miss Raman Deep Kaur serves as the Executive Director (ED) and Chief Executive Officer (CEO) of AQUATIC Nature Private Limited. With over 8 years of experience in Rural Development, Women Entrepreneurship, and Community Empowerment, she leads the Company's strategic initiatives focused on sustainable livelihoods, skill development, women-led enterprises, and social impact. Her visionary leadership drives innovation, inclusive growth, and long-term development through collaborative partnerships and community-based solutions.",
+    qualification: "Rural Development & Women Entrepreneurship"
   },
   {
-    name: "MS. EMILY SINGH",
-    role: "MAHIMA ALF FOOD UNIT LEAD",
-    image: "/images/iqra_teacher_math_portrait2.jpg"
+    name: "SHRI YASHWARDAN SINGH",
+    role: "PROJECT MANAGER",
+    roleDetail: "AQUATIC Nature Private Limited",
+    image: "/images/Shri_Yashwardan_Singh.jpeg",
+    bio: "Shri Yashwardan Singh serves as Project Manager at AQUATIC Nature Private Limited, bringing over 8 years of professional experience in agriculture, rural development, and government project implementation. As an Agriculture Expert, he has successfully managed and executed various Central Government schemes across Uttar Pradesh, Madhya Pradesh, Jharkhand, and Chhattisgarh. His expertise includes project planning, field implementation, stakeholder coordination, capacity building, and sustainable agricultural development, contributing to impactful rural transformation initiatives.",
+    qualification: "Agriculture Expert & Government Project Specialist"
   }
 ];
 
+function TeamCard({ member, index }: { member: typeof teamMembers[0]; index: number }) {
+  const [showBio, setShowBio] = useState(false);
+
+  return (
+    <motion.div
+      key={index}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ delay: index * 0.1, duration: 0.5 }}
+      className="flex flex-col group cursor-pointer"
+    >
+      {/* Portrait */}
+      <div className="relative aspect-[4/5] rounded-[15px] overflow-hidden mb-4 bg-accent border border-foreground/5 group-hover:shadow-2xl transition-shadow duration-500">
+        <Image
+          src={member.image}
+          alt={member.name}
+          fill
+          priority={index === 0}
+          sizes="(max-width: 768px) 50vw, 25vw"
+          style={{ objectPosition: (member as typeof teamMembers[0] & { objectPosition?: string }).objectPosition ?? "center top" }}
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      </div>
+
+      {/* Name & Role */}
+      <div className="space-y-1">
+        <h3 className="text-sm md:text-lg lg:text-2xl font-black tracking-tighter text-foreground leading-none">
+          {member.name}
+        </h3>
+        <p className="text-[7px] sm:text-[9px] lg:text-xs font-black tracking-[0.2em] text-foreground/40 uppercase mt-1">
+          {member.role}
+        </p>
+        <p className="text-[7px] sm:text-[8px] lg:text-[10px] font-bold tracking-wider text-[#A8D0A6]/80 uppercase">
+          {member.qualification}
+        </p>
+      </div>
+
+      {/* Read Bio Toggle */}
+      <button
+        onClick={() => setShowBio(!showBio)}
+        className="mt-2 inline-flex items-center gap-1 text-[10px] font-mono font-bold text-foreground/50 hover:text-[#A8D0A6] uppercase tracking-wider transition-colors w-fit"
+      >
+        {showBio ? "Hide Bio ↑" : "Read Bio →"}
+      </button>
+
+      {/* Expandable Bio */}
+      <AnimatePresence>
+        {showBio && (
+          <motion.p
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="overflow-hidden text-[10px] sm:text-xs text-foreground/70 leading-relaxed font-medium mt-2 pt-2 border-t border-foreground/10"
+          >
+            {member.bio}
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
 export default function MeetTeachers() {
   return (
-    <section id="team" className="relative w-full py-16 lg:py-24 px-2 lg:px-3 bg-background border-t border-foreground/5 overflow-hidden font-heading">
+    <section id="team" className="relative w-full py-16 lg:py-24 px-2 bg-background border-t border-foreground/5 overflow-hidden font-heading">
       <div className="max-w-[1400px] mx-auto">
         
-        {/* ── Branded Header (Exact match to user's screenshot layout & typography) ── */}
+        {/* ── Branded Header ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 lg:mb-20">
           <div className="flex flex-col items-start space-y-4 lg:space-y-6">
              <div className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-foreground/40 fill-foreground/10" />
-                <span className="text-[9px] sm:text-xs font-black tracking-[0.4em] text-foreground/40 uppercase">OUR TEAM</span>
+                <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+                <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">OUR TEAM</span>
              </div>
              
              <motion.h2 
@@ -46,8 +124,8 @@ export default function MeetTeachers() {
                viewport={{ once: true }}
                className="text-4xl lg:text-7xl font-black tracking-tighter text-foreground leading-[0.9] uppercase"
              >
-               MEET YOUR <br />
-               <span className="text-secondary italic font-light lowercase">dedicated </span>EXPERTS
+               MEET OUR <br />
+               <span className="text-[#87CEFA] italic font-light lowercase">experienced </span>EXPERTS
              </motion.h2>
           </div>
           
@@ -56,45 +134,18 @@ export default function MeetTeachers() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="relative lg:pb-4 border-l-4 border-secondary pl-6"
+            className="relative lg:pb-4 border-l-2 border-[#A8D0A6] pl-4 max-w-md"
           >
-             <p className="max-w-[450px] text-xs lg:text-base text-foreground/50 leading-relaxed font-bold normal-case italic">
-               &ldquo;At AQUATIC Nature, every vertical is led by domain experts who combine professional knowledge with ground execution.&rdquo;
+             <p className="text-xs lg:text-sm text-foreground/80 leading-relaxed font-light italic">
+               &ldquo;Our team of experienced leaders and specialists guide every vertical to deliver real ground impact across all districts.&rdquo;
              </p>
           </motion.div>
         </div>
 
-        {/* ── Minimalist Portrait Grid (Exact match to screenshot card structure) ── */}
+        {/* ── Portrait Grid ── */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-           {teamMembers.map((member, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.1 }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="flex flex-col group cursor-pointer"
-            >
-              <div className="relative aspect-[4/5] rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden mb-4 bg-accent border border-foreground/5 group-hover:shadow-2xl transition-shadow duration-500">
-                <Image 
-                  src={member.image} 
-                  alt={member.name} 
-                  fill 
-                  priority={i === 0}
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-sm md:text-lg lg:text-2xl font-black tracking-tighter text-foreground leading-none">
-                  {member.name}
-                </h3>
-                <p className="text-[7px] sm:text-[9px] lg:text-xs font-black tracking-[0.2em] text-foreground/40 uppercase mt-1">
-                  {member.role}
-                </p>
-              </div>
-            </motion.div>
+          {teamMembers.map((member, i) => (
+            <TeamCard key={i} member={member} index={i} />
           ))}
         </div>
 

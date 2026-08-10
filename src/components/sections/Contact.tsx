@@ -10,7 +10,9 @@ import {
   User, 
   Building2,
   ExternalLink,
-  MessageCircle
+  MessageCircle,
+  Sparkles,
+  ChevronDown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -21,147 +23,203 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-20 lg:py-28 bg-background relative overflow-hidden font-heading border-t border-foreground/5">
-      <div className="container mx-auto px-4 max-w-[1400px]">
+      <div className="container mx-auto px-2 max-w-[1400px] space-y-12">
         
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
+        {/* ── TOP SECTION HEADER BAR: ALL CONTACT DETAILS & BUTTONS ── */}
+        <div className="space-y-8 pb-8 border-b border-foreground/10">
           
-          {/* Left: Contact Info */}
-          <div className="lg:w-5/12 space-y-8">
-            <div className="space-y-4">
-              <span className="text-xs font-mono font-extrabold tracking-[0.25em] text-foreground/50 uppercase">CONTACT US & HEADQUARTERS</span>
+          {/* Header Title & Subtext */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-[#A8D0A6]" />
+                <span className="text-[10px] sm:text-xs font-black tracking-[0.3em] text-foreground/50 uppercase">CONTACT US & HEADQUARTERS</span>
+              </div>
+
               <motion.h2 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-3xl lg:text-5xl font-black tracking-tight text-foreground leading-tight"
               >
-                Get in Touch With <br />
-                <span className="text-[#87CEFA] italic font-light">AQUATIC Nature</span>
+                Get in Touch With <span className="text-[#87CEFA] italic font-light">AQUATIC Nature</span>
               </motion.h2>
-              <p className="text-foreground/70 font-medium text-xs sm:text-sm leading-relaxed max-w-md">
+
+              <p className="text-foreground/80 font-medium text-xs sm:text-sm leading-relaxed">
                 Have questions about our verticals, DPR consultancy, bio-inputs, aquaculture services, or food processing unit? We are here to help.
               </p>
             </div>
 
-            <div className="space-y-6">
-              <ContactDetail 
-                icon={<MapPin className="w-5 h-5 text-[#101827]" />} 
-                title="Office Address" 
-                detail="Tyagi Bhawan 4-A Ashoka Garden, Near Axis Bank Raisen Road, Bhopal Madhya Pradesh 462023" 
-              />
-              <ContactDetail 
-                icon={<Phone className="w-5 h-5 text-[#101827]" />} 
-                title="Phone Number" 
-                detail="0755-4481984" 
-              />
-              <ContactDetail 
-                icon={<Mail className="w-5 h-5 text-[#101827]" />} 
-                title="Email Address" 
-                detail="support@aquaticnature.in" 
-              />
-            </div>
-
-            {/* Google Map & WhatsApp Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Direct Action Pill Buttons */}
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href="https://maps.app.goo.gl/zAwKh7yAbi4tcuKDA"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-all border border-slate-700 shadow-md"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-background font-black text-xs hover:opacity-90 transition-all shadow-md uppercase tracking-wider"
               >
-                <MapPin className="w-3.5 h-3.5 text-[#87CEFA]" /> Google Map Location <ExternalLink className="w-3 h-3 text-slate-400" />
+                <MapPin className="w-4 h-4 text-[#87CEFA]" /> Google Map Location <ExternalLink className="w-3.5 h-3.5 opacity-60" />
               </a>
 
               <a
                 href="https://wa.me/9107554481984"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#A8D0A6] text-[#101827] font-bold text-xs hover:bg-[#96c494] transition-all shadow-md"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#A8D0A6] text-[#101827] font-black text-xs hover:bg-[#96c494] transition-all shadow-md uppercase tracking-wider"
               >
-                <MessageCircle className="w-3.5 h-3.5" /> WhatsApp Support
+                <MessageCircle className="w-4 h-4 fill-[#101827]" /> WhatsApp Support
               </a>
             </div>
           </div>
 
-          {/* Right: Form */}
-          <div className="lg:w-7/12">
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="bg-card border border-foreground/10 rounded-[2.5rem] p-6 sm:p-10 relative overflow-hidden shadow-xl"
-            >
-              {/* Form Tabs */}
-              <div className="flex items-center p-1 bg-foreground/5 rounded-full mb-8 w-fit">
-                <button 
-                  onClick={() => setActiveForm("enquiry")}
-                  className={`px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all ${activeForm === "enquiry" ? "bg-[#A8D0A6] text-[#101827] shadow-md" : "text-foreground/60 hover:text-foreground"}`}
-                >
-                  General Enquiry
-                </button>
-                <button 
-                  onClick={() => setActiveForm("project")}
-                  className={`px-6 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all ${activeForm === "project" ? "bg-[#A8D0A6] text-[#101827] shadow-md" : "text-foreground/60 hover:text-foreground"}`}
-                >
-                  Project / Partnership Proposal
-                </button>
+          {/* 3 Contact Details Grid across Header */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+            
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shrink-0 text-[#101827] dark:text-[#A8D0A6]">
+                <MapPin className="w-5 h-5" />
               </div>
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Office Address</span>
+                <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
+                  Tyagi Bhawan 4-A Ashoka Garden, Near Axis Bank Raisen Road, Bhopal MP 462023
+                </p>
+              </div>
+            </div>
 
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeForm}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {activeForm === "enquiry" ? <EnquiryForm /> : <ProjectForm />}
-                </motion.div>
-              </AnimatePresence>
-            </motion.div>
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-full bg-[#87CEFA]/20 border border-[#87CEFA]/40 flex items-center justify-center shrink-0 text-[#87CEFA]">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Phone Number</span>
+                <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
+                  0755-4481984
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <div className="w-10 h-10 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shrink-0 text-[#101827] dark:text-[#A8D0A6]">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Email Address</span>
+                <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
+                  support@aquaticnature.in
+                </p>
+              </div>
+            </div>
+
           </div>
 
         </div>
+
+
+        {/* ── MAIN 2-COLUMN GRID: GOOGLE MAP ON LEFT, FORM ON RIGHT ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          
+          {/* Left Side (6 Cols): Interactive Google Map */}
+          <div className="lg:col-span-6 w-full min-h-[420px] lg:min-h-[500px] rounded-[15px] overflow-hidden border border-foreground/15 relative">
+             <iframe
+               title="AQUATIC Nature Bhopal Headquarters Map"
+               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3665.4199925206775!2d77.4418!3d23.2458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c42738a1a361b%3A0x8e8749a21dbbc5f1!2sAshoka%20Garden%2C%20Bhopal%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+               className="w-full h-full min-h-[420px] lg:min-h-[500px] border-0"
+               allowFullScreen
+               loading="lazy"
+               referrerPolicy="no-referrer-when-downgrade"
+             />
+             <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-md border border-foreground/15 px-4 py-2 rounded-full pointer-events-none flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#87CEFA]" />
+                <span className="text-xs font-mono font-bold text-foreground">Bhopal Headquarters Map</span>
+             </div>
+          </div>
+
+          {/* Right Side (6 Cols): Interactive Form */}
+          <div className="lg:col-span-6 w-full space-y-6 flex flex-col justify-center">
+            
+            {/* Form Mode Selector Tabs */}
+            <div className="flex items-center p-1 bg-foreground/5 border border-foreground/10 rounded-full w-fit">
+              <button 
+                onClick={() => setActiveForm("enquiry")}
+                className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "enquiry" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
+              >
+                General Enquiry
+              </button>
+              <button 
+                onClick={() => setActiveForm("project")}
+                className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "project" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
+              >
+                Project / Partnership Proposal
+              </button>
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeForm}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+              >
+                {activeForm === "enquiry" ? <EnquiryForm /> : <ProjectForm />}
+              </motion.div>
+            </AnimatePresence>
+
+          </div>
+
+        </div>
+
       </div>
     </section>
   );
 }
 
-function ContactDetail({ icon, title, detail }: { icon: React.ReactNode, title: string, detail: string }) {
-  return (
-    <div className="flex items-start gap-4 group">
-      <div className="w-10 h-10 rounded-2xl bg-[#A8D0A6] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
-        {icon}
-      </div>
-      <div>
-        <h4 className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">{title}</h4>
-        <p className="text-xs sm:text-sm font-bold text-foreground leading-snug mt-0.5">{detail}</p>
-      </div>
-    </div>
-  );
-}
-
 function EnquiryForm() {
   return (
-    <form className="space-y-4">
+    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Full Name" icon={<User className="w-4 h-4 text-foreground/60" />} />
-        <Input placeholder="Email Address" icon={<Mail className="w-4 h-4 text-foreground/60" />} />
+        <Input placeholder="Full Name" icon={<User className="w-4 h-4 text-foreground/50" />} />
+        <Input placeholder="Email Address" type="email" icon={<Mail className="w-4 h-4 text-foreground/50" />} />
       </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Phone / WhatsApp Number" icon={<Phone className="w-4 h-4 text-foreground/60" />} />
-        <Input placeholder="City / District" icon={<MapPin className="w-4 h-4 text-foreground/60" />} />
+        <Input placeholder="Phone / WhatsApp Number" type="tel" icon={<Phone className="w-4 h-4 text-foreground/50" />} />
+        <Input placeholder="City / District" icon={<MapPin className="w-4 h-4 text-foreground/50" />} />
       </div>
-      <Input placeholder="Subject (Vertical of Interest)" icon={<Building2 className="w-4 h-4 text-foreground/60" />} />
+
+      {/* Subject Dropdown */}
+      <div className="relative group">
+        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 pointer-events-none">
+          <Building2 className="w-4 h-4" />
+        </div>
+        <select 
+          className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer"
+          defaultValue=""
+        >
+          <option value="" disabled>Subject (Vertical of Interest)</option>
+          <option value="aquacons">AQUACONS (Consultancy & DPR Planning)</option>
+          <option value="agrix">AQUATIC AgriX (Internships & Youth Skill Training)</option>
+          <option value="bioinput">AQUATIC Nature Bio Input (Soil Diagnostics & Organic Fertilizers)</option>
+          <option value="aquacare">AQUATIC AquaCare (Aquarium Design, Maintenance & Biofloc)</option>
+          <option value="mahima">Mahima ALF Enterprises (Women Food Processing Unit)</option>
+          <option value="finance">AQUATIC Finance Development (SHG & Rural Credit Support)</option>
+          <option value="general">General Corporate Enquiry</option>
+        </select>
+        <ChevronDown className="w-4 h-4 text-foreground/50 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+      </div>
+
+      {/* Message Field */}
       <div className="relative">
         <textarea 
           placeholder="How can AQUATIC Nature help you?" 
           rows={4}
-          className="w-full bg-background border border-foreground/10 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none"
+          className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50"
         />
       </div>
-      <Button className="w-full h-12 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-black tracking-widest uppercase shadow-xl transition-all">
-        Send Message <Send className="ml-2 w-4 h-4" />
+
+      <Button size="lg" className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01]">
+        Send Message <Send className="ml-2 w-4 h-4 stroke-[2.5]" />
       </Button>
     </form>
   );
@@ -169,43 +227,68 @@ function EnquiryForm() {
 
 function ProjectForm() {
   return (
-    <form className="space-y-4">
+    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Organization / NGO / FPO Name" icon={<Building2 className="w-4 h-4 text-foreground/60" />} />
-        <Input placeholder="Contact Person Name" icon={<User className="w-4 h-4 text-foreground/60" />} />
+        <Input placeholder="Organization / NGO / FPO Name" icon={<Building2 className="w-4 h-4 text-foreground/50" />} />
+        <Input placeholder="Contact Person Name" icon={<User className="w-4 h-4 text-foreground/50" />} />
       </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Email Address" icon={<Mail className="w-4 h-4 text-foreground/60" />} />
-        <Input placeholder="Phone Number" icon={<Phone className="w-4 h-4 text-foreground/60" />} />
+        <Input placeholder="Email Address" type="email" icon={<Mail className="w-4 h-4 text-foreground/50" />} />
+        <Input placeholder="Phone / WhatsApp Number" type="tel" icon={<Phone className="w-4 h-4 text-foreground/50" />} />
       </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Input placeholder="City / District / State" icon={<MapPin className="w-4 h-4 text-foreground/50" />} />
+        <div className="relative group">
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 pointer-events-none">
+            <Building2 className="w-4 h-4" />
+          </div>
+          <select 
+            className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer"
+            defaultValue="dpr"
+          >
+            <option value="dpr">DPR Preparation & Planning</option>
+            <option value="field">Field Execution & Advisory</option>
+            <option value="csr">Corporate CSR Collaboration</option>
+            <option value="govt">Government Scheme Execution</option>
+            <option value="fpo">FPO / SHG Business Model</option>
+          </select>
+          <ChevronDown className="w-4 h-4 text-foreground/50 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+        </div>
+      </div>
+
       <div className="relative">
         <textarea 
           placeholder="Describe your Project Proposal / DPR Requirements / Partnership Scope..." 
           rows={4}
-          className="w-full bg-background border border-foreground/10 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none"
+          className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50"
         />
       </div>
-      <Button className="w-full h-12 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-black tracking-widest uppercase shadow-xl transition-all">
-        Submit Project Proposal <Send className="ml-2 w-4 h-4" />
+
+      <Button size="lg" className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01]">
+        Submit Project Proposal <Send className="ml-2 w-4 h-4 stroke-[2.5]" />
       </Button>
-      <p className="text-[10px] text-center text-foreground/50 font-medium">
-        Our consultancy team (AQUACONS) will respond within 24 hours.
+
+      <p className="text-[11px] font-mono text-center text-foreground/60 font-bold pt-1">
+        Our consultancy team (AQUACONS) will review and respond within 24 hours.
       </p>
     </form>
   );
 }
 
-function Input({ placeholder, icon }: { placeholder: string, icon: React.ReactNode }) {
+function Input({ placeholder, icon, type = "text" }: { placeholder: string, icon: React.ReactNode, type?: string }) {
   return (
     <div className="relative group">
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/40 group-focus-within:text-[#A8D0A6] transition-colors">
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 group-focus-within:text-[#A8D0A6] transition-colors">
         {icon}
       </div>
       <input 
-        type="text" 
+        type={type} 
         placeholder={placeholder}
-        className="w-full bg-background border border-foreground/10 rounded-full h-12 pl-11 pr-4 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-all placeholder:text-foreground/40"
+        className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-4 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] transition-all placeholder:text-foreground/50"
       />
     </div>
   );
 }
+

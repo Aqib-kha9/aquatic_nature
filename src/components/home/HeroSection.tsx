@@ -26,7 +26,7 @@ const heroSlides: HeroSlide[] = [
     titleLine2: "Rural India.",
     description: "500+ Kisan Farmers • Organic Inputs & Soil Testing",
     videoSrc: "/hero-agri.mp4",
-    fallbackVideoSrc: "/images/123514-728292574_medium.mp4",
+    fallbackVideoSrc: "/hero-agri.mp4",
     ctaText: "EXPLORE AGRIX",
     ctaHref: "/ecosystem/aquatic-agrix",
     moreText: "VIEW PROJECTS",
@@ -39,7 +39,7 @@ const heroSlides: HeroSlide[] = [
     titleLine2: "Aquatic Life.",
     description: "500+ Trained Fish Farmers • Biofloc & Hatchery Management",
     videoSrc: "/hero-fish.mp4",
-    fallbackVideoSrc: "/images/215475.mp4",
+    fallbackVideoSrc: "/hero-fish.mp4",
     ctaText: "FISH FARMING CARE",
     ctaHref: "/ecosystem/aquatic-aquacare",
     moreText: "VIEW DATA",
@@ -52,7 +52,7 @@ const heroSlides: HeroSlide[] = [
     titleLine2: "Soil Health.",
     description: "Eco-Friendly Bio-Stimulants & Organic Soil Conditioners",
     videoSrc: "/hero-bioinput.mp4",
-    fallbackVideoSrc: "/images/183108-870151713.mp4",
+    fallbackVideoSrc: "/hero-bioinput.mp4",
     ctaText: "BIO-INPUT RANGE",
     ctaHref: "/ecosystem/aquatic-bio-input",
     moreText: "EXPLORE ECOSYSTEM",
@@ -65,7 +65,7 @@ const heroSlides: HeroSlide[] = [
     titleLine2: "AQUACONS.",
     description: "Detailed DPR Reports • 20+ National Consultancies",
     videoSrc: "/hero-consultancy.mp4",
-    fallbackVideoSrc: "/images/262464_medium.mp4",
+    fallbackVideoSrc: "/hero-consultancy.mp4",
     ctaText: "AQUACONS ADVISORY",
     ctaHref: "/ecosystem/aquacons",
     moreText: "VIEW PORTFOLIO",
@@ -78,7 +78,7 @@ const heroSlides: HeroSlide[] = [
     titleLine2: "Ground Impact.",
     description: "MGNREGA & Swachh Bharat M&E • 49 Districts Footprint",
     videoSrc: "/hero-mne.mp4",
-    fallbackVideoSrc: "/images/89066-613200185.mp4",
+    fallbackVideoSrc: "/hero-mne.mp4",
     ctaText: "VIEW M&E IMPACT",
     ctaHref: "/projects",
     moreText: "DISTRICT FOOTPRINT",
@@ -100,9 +100,9 @@ export default function HeroSection() {
   const slide = heroSlides[activeIdx];
 
   return (
-    <section className="bg-background pt-2 pb-6 px-2 lg:px-2 max-w-[1400px] mx-auto">
+    <section className="bg-background pt-2 pb-6 px-3 sm:px-4 lg:px-2 max-w-[1400px] mx-auto">
       {/* Hero Frame with 15px rounded corner radius matching user directive */}
-      <div className="relative rounded-[15px] overflow-hidden border border-slate-300 min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] flex flex-col justify-between p-4 sm:p-8 lg:p-12 pt-20 sm:pt-24 lg:pt-28 bg-slate-950">
+      <div className="relative rounded-[15px] overflow-hidden border border-slate-300 min-h-[680px] sm:min-h-[620px] lg:min-h-[650px] flex flex-col justify-between p-5 sm:p-8 lg:p-12 pt-24 sm:pt-24 lg:pt-28 bg-slate-950">
         
         {/* Fullscreen Category Videos Stack for 100% Smooth Cross-Fade */}
         {heroSlides.map((item, idx) => {

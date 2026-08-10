@@ -32,8 +32,8 @@ export default function Home() {
       <div id="projects"><Events /></div>
       <div id="gallery"><Gallery /></div>
       <div id="faq"><FAQ /></div>
-      <div id="career"><AdmissionsCTA /></div>
       <div id="contact"><Contact /></div>
+      <div id="career"><AdmissionsCTA /></div>
     </div>
   );
 }

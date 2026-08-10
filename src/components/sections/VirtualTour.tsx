@@ -1,16 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, Sparkle } from "lucide-react";
 
 export default function VirtualTour() {
   return (
     <section className="py-16 lg:py-24 bg-background border-t border-foreground/5 overflow-hidden font-heading">
-      <div className="container mx-auto px-2 sm:px-4 lg:px-6 max-w-[1400px]">
+      <div className="container mx-auto px-2 max-w-[1400px]">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
-          <div>
-            <p className="text-xs font-mono font-extrabold uppercase tracking-[0.25em] text-[#87CEFA] mb-2">EXPERIENCE AQUATIC NATURE</p>
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-foreground">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">EXPERIENCE AQUATIC NATURE</span>
+            </div>
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-foreground uppercase">
               GROUND IMPACT <br /> & FIELD OVERVIEW
             </h2>
           </div>
@@ -24,10 +27,10 @@ export default function VirtualTour() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative rounded-[2rem] lg:rounded-[3rem] overflow-hidden aspect-[21/9] group cursor-pointer shadow-2xl border border-foreground/10"
+          className="relative rounded-[15px] overflow-hidden aspect-[21/9] group cursor-pointer shadow-2xl border border-foreground/10"
         >
           <video
-            src="/images/215475.mp4"
+            src="/hero-mne.mp4"
             poster="/images/hero.png"
             autoPlay
             loop

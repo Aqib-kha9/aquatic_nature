@@ -12,7 +12,7 @@ const galleryItems = [
     title: "Field Training",
     category: "Farmer Capacity",
     img: "/images/students.png",
-    video: "/images/89066-613200185.mp4",
+    video: "/hero-fish.mp4",
     span: "col-span-2 md:col-span-3 lg:col-span-4 lg:row-span-2",
   },
   {
@@ -62,14 +62,14 @@ const galleryItems = [
 export default function Gallery() {
   return (
     <section id="gallery" className="relative w-full py-20 lg:py-28 bg-background overflow-hidden border-t border-foreground/5 font-heading">
-      <div className="container mx-auto px-2 lg:px-4 max-w-[1400px]">
+      <div className="container mx-auto px-2 max-w-[1400px]">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
           <div className="flex flex-col items-start space-y-3">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
-              <span className="text-xs font-mono font-extrabold tracking-[0.25em] text-foreground/50 uppercase">MEDIA & GALLERY</span>
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">MEDIA & GALLERY</span>
             </div>
             <h2 className="text-3xl lg:text-6xl font-black tracking-tight text-foreground leading-none">
                Field Activities <span className="text-[#87CEFA] italic font-light">& Impact Gallery</span>
@@ -98,7 +98,7 @@ export default function Gallery() {
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
                transition={{ delay: i * 0.05 }}
-               className={`${item.span} group relative cursor-pointer rounded-[1.5rem] lg:rounded-[2.5rem] overflow-hidden bg-card border border-foreground/10 shadow-md hover:shadow-2xl transition-all duration-500`}
+               className={`${item.span} group relative cursor-pointer rounded-[15px] overflow-hidden bg-card border border-foreground/10 shadow-md hover:shadow-2xl transition-all duration-500`}
              >
                    {item.video ? (
                      <video 

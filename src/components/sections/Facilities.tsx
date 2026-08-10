@@ -8,7 +8,7 @@ import Link from "next/link";
 export default function Facilities() {
   return (
     <section className="relative w-full py-20 lg:py-28 bg-background overflow-hidden font-heading border-t border-foreground/5">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-6 relative z-10">
+      <div className="max-w-[1400px] mx-auto px-2 relative z-10">
         
         {/* ── Header ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 lg:mb-16">
@@ -51,10 +51,10 @@ export default function Facilities() {
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
-               className="w-full h-[380px] lg:h-full relative rounded-[2rem] lg:rounded-[3rem] overflow-hidden group cursor-pointer shadow-2xl border border-foreground/10"
+               className="w-full h-[380px] lg:h-full relative rounded-[15px] overflow-hidden group cursor-pointer shadow-2xl border border-foreground/10"
              >
                <video 
-                 src="/images/89066-613200185.mp4" 
+                 src="/hero-consultancy.mp4" 
                  poster="/images/classroom.png"
                  autoPlay loop muted playsInline 
                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[0.2] group-hover:grayscale-0" 
@@ -87,9 +87,9 @@ export default function Facilities() {
            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto lg:h-[380px]">
               
               {[
-                { title: "AQUATIC", highlight: "AgriX", suffix: "Unit", sub: "TRAINING & STUDENT INTERNSHIPS", vid: "/images/123514-728292574_medium.mp4", poster: "/images/hero.png" },
-                { title: "Mahima ALF", highlight: "Food", suffix: "Processing", sub: "NUTRITION & WOMEN ENTERPRISE", vid: "/images/183108-870151713.mp4", poster: "/images/classroom.png" },
-                { title: "AQUATIC", highlight: "AquaCare", suffix: "Solutions", sub: "AQUARIUM DESIGN & FISH MEDICINE", vid: "/images/262464_medium.mp4", poster: "/images/students.png" },
+                { title: "AQUATIC", highlight: "AgriX", suffix: "Unit", sub: "TRAINING & STUDENT INTERNSHIPS", vid: "/hero-agri.mp4", poster: "/images/hero.png" },
+                { title: "Bio", highlight: "Input", suffix: "Supply", sub: "ECO-FRIENDLY SOIL HEALTH", vid: "/hero-bioinput.mp4", poster: "/images/classroom.png" },
+                { title: "Mahima", highlight: "ALF", suffix: "Enterprises", sub: "WOMEN FOOD PROCESSING", vid: "/hero-mne.mp4", poster: "/images/student_success.png" }
               ].map((f, i) => (
                 <motion.div 
                   key={i}
@@ -97,7 +97,7 @@ export default function Facilities() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 + 0.2 }}
-                  className="h-[280px] lg:h-full relative rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden group cursor-pointer shadow-lg border border-foreground/10"
+                  className="h-[280px] lg:h-full relative rounded-[15px] overflow-hidden group cursor-pointer shadow-lg border border-foreground/10"
                 >
                   <video 
                      src={f.vid} 

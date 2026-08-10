@@ -48,14 +48,14 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="relative w-full py-20 lg:py-28 bg-background overflow-hidden border-t border-foreground/5 font-heading">
-      <div className="container mx-auto px-2 lg:px-4 max-w-[1400px]">
+      <div className="container mx-auto px-2 max-w-[1400px]">
         
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="flex flex-col items-start space-y-4">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
-              <span className="text-xs font-mono font-extrabold tracking-[0.25em] text-foreground/50 uppercase">HELP & QUERIES</span>
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">HELP & QUERIES</span>
             </div>
             <h2 className="text-3xl lg:text-6xl font-black tracking-tight text-foreground leading-none">
               Frequently Asked <br />
@@ -122,17 +122,17 @@ export default function FAQ() {
             viewport={{ once: true }}
             className="relative"
           >
-             <div className="p-6 lg:p-8 rounded-[2.5rem] bg-slate-950 text-white border border-slate-800 relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-8">
+             <div className="p-6 lg:p-8 rounded-[15px] bg-[linear-gradient(to_right,#A8D0A6_70%,#87CEFA_70%)] md:bg-[linear-gradient(105deg,#A8D0A6_72%,#87CEFA_72%)] text-[#101827] relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-8">
                 <div className="relative z-10 flex flex-col gap-3 max-w-2xl">
                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#87CEFA]/20 flex items-center justify-center">
-                         <HelpCircle className="w-5 h-5 text-[#87CEFA]" />
+                      <div className="w-11 h-11 rounded-full bg-[#101827]/10 border border-[#101827]/20 flex items-center justify-center shrink-0">
+                         <HelpCircle className="w-6 h-6 text-[#101827]" />
                       </div>
-                      <h4 className="text-2xl lg:text-3xl font-extrabold tracking-tight">
+                      <h4 className="text-2xl lg:text-3xl font-black tracking-tight text-[#101827]">
                         Need Custom Solutions or DPR Advice?
                       </h4>
                    </div>
-                   <p className="text-xs md:text-sm text-slate-300 font-medium leading-relaxed">
+                   <p className="text-xs md:text-sm text-[#101827]/85 font-bold leading-relaxed">
                      Our team in Bhopal is ready to assist your NGO, FPO, SHG, or enterprise. Reach out directly for partnerships or consultation.
                    </p>
                 </div>
@@ -142,7 +142,7 @@ export default function FAQ() {
                      href="https://wa.me/9107554481984"
                      target="_blank"
                      rel="noopener noreferrer"
-                     className="inline-flex items-center gap-3 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black px-7 py-4 rounded-full text-xs tracking-widest uppercase transition-transform hover:scale-105 shadow-xl"
+                     className="inline-flex items-center gap-3 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black px-7 py-4 rounded-full text-xs tracking-widest uppercase transition-transform hover:scale-105 shadow-md shadow-[#A8D0A6]/20"
                    >
                       Connect via WhatsApp <MessageCircle className="w-4 h-4 fill-[#101827]" />
                    </a>

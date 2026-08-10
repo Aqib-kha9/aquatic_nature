@@ -11,18 +11,17 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
-import { Waves, Menu, X, PhoneCall, ArrowRight } from "lucide-react";
+import { Waves, Menu, X, PhoneCall, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { title: "Home", href: "/" },
-  { title: "About Us", href: "/#about" },
-  { title: "Our Ecosystem", href: "/#ecosystem" },
-  { title: "Our Team", href: "/#team" },
-  { title: "Projects & Programs", href: "/#projects" },
-  { title: "Media & Gallery", href: "/#gallery" },
-  { title: "Career / Join Us", href: "/#career" },
-  { title: "Contact Us", href: "/#contact" },
+  { id: "01", title: "Home", href: "/" },
+  { id: "02", title: "About Us", href: "/#about" },
+  { id: "03", title: "Our Ecosystem", href: "/#ecosystem" },
+  { id: "04", title: "Our Team", href: "/#team" },
+  { id: "05", title: "Projects & Programs", href: "/#projects" },
+  { id: "06", title: "Media & Gallery", href: "/#gallery" },
+  { id: "07", title: "Career / Join Us", href: "/#career" },
 ];
 
 export function Navbar() {
@@ -44,147 +43,212 @@ export function Navbar() {
     };
   }, []);
 
+  // Lock background scroll when mobile menu is active
+  React.useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   return (
-    <nav
-      className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b",
-        isScrolled
-          ? "bg-background/85 backdrop-blur-xl border-foreground/10 h-16 shadow-sm text-foreground"
-          : "bg-transparent border-transparent h-18 text-white"
-      )}
-    >
-      <div className="container mx-auto px-2 sm:px-4 lg:px-6 h-full flex items-center justify-between max-w-[1400px]">
+    <>
+      <nav
+        className={cn(
+          "fixed top-0 w-full z-50 transition-all duration-300 border-b",
+          isScrolled
+            ? "bg-background/85 backdrop-blur-xl border-foreground/10 h-16 shadow-sm text-foreground"
+            : "bg-transparent border-transparent h-18 text-white"
+        )}
+      >
+        <div className="container mx-auto px-5 sm:px-6 lg:px-3 h-full flex items-center justify-between max-w-[1400px]">
 
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-full bg-[#A8D0A6] flex items-center justify-center text-[#101827] transition-transform group-hover:scale-105 shadow-md">
-            <Waves className="h-5 w-5 stroke-[2]" />
-          </div>
-          <div className="flex flex-col">
-            <span
-              className={cn(
-                "font-heading text-sm sm:text-base font-black tracking-tight block whitespace-nowrap transition-colors leading-none",
-                isScrolled ? "text-foreground" : "text-white"
-              )}
-            >
-              AQUATIC NATURE
-            </span>
-            <span
-              className={cn(
-                "text-[9px] font-bold tracking-widest uppercase opacity-80 transition-colors",
-                isScrolled ? "text-foreground/60" : "text-[#87CEFA]"
-              )}
-            >
-              PVT. LTD.
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden xl:flex xl:items-center xl:gap-1 absolute left-1/2 -translate-x-1/2">
-          <NavigationMenu>
-            <NavigationMenuList className="gap-0.5">
-              {navLinks.map((link) => (
-                <NavigationMenuItem key={link.title}>
-                  <NavigationMenuLink
-                    href={link.href}
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      "bg-transparent text-[10px] font-extrabold tracking-wider uppercase rounded-full transition-colors h-9 px-3",
-                      isScrolled
-                        ? "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
-                        : "text-white/80 hover:text-white hover:bg-white/10"
-                    )}
-                  >
-                    {link.title}
-                  </NavigationMenuLink>
-                </NavigationMenuItem>
-              ))}
-            </NavigationMenuList>
-          </NavigationMenu>
-        </div>
-
-        {/* Desktop Right Actions */}
-        <div className="hidden md:flex items-center gap-3">
-          <Link href="/#contact">
-            <Button
-              variant="outline"
-              className={cn(
-                "font-black px-5 h-9 text-[10px] tracking-widest uppercase rounded-full transition-all",
-                isScrolled
-                  ? "border-foreground/10 hover:bg-foreground/5 text-foreground"
-                  : "border-white/40 hover:bg-white/10 text-white bg-transparent hover:text-white"
-              )}
-            >
-              Contact Us <PhoneCall className="ml-2 h-3 w-3 opacity-70" />
-            </Button>
+          {/* Logo */}
+          <Link href="/" className="flex items-center gap-2.5 group">
+            <div className="w-9 h-9 rounded-full bg-[#A8D0A6] flex items-center justify-center text-[#101827] transition-transform group-hover:scale-105 shadow-md">
+              <Waves className="h-5 w-5 stroke-[2]" />
+            </div>
+            <div className="flex flex-col">
+              <span
+                className={cn(
+                  "font-heading text-sm sm:text-base font-black tracking-tight block whitespace-nowrap transition-colors leading-none",
+                  isScrolled ? "text-foreground" : "text-white"
+                )}
+              >
+                AQUATIC NATURE
+              </span>
+              <span
+                className={cn(
+                  "text-[9px] font-bold tracking-widest uppercase opacity-80 transition-colors",
+                  isScrolled ? "text-foreground/60" : "text-[#87CEFA]"
+                )}
+              >
+                PVT. LTD.
+              </span>
+            </div>
           </Link>
-          <Link href="/#career">
-            <Button
-              className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black px-6 h-9 text-[10px] tracking-widest uppercase rounded-full transition-transform hover:scale-105 shadow-lg shadow-[#A8D0A6]/20"
-            >
-              Join Us <ArrowRight className="ml-1 h-3 w-3" />
-            </Button>
-          </Link>
+
+          {/* Desktop Nav */}
+          <div className="hidden xl:flex xl:items-center xl:gap-0.5 absolute left-1/2 -translate-x-1/2">
+            <NavigationMenu>
+              <NavigationMenuList className="gap-0.5">
+                {navLinks.map((link) => (
+                  <NavigationMenuItem key={link.title}>
+                    <NavigationMenuLink
+                      href={link.href}
+                      className={cn(
+                        navigationMenuTriggerStyle(),
+                        "bg-transparent text-[10px] font-extrabold tracking-wider uppercase rounded-full transition-colors h-9 px-1.5 2xl:px-2.5",
+                        isScrolled
+                          ? "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
+                          : "text-white/80 hover:text-white hover:bg-white/10"
+                      )}
+                    >
+                      {link.title}
+                    </NavigationMenuLink>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex items-center gap-3">
+            <Link href="/#contact">
+              <Button
+                variant="outline"
+                className={cn(
+                  "font-black px-5 h-9 text-[10px] tracking-widest uppercase rounded-full transition-all",
+                  isScrolled
+                    ? "border-foreground/10 hover:bg-foreground/5 text-foreground"
+                    : "border-white/40 hover:bg-white/10 text-white bg-transparent hover:text-white"
+                )}
+              >
+                Contact Us <PhoneCall className="ml-2 h-3 w-3 opacity-70" />
+              </Button>
+            </Link>
+            <Link href="/#career">
+              <Button
+                className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black px-6 h-9 text-[10px] tracking-widest uppercase rounded-full transition-transform hover:scale-105 shadow-lg shadow-[#A8D0A6]/20"
+              >
+                Join Us <ArrowRight className="ml-1 h-3 w-3" />
+              </Button>
+            </Link>
+          </div>
+
+          {/* Mobile Nav Toggle Button */}
+          <button
+            className={cn(
+              "inline-flex items-center justify-center p-2.5 xl:hidden rounded-full transition-all active:scale-95",
+              isScrolled
+                ? "text-foreground hover:bg-foreground/5"
+                : "text-white hover:bg-white/10"
+            )}
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle navigation menu"
+          >
+            {isOpen ? <X className="h-6 w-6 stroke-[2]" /> : <Menu className="h-6 w-6 stroke-[2]" />}
+          </button>
         </div>
+      </nav>
 
-        {/* Mobile Nav Toggle */}
-        <button
-          className={cn(
-            "inline-flex items-center justify-center p-2 xl:hidden rounded-full transition-colors",
-            isScrolled
-              ? "text-foreground hover:bg-foreground/5"
-              : "text-white hover:bg-white/10"
-          )}
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle navigation menu"
-        >
-          {isOpen ? <X className="h-5 w-5 stroke-[2]" /> : <Menu className="h-5 w-5 stroke-[2]" />}
-        </button>
-      </div>
-
-      {/* Mobile Nav Menu */}
+      {/* Full-Screen Mobile Overlay Menu matching website section background */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="xl:hidden border-t border-foreground/10 bg-background text-foreground overflow-hidden shadow-2xl"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[100] bg-background text-foreground flex flex-col justify-between p-6 sm:p-8 xl:hidden overflow-y-auto"
           >
-            <div className="space-y-0 p-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.title}
-                  href={link.href}
-                  className="block px-6 py-3.5 text-xs font-black tracking-widest uppercase text-foreground/80 border-b border-foreground/5 hover:bg-foreground/5 transition-colors rounded-xl mx-2"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.title}
-                </Link>
-              ))}
+            {/* Header inside Mobile Drawer */}
+            <div className="flex items-center justify-between pb-6 border-b border-foreground/10 shrink-0">
+              <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2.5">
+                <div className="w-10 h-10 rounded-full bg-[#A8D0A6] flex items-center justify-center text-[#101827] shadow-md">
+                  <Waves className="h-5 w-5 stroke-[2]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-heading text-base font-black tracking-tight block leading-none text-foreground">
+                    AQUATIC NATURE
+                  </span>
+                  <span className="text-[9px] font-extrabold tracking-widest uppercase text-foreground/60 pt-0.5">
+                    PVT. LTD.
+                  </span>
+                </div>
+              </Link>
 
-              <div className="grid grid-cols-2 gap-3 mt-6 px-4 pb-4">
+              <button
+                onClick={() => setIsOpen(false)}
+                className="w-10 h-10 rounded-full bg-foreground/5 border border-foreground/10 text-foreground flex items-center justify-center hover:bg-foreground/10 transition-all active:scale-95"
+                aria-label="Close navigation menu"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Staggered Animated Nav Links */}
+            <div className="py-6 space-y-1.5 my-auto">
+              {navLinks.map((link, idx) => (
+                <motion.div
+                  key={link.title}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: idx * 0.04 + 0.05, duration: 0.3 }}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    className="group flex items-center justify-between py-3.5 px-4 rounded-2xl hover:bg-foreground/5 border border-transparent hover:border-foreground/10 transition-all duration-300"
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="font-mono text-xs font-bold text-foreground/50 group-hover:text-foreground transition-colors">
+                        {link.id}
+                      </span>
+                      <span className="font-heading text-base sm:text-lg font-black tracking-tight text-foreground/90 group-hover:text-foreground uppercase transition-colors">
+                        {link.title}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 text-foreground/30 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Footer Action Buttons & Info */}
+            <div className="pt-6 border-t border-foreground/10 space-y-4 shrink-0">
+              <div className="grid grid-cols-2 gap-3">
                 <Link href="/#contact" onClick={() => setIsOpen(false)}>
                   <Button
                     variant="outline"
-                    className="w-full border-foreground/15 text-foreground font-black py-5 rounded-full text-[10px] tracking-widest uppercase"
+                    className="w-full border-foreground/20 hover:bg-foreground/5 text-foreground font-black py-5 rounded-full text-[10px] sm:text-[11px] tracking-widest uppercase bg-transparent"
                   >
-                    Contact Us
+                    Contact Us <PhoneCall className="ml-2 h-3.5 w-3.5 text-foreground/70" />
                   </Button>
                 </Link>
                 <Link href="/#career" onClick={() => setIsOpen(false)}>
                   <Button
-                    className="w-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black py-5 rounded-full text-[10px] tracking-widest uppercase shadow-xl"
+                    className="w-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black py-5 rounded-full text-[10px] sm:text-[11px] tracking-widest uppercase shadow-md"
                   >
-                    Join Us
+                    Join Us <ArrowRight className="ml-1 h-3.5 w-3.5" />
                   </Button>
                 </Link>
+              </div>
+
+              {/* Tagline / Subtitle Badge */}
+              <div className="flex items-center justify-center gap-2 text-[10px] font-bold text-foreground/60 tracking-wider uppercase pt-1">
+                <Sparkles className="h-3 w-3 text-[#A8D0A6]" />
+                <span>Sustainable Aquaculture & Rural Ecosystem</span>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   );
 }
+

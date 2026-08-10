@@ -7,6 +7,13 @@ import { useState } from "react";
 
 const testimonials = [
   { 
+    name: "Vikramaditya Sharma", 
+    role: "NGO Development Director", 
+    location: "Madhya Pradesh",
+    quote: "AQUACONS prepared our Detailed Project Reports (DPRs) and SOPs with utmost technical precision. Their impact assessment studies are thoroughly evidence-based.",
+    img: "/images/alumni_3.png" 
+  },
+  { 
     name: "Rameshwar Patel", 
     role: "Progressive Farmer & Bio-Input User", 
     location: "Bundelkhand, MP",
@@ -21,12 +28,12 @@ const testimonials = [
     img: "/images/alumni_2.png" 
   },
   { 
-    name: "Vikramaditya Sharma", 
-    role: "NGO Development Director", 
-    location: "Madhya Pradesh",
-    quote: "AQUACONS prepared our Detailed Project Reports (DPRs) and SOPs with utmost technical precision. Their impact assessment studies are thoroughly evidence-based.",
-    img: "/images/alumni_3.png" 
-  },
+    name: "Dr. Ananya Roy", 
+    role: "Aquaculture Project Consultant", 
+    location: "Indore, MP",
+    quote: "AQUATIC AquaCare delivered turnkey biofloc setup & aquarium maintenance for our commercial units. Their technical support & aquatic medicine advisory are top-notch.",
+    img: "/images/meet_team.png" 
+  }
 ];
 
 export default function Testimonials() {
@@ -36,30 +43,30 @@ export default function Testimonials() {
   const prev = () => setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section className="py-16 lg:py-24 bg-background border-t border-foreground/5 overflow-hidden font-heading">
-      <div className="container mx-auto px-2 lg:px-4 max-w-[1400px]">
+    <section className="py-10 lg:py-24 bg-background border-t border-foreground/5 overflow-hidden font-heading">
+      <div className="container mx-auto px-2 max-w-[1400px]">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 px-2">
-          <div className="flex flex-col items-start space-y-3">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 sm:mb-12 px-2">
+          <div className="flex flex-col items-start space-y-2 sm:space-y-3">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
-              <span className="text-xs font-mono font-extrabold tracking-[0.25em] text-foreground/50 uppercase">VOICES & TESTIMONIALS</span>
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">VOICES & TESTIMONIALS</span>
             </div>
 
-            <h2 className="text-3xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight text-foreground leading-tight">
               Voices of Farmers, <span className="text-[#87CEFA] italic font-light">Women & Partners</span>
             </h2>
           </div>
         </div>
 
         {/* Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center relative px-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-20 items-center relative px-2">
           
-          {/* Left Column: Portrait */}
+          {/* Left Column: Compact Mobile Portrait Container */}
           <div className="lg:col-span-5">
              <div className="relative group">
-                <div className="absolute -inset-4 border border-[#A8D0A6]/20 rounded-[3rem] group-hover:scale-[1.02] transition-transform duration-700" />
+                <div className="absolute -inset-2 sm:-inset-4 border border-[#A8D0A6]/20 rounded-[15px] group-hover:scale-[1.02] transition-transform duration-700" />
 
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -67,13 +74,14 @@ export default function Testimonials() {
                     initial={{ opacity: 0, scale: 0.98, x: -10 }}
                     animate={{ opacity: 1, scale: 1, x: 0 }}
                     exit={{ opacity: 0, scale: 1.02, x: 10 }}
-                    transition={{ duration: 0.5 }}
-                    className="relative w-full aspect-[4/4] lg:aspect-[3/3.2] rounded-[2.5rem] overflow-hidden shadow-2xl bg-card z-10 border border-foreground/10"
+                    transition={{ duration: 0.4 }}
+                    className="relative w-full aspect-[16/10] sm:aspect-[4/3] lg:aspect-[3/3.2] max-h-[220px] sm:max-h-none rounded-[15px] overflow-hidden shadow-xl bg-card z-10 border border-foreground/10"
                   >
                     <Image 
                        src={testimonials[current].img} 
                        alt={testimonials[current].name} 
                        fill 
+                       priority
                        className="object-cover group-hover:scale-105 transition-transform duration-1000" 
                     />
                   </motion.div>
@@ -81,40 +89,81 @@ export default function Testimonials() {
              </div>
           </div>
 
-          {/* Right Column: Quote */}
+          {/* Right Column: Quote + Top Avatars Navigation Bar */}
           <div className="lg:col-span-7 flex flex-col justify-center">
+
+             {/* ── Top Reviewer Avatars Navigation Bar ── */}
+             <div className="flex items-center justify-between gap-4 mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-foreground/10">
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                  {testimonials.map((item, idx) => {
+                    const isSelected = current === idx;
+                    return (
+                      <button
+                        key={idx}
+                        onClick={() => setCurrent(idx)}
+                        className={`relative group rounded-full transition-all duration-300 ${
+                          isSelected
+                            ? "w-10 h-10 sm:w-13 sm:h-13 ring-2 ring-[#A8D0A6] ring-offset-2 ring-offset-background scale-105 shadow-md z-10"
+                            : "w-8 h-8 sm:w-10 sm:h-10 opacity-40 hover:opacity-100 hover:scale-105"
+                        }`}
+                        aria-label={`View testimonial by ${item.name}`}
+                        title={item.name}
+                      >
+                        <div className="relative w-full h-full rounded-full overflow-hidden border border-foreground/20">
+                          <Image
+                            src={item.img}
+                            alt={item.name}
+                            fill
+                            className="object-cover"
+                          />
+                        </div>
+                        {isSelected && (
+                          <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-[#A8D0A6] rounded-full border-2 border-background shadow-sm" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] sm:text-xs font-mono font-bold text-foreground/50 uppercase tracking-widest bg-foreground/5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-foreground/10">
+                    {String(current + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+                  </span>
+                </div>
+             </div>
+
              <AnimatePresence mode="wait">
                 <motion.div
                   key={current}
                   initial={{ opacity: 0, x: 15 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -15 }}
-                  transition={{ duration: 0.5 }}
-                  className="relative space-y-8"
+                  transition={{ duration: 0.4 }}
+                  className="relative space-y-4 sm:space-y-8"
                 >
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug text-foreground">
+                  <h3 className="text-base sm:text-2xl md:text-3xl lg:text-4xl font-extrabold tracking-tight leading-snug text-foreground">
                      &ldquo;{testimonials[current].quote}&rdquo;
                   </h3>
 
                   {/* Authorship Row */}
-                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-foreground/10 pt-8">
-                     <div className="space-y-2">
-                        <h4 className="text-xl md:text-2xl font-black text-foreground uppercase leading-none">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-8 border-t border-foreground/10 pt-4 sm:pt-8">
+                     <div className="space-y-1 sm:space-y-2">
+                        <h4 className="text-base sm:text-xl md:text-2xl font-black text-foreground uppercase leading-none">
                           {testimonials[current].name}
                         </h4>
-                        <div className="flex items-center gap-3">
-                          <span className="w-8 h-[2px] bg-[#A8D0A6]" />
-                          <p className="text-xs font-mono font-bold tracking-wider text-foreground/60 uppercase">
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <span className="w-6 sm:w-8 h-[2px] bg-[#A8D0A6]" />
+                          <p className="text-[10px] sm:text-xs font-mono font-bold tracking-wider text-foreground/60 uppercase">
                             {testimonials[current].role} • {testimonials[current].location}
                           </p>
                         </div>
                      </div>
 
                      {/* Navigation Cluster */}
-                     <div className="flex items-center gap-3">
+                     <div className="flex items-center gap-2.5 sm:gap-3">
                        <button 
                          onClick={prev} 
-                         className="w-12 h-12 rounded-full border border-foreground/15 flex items-center justify-center text-foreground hover:bg-[#A8D0A6] hover:text-[#101827] hover:border-[#A8D0A6] transition-all"
+                         className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-foreground/15 flex items-center justify-center text-foreground hover:bg-[#A8D0A6] hover:text-[#101827] hover:border-[#A8D0A6] transition-all"
                          aria-label="Previous testimonial"
                        >
                          <ArrowLeft className="w-4 h-4" />
