@@ -180,6 +180,63 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ── 3.5. FOUNDER ADDRESS FULL-WIDTH VIDEO SECTION ── */}
+      <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 py-10 sm:py-16 border-t border-foreground/10 font-heading">
+        <div className="space-y-4 mb-8">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[#A8D0A6]" />
+            <span className="text-[10px] sm:text-xs font-black tracking-[0.3em] text-[#A8D0A6] uppercase font-mono">
+              LEADERSHIP ADDRESS & VISION
+            </span>
+          </div>
+
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div>
+              <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-foreground uppercase font-hero-heading">
+                Founder Address <span className="text-[#87CEFA] italic font-light lowercase font-sans">& </span> Keynote
+              </h2>
+              <p className="text-xs sm:text-sm text-foreground/70 font-mono font-medium uppercase pt-1">
+                Dr. Ankit R. Upadhyay (Chairman) on driving sustainable aquatic & rural growth across India.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-3 shrink-0 font-mono">
+              <span className="px-4 py-1.5 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 text-[#101827] dark:text-[#A8D0A6] text-xs font-black uppercase">
+                <span>KEYNOTE VIDEO</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* FULL-WIDTH VIDEO PLAYER CONTAINER */}
+        <div className="relative w-full rounded-[20px] overflow-hidden border-2 border-emerald-600/40 shadow-xl bg-black h-[300px] sm:h-[420px] lg:h-[480px] group">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+          >
+            <source src="/hero-consultancy.mp4" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+
+          {/* Video Overlay Bottom Caption Bar */}
+          <div className="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono pointer-events-none">
+            <div className="space-y-1">
+              <span className="text-[10px] font-black uppercase text-[#A8D0A6] tracking-widest">DR. ANKIT R. UPADHYAY • CHAIRMAN & FOUNDER</span>
+              <h4 className="text-base sm:text-xl font-black font-heading text-white uppercase">“Building Sustainable Aquatic Ecosystems For Rural India”</h4>
+            </div>
+            <Link
+              href="/team"
+              className="pointer-events-auto px-6 py-3 rounded-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black text-xs uppercase tracking-wider transition-transform hover:scale-105 shrink-0 shadow-md"
+            >
+              MEET LEADERSHIP TEAM →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── 4. CERTIFICATIONS & PARTNER ECOSYSTEM ── */}
       <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 py-8 sm:py-12 border-t border-foreground/10">
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-8 sm:mb-12">

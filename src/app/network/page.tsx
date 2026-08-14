@@ -600,7 +600,9 @@ export default function NetworkPage() {
     return true;
   });
 
-  const activeMarker = allRealGpsMarkers.find((m) => m.id === activePinId) || allRealGpsMarkers[0];
+  const activeMarker = activePinId
+    ? allRealGpsMarkers.find((m) => m.id === activePinId) || null
+    : null;
 
   const filteredOffices = selectedOfficeState === "all"
     ? OFFICES
@@ -822,25 +824,43 @@ export default function NetworkPage() {
     };
   }, [activeMarker, isLeafletReady]);
 
-  // ── SMART DYNAMIC CARD POSITIONING AROUND ACTIVE MAP PIN ──
-  const cardWidth = 360;
+  // ── SMART DYNAMIC CARD POSITIONING AROUND ACTIVE MAP PIN (100% MOBILE RESPONSIVE) ──
+  const isMobile = containerSize.width < 640;
+  const cardWidth = isMobile ? Math.min(320, containerSize.width - 24) : 360;
   const isPinOnRight = pinPixelPos ? pinPixelPos.x > containerSize.width / 2 : false;
   
   // Smart Card Left position
-  const smartCardLeft = pinPixelPos
-    ? isPinOnRight
-      ? Math.max(16, pinPixelPos.x - cardWidth - 80)
-      : Math.min(containerSize.width - cardWidth - 16, pinPixelPos.x + 80)
-    : 24;
+  let smartCardLeft = 12;
+  if (pinPixelPos) {
+    if (isMobile) {
+      smartCardLeft = Math.max(12, (containerSize.width - cardWidth) / 2);
+    } else {
+      smartCardLeft = isPinOnRight
+        ? Math.max(16, pinPixelPos.x - cardWidth - 60)
+        : Math.min(containerSize.width - cardWidth - 16, pinPixelPos.x + 60);
+    }
+  }
 
   // Smart Card Top position
-  const smartCardTop = pinPixelPos
-    ? Math.max(16, Math.min(containerSize.height - 320, pinPixelPos.y - 120))
-    : 24;
+  let smartCardTop = 16;
+  if (pinPixelPos) {
+    if (isMobile) {
+      const isPinInUpperHalf = pinPixelPos.y < containerSize.height / 2;
+      smartCardTop = isPinInUpperHalf
+        ? Math.min(containerSize.height - 310, pinPixelPos.y + 35)
+        : Math.max(12, pinPixelPos.y - 290);
+    } else {
+      smartCardTop = Math.max(16, Math.min(containerSize.height - 320, pinPixelPos.y - 120));
+    }
+  }
 
   // Arrow End-Point on Callout Card
-  const arrowTargetX = isPinOnRight ? smartCardLeft + cardWidth : smartCardLeft;
-  const arrowTargetY = smartCardTop + 45;
+  const arrowTargetX = isMobile
+    ? smartCardLeft + cardWidth / 2
+    : isPinOnRight ? smartCardLeft + cardWidth : smartCardLeft;
+  const arrowTargetY = isMobile
+    ? (pinPixelPos && pinPixelPos.y < containerSize.height / 2 ? smartCardTop : smartCardTop + 280)
+    : smartCardTop + 45;
 
   return (
     <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-x-hidden">
@@ -1075,7 +1095,8 @@ export default function NetworkPage() {
                   transition={{ type: "spring", stiffness: 350, damping: 25 }}
                   style={{
                     left: `${smartCardLeft}px`,
-                    top: `${smartCardTop}px`
+                    top: `${smartCardTop}px`,
+                    width: `${cardWidth}px`
                   }}
                   className="absolute w-[320px] sm:w-[360px] rounded-[16px] border-2 border-emerald-600 bg-background text-foreground shadow-2xl overflow-hidden font-mono pointer-events-auto"
                 >
@@ -1086,7 +1107,11 @@ export default function NetworkPage() {
                       <span>{activeMarker.name}</span>
                     </div>
                     <button
-                      onClick={() => setActivePinId(null)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        setActivePinId(null);
+                      }}
                       className="p-1 rounded-full hover:bg-white/20 text-white transition-colors"
                       title="Close Profile"
                     >
