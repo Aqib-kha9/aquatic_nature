@@ -65,12 +65,12 @@ export function Footer() {
                 ECOSYSTEM VERTICALS
              </h4>
              <ul className="space-y-3 font-mono text-xs font-bold uppercase tracking-wider text-foreground/80">
-                <li><Link href="/#ecosystem" className="hover:text-[#A8D0A6] transition-colors">AQUACONS CONSULTANCY</Link></li>
-                <li><Link href="/#ecosystem" className="hover:text-[#A8D0A6] transition-colors">AQUATIC AGRIX TRAINING</Link></li>
-                <li><Link href="/#ecosystem" className="hover:text-[#A8D0A6] transition-colors">AQUATIC BIO INPUT</Link></li>
-                <li><Link href="/#ecosystem" className="hover:text-[#A8D0A6] transition-colors">AQUATIC AQUACARE</Link></li>
-                <li><Link href="/#ecosystem" className="hover:text-[#A8D0A6] transition-colors">MAHIMA ALF ENTERPRISES</Link></li>
-                <li><Link href="/#ecosystem" className="hover:text-[#A8D0A6] transition-colors">AQUATIC FINANCE DEVELOPMENT</Link></li>
+                <li><Link href="/verticals" className="hover:text-[#A8D0A6] transition-colors">AQUACONS CONSULTANCY</Link></li>
+                <li><Link href="/products/nariva" className="hover:text-[#A8D0A6] transition-colors">NARIVA FOODS</Link></li>
+                <li><Link href="/products/mahima" className="hover:text-[#A8D0A6] transition-colors">MAHIMA ALF ENTERPRISES</Link></li>
+                <li><Link href="/products/aquaxtract" className="hover:text-[#A8D0A6] transition-colors">AQUAXTRACT WASTE-TO-WEALTH</Link></li>
+                <li><Link href="/products/bio-inputs" className="hover:text-[#A8D0A6] transition-colors">AQUATIC BIO INPUTS</Link></li>
+                <li><Link href="/products/aquacare" className="hover:text-[#A8D0A6] transition-colors">AQUATIC AQUACARE</Link></li>
              </ul>
           </div>
 
@@ -81,12 +81,12 @@ export function Footer() {
              </h4>
              <ul className="space-y-3 font-mono text-xs font-bold uppercase tracking-wider text-foreground/80">
                 <li><Link href="/" className="hover:text-[#A8D0A6] transition-colors">HOME</Link></li>
-                <li><Link href="/#about" className="hover:text-[#A8D0A6] transition-colors">ABOUT US</Link></li>
-                <li><Link href="/#team" className="hover:text-[#A8D0A6] transition-colors">OUR TEAM</Link></li>
-                <li><Link href="/#projects" className="hover:text-[#A8D0A6] transition-colors">PROJECTS & PROGRAMS</Link></li>
-                <li><Link href="/#gallery" className="hover:text-[#A8D0A6] transition-colors">MEDIA & GALLERY</Link></li>
-                <li><Link href="/#career" className="hover:text-[#A8D0A6] transition-colors">CAREER / JOIN US</Link></li>
-                <li><Link href="/#faq" className="hover:text-[#A8D0A6] transition-colors">FAQS</Link></li>
+                <li><Link href="/about" className="hover:text-[#A8D0A6] transition-colors">ABOUT US</Link></li>
+                <li><Link href="/verticals" className="hover:text-[#A8D0A6] transition-colors">OUR VERTICALS</Link></li>
+                <li><Link href="/products" className="hover:text-[#A8D0A6] transition-colors">PRODUCTS</Link></li>
+                <li><Link href="/team" className="hover:text-[#A8D0A6] transition-colors">LEADERSHIP & TEAM</Link></li>
+                <li><Link href="/network" className="hover:text-[#A8D0A6] transition-colors">PRESENCE & NETWORK</Link></li>
+                <li><Link href="/contact" className="hover:text-[#A8D0A6] transition-colors">CONTACT US</Link></li>
              </ul>
           </div>
 
@@ -96,20 +96,18 @@ export function Footer() {
                 CONTACT
              </h4>
              <div className="space-y-3 font-mono text-xs font-bold uppercase tracking-wider text-foreground/80 leading-relaxed">
-                <p className="text-foreground">+91 0755-4481984</p>
-                <p className="text-foreground">SUPPORT@AQUATICNATURE.IN</p>
+                <p className="text-foreground">+91 755-4322241</p>
+                <p className="text-foreground">INFO@AQUATICNATURE.IN</p>
                 <p className="text-foreground/70 normal-case font-sans text-xs font-semibold">
-                   TYAGI BHAWAN 4-A ASHOKA GARDEN, NEAR AXIS BANK RAISEN ROAD, BHOPAL, MADHYA PRADESH 462023
+                   REGIONAL OFFICE: C/286 UPADHYAY VILLA SHAHPURA, NEAR BANSAL HOSPITAL, BHOPAL, MADHYA PRADESH 462016
                 </p>
                 <div className="pt-2">
-                   <a
-                     href="https://maps.app.goo.gl/zAwKh7yAbi4tcuKDA"
-                     target="_blank"
-                     rel="noopener noreferrer"
+                   <Link
+                     href="/contact"
                      className="text-[11px] font-mono font-black text-[#A8D0A6] hover:underline uppercase tracking-widest"
                    >
-                     GOOGLE MAP LOCATION →
-                   </a>
+                     VIEW ALL OFFICES & LOCATIONS →
+                   </Link>
                 </div>
              </div>
           </div>

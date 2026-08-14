@@ -6,24 +6,24 @@ import Link from "next/link";
 
 const stats = [
   {
-    value: "20+",
-    label: "NGOs & Institutions",
+    value: "31+",
+    label: "NGOs Supported",
     desc: "Supported with project consultancy, DPRs, SOPs & impact assessments."
   },
   {
-    value: "570+",
-    label: "Students Trained",
-    desc: "Enabled through structured internship & skill development programs."
+    value: "29+",
+    label: "FPOs Engaged",
+    desc: "Engaged for capacity building, market linkages & input distribution."
   },
   {
-    value: "950+",
-    label: "Aquarium Projects",
+    value: "2,896+",
+    label: "Farmers Registered",
+    desc: "Empowered through sustainable agriculture, bio-inputs & livelihood support."
+  },
+  {
+    value: "1,985+",
+    label: "Aquariums Delivered",
     desc: "Delivered complete aquatic solutions, maintenance & hatchery support."
-  },
-  {
-    value: "7+",
-    label: "Food Products",
-    desc: "Launched by Mahima ALF Enterprises focusing on women-led nutrition."
   }
 ];
 

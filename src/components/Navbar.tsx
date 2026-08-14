@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
   NavigationMenu,
@@ -16,17 +17,21 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { id: "01", title: "Home", href: "/" },
-  { id: "02", title: "About Us", href: "/#about" },
-  { id: "03", title: "Our Ecosystem", href: "/#ecosystem" },
-  { id: "04", title: "Our Team", href: "/#team" },
-  { id: "05", title: "Projects & Programs", href: "/#projects" },
-  { id: "06", title: "Media & Gallery", href: "/#gallery" },
-  { id: "07", title: "Career / Join Us", href: "/#career" },
+  { id: "02", title: "About Us", href: "/about" },
+  { id: "03", title: "Our Verticals", href: "/verticals" },
+  { id: "04", title: "Products", href: "/products" },
+  { id: "05", title: "Leadership & Team", href: "/team" },
+  { id: "06", title: "Presence & Network", href: "/network" },
+  { id: "07", title: "Contact Us", href: "/contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = React.useState(false);
+
+  const isHome = pathname === "/";
+  const isSolidNav = !isHome || isScrolled;
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -60,8 +65,8 @@ export function Navbar() {
       <nav
         className={cn(
           "fixed top-0 w-full z-50 transition-all duration-300 border-b",
-          isScrolled
-            ? "bg-background/85 backdrop-blur-xl border-foreground/10 h-16 shadow-sm text-foreground"
+          isSolidNav
+            ? "bg-background/90 backdrop-blur-xl border-foreground/10 h-16 shadow-sm text-foreground"
             : "bg-transparent border-transparent h-18 text-white"
         )}
       >
@@ -76,7 +81,7 @@ export function Navbar() {
               <span
                 className={cn(
                   "font-heading text-sm sm:text-base font-black tracking-tight block whitespace-nowrap transition-colors leading-none",
-                  isScrolled ? "text-foreground" : "text-white"
+                  isSolidNav ? "text-foreground" : "text-white"
                 )}
               >
                 AQUATIC NATURE
@@ -84,7 +89,7 @@ export function Navbar() {
               <span
                 className={cn(
                   "text-[9px] font-bold tracking-widest uppercase opacity-80 transition-colors",
-                  isScrolled ? "text-foreground/60" : "text-[#87CEFA]"
+                  isSolidNav ? "text-foreground/60" : "text-[#87CEFA]"
                 )}
               >
                 PVT. LTD.
@@ -103,8 +108,8 @@ export function Navbar() {
                       className={cn(
                         navigationMenuTriggerStyle(),
                         "bg-transparent text-[10px] font-extrabold tracking-wider uppercase rounded-full transition-colors h-9 px-1.5 2xl:px-2.5",
-                        isScrolled
-                          ? "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
+                        isSolidNav
+                          ? "text-foreground/80 hover:text-foreground hover:bg-foreground/5"
                           : "text-white/80 hover:text-white hover:bg-white/10"
                       )}
                     >
@@ -118,12 +123,12 @@ export function Navbar() {
 
           {/* Desktop Right Actions */}
           <div className="hidden md:flex items-center gap-3">
-            <Link href="/#contact">
+            <Link href="/contact">
               <Button
                 variant="outline"
                 className={cn(
                   "font-black px-5 h-9 text-[10px] tracking-widest uppercase rounded-full transition-all",
-                  isScrolled
+                  isSolidNav
                     ? "border-foreground/10 hover:bg-foreground/5 text-foreground"
                     : "border-white/40 hover:bg-white/10 text-white bg-transparent hover:text-white"
                 )}
@@ -131,7 +136,7 @@ export function Navbar() {
                 Contact Us <PhoneCall className="ml-2 h-3 w-3 opacity-70" />
               </Button>
             </Link>
-            <Link href="/#career">
+            <Link href="/contact">
               <Button
                 className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black px-6 h-9 text-[10px] tracking-widest uppercase rounded-full transition-transform hover:scale-105 shadow-lg shadow-[#A8D0A6]/20"
               >
@@ -144,7 +149,7 @@ export function Navbar() {
           <button
             className={cn(
               "inline-flex items-center justify-center p-2.5 xl:hidden rounded-full transition-all active:scale-95",
-              isScrolled
+              isSolidNav
                 ? "text-foreground hover:bg-foreground/5"
                 : "text-white hover:bg-white/10"
             )}
