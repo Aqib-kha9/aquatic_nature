@@ -9,9 +9,9 @@ import Link from "next/link";
 const galleryItems = [
   {
     id: 1,
-    title: "Field Training",
-    category: "Farmer Capacity",
-    img: "/images/students.png",
+    title: "Aquatic Life Management",
+    category: "Aquaculture",
+    img: "/Aquacare All Type Aquariam Reletated Work/Picture57.jpg",
     video: "/hero-fish.mp4",
     span: "col-span-2 md:col-span-3 lg:col-span-4 lg:row-span-2",
   },
@@ -19,42 +19,42 @@ const galleryItems = [
     id: 2,
     title: "Hatchery Systems",
     category: "Aquaculture",
-    img: "/images/classroom.png",
+    img: "/Fisheries Tranning/Picture104.jpg",
     span: "lg:col-span-1 lg:row-span-1",
   },
   {
     id: 3,
     title: "Women Enterprise",
     category: "Livelihood",
-    img: "/images/hero.png",
+    img: "/Incubation Center/Picture148.jpg",
     span: "lg:col-span-2 lg:row-span-1",
   },
   {
     id: 4,
     title: "Bio Input Testing",
     category: "Soil Health",
-    img: "/images/students.png",
+    img: "/AQUATIC Nature Bio Input/Picture36.jpg",
     span: "lg:col-span-1 lg:row-span-1",
   },
   {
     id: 5,
     title: "Student Internship",
     category: "AgriX Workshop",
-    img: "/images/classroom.png",
+    img: "/Agri ex (Farmer Natural Farming traning)/Picture27.jpg",
     span: "lg:col-span-1 lg:row-span-1",
   },
   {
     id: 6,
     title: "Food Processing",
     category: "Mahima ALF",
-    img: "/images/hero.png",
+    img: "/Mahima ALF (Food Product & Marketing)/Picture67.jpg",
     span: "lg:col-span-2 lg:row-span-1",
   },
   {
     id: 7,
     title: "Aquarium Design",
     category: "AquaCare",
-    img: "/images/students.png",
+    img: "/Aquacare All Type Aquariam Reletated Work/Picture60.jpg",
     span: "lg:col-span-1 lg:row-span-1",
   }
 ];
@@ -80,9 +80,9 @@ export default function Gallery() {
                 <span className="text-xs font-mono font-bold uppercase text-foreground/60 tracking-wider">Events • Trainings • Photos</span>
                 <span className="text-[10px] text-foreground/50 font-medium">49+ Districts Media</span>
              </div>
-             <Link href="#contact">
+             <Link href="/gallery">
                <Button variant="outline" className="rounded-full px-7 h-11 text-xs font-black uppercase tracking-wider border-foreground/15 text-foreground hover:bg-[#A8D0A6] hover:text-[#101827] hover:border-[#A8D0A6] transition-all">
-                  Contact Media Team <ArrowRight className="ml-2 h-3.5 w-3.5" />
+                  View Full Gallery <ArrowRight className="ml-2 h-3.5 w-3.5" />
                </Button>
              </Link>
           </div>

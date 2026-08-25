@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
@@ -22,7 +23,8 @@ const navLinks = [
   { id: "04", title: "Products", href: "/products" },
   { id: "05", title: "Leadership & Team", href: "/team" },
   { id: "06", title: "Presence & Network", href: "/network" },
-  { id: "07", title: "Contact Us", href: "/contact" },
+  { id: "07", title: "Gallery", href: "/gallery" },
+  { id: "08", title: "Careers", href: "/careers" },
 ];
 
 export function Navbar() {
@@ -73,9 +75,9 @@ export function Navbar() {
         <div className="container mx-auto px-5 sm:px-6 lg:px-3 h-full flex items-center justify-between max-w-[1400px]">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-full bg-[#A8D0A6] flex items-center justify-center text-[#101827] transition-transform group-hover:scale-105 shadow-md">
-              <Waves className="h-5 w-5 stroke-[2]" />
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative w-12 h-12 transition-transform duration-300 group-hover:scale-105">
+              <Image src="/logo.png" alt="Aquatic Nature Logo" fill className="object-contain" priority />
             </div>
             <div className="flex flex-col">
               <span
@@ -88,7 +90,7 @@ export function Navbar() {
               </span>
               <span
                 className={cn(
-                  "text-[9px] font-bold tracking-widest uppercase opacity-80 transition-colors",
+                  "text-[9px] font-bold tracking-widest uppercase opacity-80 transition-colors mt-0.5",
                   isSolidNav ? "text-foreground/60" : "text-[#87CEFA]"
                 )}
               >
@@ -98,25 +100,29 @@ export function Navbar() {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden xl:flex xl:items-center xl:gap-0.5 absolute left-1/2 -translate-x-1/2">
+          <div className="hidden xl:flex xl:items-center xl:gap-0.5 absolute left-[48%] 2xl:left-1/2 -translate-x-1/2">
             <NavigationMenu>
               <NavigationMenuList className="gap-0.5">
-                {navLinks.map((link) => (
+                {navLinks.map((link) => {
+                  const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+                  return (
                   <NavigationMenuItem key={link.title}>
                     <NavigationMenuLink
                       href={link.href}
                       className={cn(
                         navigationMenuTriggerStyle(),
-                        "bg-transparent text-[10px] font-extrabold tracking-wider uppercase rounded-full transition-colors h-9 px-1.5 2xl:px-2.5",
+                        "bg-transparent text-[10px] font-extrabold tracking-wider uppercase transition-colors h-9 px-1.5 2xl:px-2.5",
+                        isActive ? "text-[#A8D0A6] font-black rounded-full" : 
                         isSolidNav
-                          ? "text-foreground/80 hover:text-foreground hover:bg-foreground/5"
-                          : "text-white/80 hover:text-white hover:bg-white/10"
+                          ? "rounded-full text-foreground/80 hover:text-foreground hover:bg-foreground/5"
+                          : "rounded-full text-white/80 hover:text-white hover:bg-white/10"
                       )}
                     >
                       {link.title}
                     </NavigationMenuLink>
                   </NavigationMenuItem>
-                ))}
+                  );
+                })}
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -136,7 +142,7 @@ export function Navbar() {
                 Contact Us <PhoneCall className="ml-2 h-3 w-3 opacity-70" />
               </Button>
             </Link>
-            <Link href="/contact">
+            <Link href="/careers">
               <Button
                 className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black px-6 h-9 text-[10px] tracking-widest uppercase rounded-full transition-transform hover:scale-105 shadow-lg shadow-[#A8D0A6]/20"
               >
@@ -173,9 +179,9 @@ export function Navbar() {
           >
             {/* Header inside Mobile Drawer */}
             <div className="flex items-center justify-between pb-6 border-b border-foreground/10 shrink-0">
-              <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-full bg-[#A8D0A6] flex items-center justify-center text-[#101827] shadow-md">
-                  <Waves className="h-5 w-5 stroke-[2]" />
+              <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3">
+                <div className="relative w-12 h-12 transition-transform duration-300 hover:scale-105">
+                  <Image src="/logo.png" alt="Aquatic Nature Logo" fill className="object-contain" priority />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-heading text-base font-black tracking-tight block leading-none text-foreground">
@@ -198,7 +204,9 @@ export function Navbar() {
 
             {/* Staggered Animated Nav Links */}
             <div className="py-6 space-y-1.5 my-auto">
-              {navLinks.map((link, idx) => (
+              {navLinks.map((link, idx) => {
+                const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href));
+                return (
                 <motion.div
                   key={link.title}
                   initial={{ opacity: 0, x: -20 }}
@@ -208,26 +216,30 @@ export function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setIsOpen(false)}
-                    className="group flex items-center justify-between py-3.5 px-4 rounded-2xl hover:bg-foreground/5 border border-transparent hover:border-foreground/10 transition-all duration-300"
+                    className={cn(
+                      "group flex items-center justify-between py-3.5 px-4 rounded-2xl transition-all duration-300",
+                      isActive ? "bg-foreground/5" : "hover:bg-foreground/5 border border-transparent hover:border-foreground/10"
+                    )}
                   >
                     <div className="flex items-center gap-4">
-                      <span className="font-mono text-xs font-bold text-foreground/50 group-hover:text-foreground transition-colors">
+                      <span className={cn("font-mono text-xs font-bold transition-colors", isActive ? "text-[#A8D0A6]" : "text-foreground/50 group-hover:text-foreground")}>
                         {link.id}
                       </span>
-                      <span className="font-heading text-base sm:text-lg font-black tracking-tight text-foreground/90 group-hover:text-foreground uppercase transition-colors">
+                      <span className={cn("font-heading text-base sm:text-lg font-black tracking-tight transition-colors", isActive ? "text-[#A8D0A6]" : "text-foreground/90 group-hover:text-foreground")}>
                         {link.title}
                       </span>
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-foreground/30 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    <ArrowUpRight className={cn("h-4 w-4 transition-all", isActive ? "text-[#A8D0A6] translate-x-0.5 -translate-y-0.5" : "text-foreground/30 group-hover:text-foreground group-hover:translate-x-0.5 group-hover:-translate-y-0.5")} />
                   </Link>
                 </motion.div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Footer Action Buttons & Info */}
             <div className="pt-6 border-t border-foreground/10 space-y-4 shrink-0">
               <div className="grid grid-cols-2 gap-3">
-                <Link href="/#contact" onClick={() => setIsOpen(false)}>
+                <Link href="/contact" onClick={() => setIsOpen(false)}>
                   <Button
                     variant="outline"
                     className="w-full border-foreground/20 hover:bg-foreground/5 text-foreground font-black py-5 rounded-full text-[10px] sm:text-[11px] tracking-widest uppercase bg-transparent"
@@ -235,7 +247,7 @@ export function Navbar() {
                     Contact Us <PhoneCall className="ml-2 h-3.5 w-3.5 text-foreground/70" />
                   </Button>
                 </Link>
-                <Link href="/#career" onClick={() => setIsOpen(false)}>
+                <Link href="/careers" onClick={() => setIsOpen(false)}>
                   <Button
                     className="w-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-black py-5 rounded-full text-[10px] sm:text-[11px] tracking-widest uppercase shadow-md"
                   >

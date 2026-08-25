@@ -16,7 +16,7 @@ export default function ToppersSpotlight() {
       unit: "Consultancy & Institutional Support",
       title: "AQUACONS Consultancy",
       desc: "Successfully provided consultancy services to 15 NGOs, 10 FPOs, and 20+ SHGs. Supported organizations in project planning, DPR preparation, impact assessment, and SOP development and reporting.",
-      image: "/images/why_choose_iqra_main.png",
+      image: "/AQUACONS Baseline Survey & Monitoring/Picture13.jpg",
       tag: "AQUACONS",
       highlights: ["15 NGOs & 10 FPOs", "20+ SHGs Supported", "DPR & SOP Reporting"],
       statLabel: "Consultancy Impact"
@@ -27,7 +27,7 @@ export default function ToppersSpotlight() {
       unit: "Training & Internship Impact",
       title: "AQUATIC AgriX Training",
       desc: "Enabled 570+ students through structured internship and training programs. Reached 2,000+ farmers with capacity-building, field training and advisory services.",
-      image: "/images/classroom.png",
+      image: "/Agri ex (Farmer Natural Farming traning)/Picture25.jpg",
       tag: "AQUATIC AgriX",
       highlights: ["570+ Students Trained", "2,000+ Farmers Reached", "Field Exposure & Advisory"],
       statLabel: "Training Impact"
@@ -38,7 +38,7 @@ export default function ToppersSpotlight() {
       unit: "Aquarium & Aquatic Services",
       title: "AQUATIC AquaCare",
       desc: "Delivered 950+ aquarium services, including designing, installation, maintenance and aquatic health support for homes, offices and institutions.",
-      image: "/images/eco_aquacare.png",
+      image: "/Aquacare All Type Aquariam Reletated Work/Picture59.jpg",
       tag: "AQUATIC AquaCare",
       highlights: ["950+ Services Delivered", "Homes, Offices & Institutions", "Aquatic Health Support"],
       statLabel: "Aquatic Projects"
@@ -49,7 +49,7 @@ export default function ToppersSpotlight() {
       unit: "Food Processing & Value Addition",
       title: "Mahima ALF Enterprises",
       desc: "Successfully launched 7+ food products, focusing on nutrition, quality and women-led manufacturing converting farm produce into high-quality food.",
-      image: "/images/eco_mahima.png",
+      image: "/Mahima ALF (Food Product & Marketing)/Picture66.jpg",
       tag: "Mahima ALF Enterprises",
       highlights: ["7+ Food Products", "Women-Led Manufacturing", "Nutritious & Safe Quality"],
       statLabel: "Food Products"
@@ -60,7 +60,7 @@ export default function ToppersSpotlight() {
       unit: "Sustainable Agriculture Inputs",
       title: "AQUATIC Nature Bio Input",
       desc: "Supported farmers across the Bundelkhand region by providing bio-inputs, organic solutions and sustainable farming guidance, contributing to improved productivity and soil health.",
-      image: "/images/eco_bioinput.png",
+      image: "/AQUATIC Nature Bio Input/Picture35.jpg",
       tag: "AQUATIC Nature Bio Input",
       highlights: ["Bundelkhand Farmer Support", "Organic Bio-Inputs", "Soil Health & Yields"],
       statLabel: "Agriculture Coverage"
@@ -242,7 +242,7 @@ export default function ToppersSpotlight() {
                       </span>
                     </div>
 
-                    <h3 className="text-sm sm:text-base font-black uppercase tracking-tight text-foreground">
+                    <h3 className="text-sm sm:text-base font-black tracking-tight text-foreground">
                       {activeItem.title}
                     </h3>
 

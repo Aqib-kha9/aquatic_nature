@@ -119,7 +119,7 @@ export default function StatsBar() {
               transition={{ delay: i * 0.1 }}
               className="flex flex-col"
             >
-              <h3 className="text-4xl lg:text-6xl font-extrabold tracking-tighter leading-none mb-4 uppercase text-foreground">
+              <h3 className="text-4xl lg:text-6xl font-extrabold tracking-tighter leading-none mb-4 text-foreground">
                 {stat.value}
               </h3>
               <div className="space-y-2">

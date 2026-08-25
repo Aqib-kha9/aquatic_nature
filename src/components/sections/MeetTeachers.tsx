@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkle } from "lucide-react";
+import { Sparkle, ArrowRight, X } from "lucide-react";
+import Link from "next/link";
 
 const teamMembers = [
   {
@@ -41,7 +42,7 @@ const teamMembers = [
   }
 ];
 
-function TeamCard({ member, index }: { member: typeof teamMembers[0]; index: number }) {
+function TeamCard({ member, index, onImageClick }: { member: typeof teamMembers[0]; index: number; onImageClick: () => void }) {
   const [showBio, setShowBio] = useState(false);
 
   return (
@@ -54,7 +55,10 @@ function TeamCard({ member, index }: { member: typeof teamMembers[0]; index: num
       className="flex flex-col group cursor-pointer"
     >
       {/* Portrait */}
-      <div className="relative aspect-[4/5] rounded-[15px] overflow-hidden mb-4 bg-accent border border-foreground/5 group-hover:shadow-2xl transition-shadow duration-500">
+      <div 
+        onClick={onImageClick}
+        className="relative aspect-[4/5] rounded-[15px] overflow-hidden mb-4 bg-accent border border-foreground/5 group-hover:shadow-2xl transition-shadow duration-500 cursor-pointer"
+      >
         <Image
           src={member.image}
           alt={member.name}
@@ -106,6 +110,8 @@ function TeamCard({ member, index }: { member: typeof teamMembers[0]; index: num
 }
 
 export default function MeetTeachers() {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
   return (
     <section id="team" className="relative w-full py-16 lg:py-24 px-2 bg-background border-t border-foreground/5 overflow-hidden font-heading">
       <div className="max-w-[1400px] mx-auto">
@@ -139,17 +145,57 @@ export default function MeetTeachers() {
              <p className="text-xs lg:text-sm text-foreground/80 leading-relaxed font-light italic">
                &ldquo;Our team of experienced leaders and specialists guide every vertical to deliver real ground impact across all districts.&rdquo;
              </p>
+             <Link 
+               href="/team" 
+               className="inline-flex items-center gap-2 mt-5 text-[10px] sm:text-xs font-mono font-black text-foreground hover:text-[#A8D0A6] uppercase tracking-widest transition-all border-b-2 border-transparent hover:border-[#A8D0A6] pb-0.5 w-fit group"
+             >
+               VIEW FULL TEAM DIRECTORY <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+             </Link>
           </motion.div>
         </div>
 
         {/* ── Portrait Grid ── */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
           {teamMembers.map((member, i) => (
-            <TeamCard key={i} member={member} index={i} />
+            <TeamCard key={i} member={member} index={i} onImageClick={() => setSelectedImage(member.image)} />
           ))}
         </div>
 
       </div>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+            onClick={() => setSelectedImage(null)}
+          >
+            <button 
+              className="absolute top-6 right-6 text-white hover:text-[#A8D0A6] transition-colors"
+              onClick={() => setSelectedImage(null)}
+            >
+              <X className="w-8 h-8" />
+            </button>
+            <motion.div
+              initial={{ scale: 0.95 }}
+              animate={{ scale: 1 }}
+              exit={{ scale: 0.95 }}
+              className="relative w-full max-w-2xl aspect-[4/5] sm:aspect-[3/4] max-h-[85vh] rounded-[15px] overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image 
+                src={selectedImage}
+                alt="Team Member"
+                fill
+                className="object-contain"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

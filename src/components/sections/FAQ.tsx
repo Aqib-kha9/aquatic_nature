@@ -33,7 +33,7 @@ const faqData = [
     id: 5,
     category: "Geographic Footprint",
     question: "Where is AQUATIC Nature located and what areas do you cover?",
-    answer: "Our head office is in Bhopal, Madhya Pradesh (Tyagi Bhawan, Ashoka Garden, Raisen Road). We have active project footprints across Bundelkhand, Maihar, Airajpur, and 49+ districts in central India."
+    answer: "Our head office is in Bhopal, Madhya Pradesh (Shahpura Near Bansal Hospital , Bhopal 462016). We have active project footprints across Bundelkhand, Maihar, Airajpur, and 49+ districts in central India."
   },
   {
     id: 6,

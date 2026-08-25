@@ -11,28 +11,28 @@ const testimonials = [
     role: "NGO Development Director", 
     location: "Madhya Pradesh",
     quote: "AQUACONS prepared our Detailed Project Reports (DPRs) and SOPs with utmost technical precision. Their impact assessment studies are thoroughly evidence-based.",
-    img: "/images/alumni_3.png" 
+    img: "/images/avatar_placeholder.svg" 
   },
   { 
     name: "Rameshwar Patel", 
     role: "Progressive Farmer & Bio-Input User", 
     location: "Bundelkhand, MP",
     quote: "Aquatic Nature Bio Inputs improved our soil health and crop resilience significantly. The soil testing guidance helped us transition towards sustainable farming with higher yields.",
-    img: "/images/alumni_1.png" 
+    img: "/images/avatar_placeholder.svg" 
   },
   { 
     name: "Sunita Verma", 
     role: "SHG Enterprise Lead, Mahima ALF", 
     location: "Bhopal, MP",
     quote: "Through Mahima ALF Enterprises, rural women in our block have gained direct employment, financial independence, and pride in producing quality nutritious food products.",
-    img: "/images/alumni_2.png" 
+    img: "/images/avatar_placeholder.svg" 
   },
   { 
     name: "Dr. Ananya Roy", 
     role: "Aquaculture Project Consultant", 
     location: "Indore, MP",
     quote: "AQUATIC AquaCare delivered turnkey biofloc setup & aquarium maintenance for our commercial units. Their technical support & aquatic medicine advisory are top-notch.",
-    img: "/images/meet_team.png" 
+    img: "/images/avatar_placeholder.svg" 
   }
 ];
 
@@ -148,7 +148,7 @@ export default function Testimonials() {
                   {/* Authorship Row */}
                   <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-8 border-t border-foreground/10 pt-4 sm:pt-8">
                      <div className="space-y-1 sm:space-y-2">
-                        <h4 className="text-base sm:text-xl md:text-2xl font-black text-foreground uppercase leading-none">
+                        <h4 className="text-base sm:text-xl md:text-2xl font-black text-foreground leading-none">
                           {testimonials[current].name}
                         </h4>
                         <div className="flex items-center gap-2 sm:gap-3">

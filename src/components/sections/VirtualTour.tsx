@@ -13,7 +13,7 @@ export default function VirtualTour() {
               <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
               <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">EXPERIENCE AQUATIC NATURE</span>
             </div>
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-foreground uppercase">
+            <h2 className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-foreground">
               GROUND IMPACT <br /> & FIELD OVERVIEW
             </h2>
           </div>
@@ -31,7 +31,7 @@ export default function VirtualTour() {
         >
           <video
             src="/hero-mne.mp4"
-            poster="/images/hero.png"
+            poster="/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg"
             autoPlay
             loop
             muted

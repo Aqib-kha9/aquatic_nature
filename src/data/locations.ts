@@ -28,12 +28,12 @@ export const OFFICES: OfficeLocation[] = [
   {
     type: "Regional Office",
     name: "AQUATIC Nature Regional Office",
-    address: "C/286 Upadhyay Villa Shahpura, Near Bansal Hospital",
+    address: "Shahpura Near Bansal Hospital , Bhopal 462016",
     city: "Bhopal",
     state: "Madhya Pradesh",
     pincode: "462016",
     phone: "+91 755-4322241",
-    email: "info@aquaticnature.in"
+    email: "info@aquaticnature.in / New Mail Id"
   },
   {
     type: "Corporate Office",

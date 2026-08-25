@@ -55,7 +55,7 @@ export default function Facilities() {
              >
                <video 
                  src="/hero-consultancy.mp4" 
-                 poster="/images/classroom.png"
+                 poster="/Mahima ALF (Food Product & Marketing)/Picture66.jpg"
                  autoPlay loop muted playsInline 
                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[0.2] group-hover:grayscale-0" 
                />
@@ -87,9 +87,9 @@ export default function Facilities() {
            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-auto lg:h-[380px]">
               
               {[
-                { title: "AQUATIC", highlight: "AgriX", suffix: "Unit", sub: "TRAINING & STUDENT INTERNSHIPS", vid: "/hero-agri.mp4", poster: "/images/hero.png" },
-                { title: "Bio", highlight: "Input", suffix: "Supply", sub: "ECO-FRIENDLY SOIL HEALTH", vid: "/hero-bioinput.mp4", poster: "/images/classroom.png" },
-                { title: "Mahima", highlight: "ALF", suffix: "Enterprises", sub: "WOMEN FOOD PROCESSING", vid: "/hero-mne.mp4", poster: "/images/student_success.png" }
+                { title: "AQUATIC", highlight: "AgriX", suffix: "Unit", sub: "TRAINING & STUDENT INTERNSHIPS", vid: "/hero-agri.mp4", poster: "/Mahima ALF (Food Product & Marketing)/Picture67.jpg" },
+                { title: "Bio", highlight: "Input", suffix: "Supply", sub: "ECO-FRIENDLY SOIL HEALTH", vid: "/hero-bioinput.mp4", poster: "/Mahima ALF (Food Product & Marketing)/Picture69.jpg" },
+                { title: "Mahima", highlight: "ALF", suffix: "Enterprises", sub: "WOMEN FOOD PROCESSING", vid: "/hero-mne.mp4", poster: "/AQUACONS Baseline Survey & Monitoring/Picture16.jpg" }
               ].map((f, i) => (
                 <motion.div 
                   key={i}

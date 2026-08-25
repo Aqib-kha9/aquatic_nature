@@ -35,7 +35,7 @@ export default function FormModal({ isOpen, onClose, type }: FormModalProps) {
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
               <div>
-                <h2 className="text-3xl font-black tracking-tighter text-foreground leading-none italic uppercase">
+                <h2 className="text-3xl font-black tracking-tighter text-foreground leading-none italic">
                   {type === "admission" ? "Admissions" : "Contact Us"}
                 </h2>
                 <p className="text-foreground/40 text-[10px] font-bold tracking-widest uppercase mt-2">

@@ -12,6 +12,7 @@ export interface HeroSlide {
   description: string;
   videoSrc: string;
   fallbackVideoSrc?: string;
+  posterSrc: string;
   ctaText: string;
   ctaHref: string;
   moreText: string;
@@ -27,6 +28,7 @@ const heroSlides: HeroSlide[] = [
     description: "2,896+ Registered Farmers • Sustainable Organic Bio-Inputs & Advisory",
     videoSrc: "/hero-agri.mp4",
     fallbackVideoSrc: "/hero-agri.mp4",
+    posterSrc: "/Agri ex (Farmer Natural Farming traning)/Picture23.jpg",
     ctaText: "EXPLORE VERTICALS",
     ctaHref: "/verticals",
     moreText: "ABOUT US",
@@ -40,6 +42,7 @@ const heroSlides: HeroSlide[] = [
     description: "1,985+ Aquariums Delivered • Fish Farming, Feed & Hatchery Management",
     videoSrc: "/hero-fish.mp4",
     fallbackVideoSrc: "/hero-fish.mp4",
+    posterSrc: "/Aquacare All Type Aquariam Reletated Work/Picture57.jpg",
     ctaText: "AQUACULTURE SOLUTIONS",
     ctaHref: "/products/aquacare",
     moreText: "VIEW NETWORK",
@@ -53,6 +56,7 @@ const heroSlides: HeroSlide[] = [
     description: "12+ Bio-Inputs & Sea Power Organic Soil Growth Promoters",
     videoSrc: "/hero-bioinput.mp4",
     fallbackVideoSrc: "/hero-bioinput.mp4",
+    posterSrc: "/AQUATIC Nature Bio Input/Picture33.jpg",
     ctaText: "BIO-INPUT CATALOG",
     ctaHref: "/products/bio-inputs",
     moreText: "EXPLORE PRODUCTS",
@@ -66,6 +70,7 @@ const heroSlides: HeroSlide[] = [
     description: "31+ NGOs & 29+ FPOs Supported • Detailed Project Reports (DPRs)",
     videoSrc: "/hero-consultancy.mp4",
     fallbackVideoSrc: "/hero-consultancy.mp4",
+    posterSrc: "/AQUACONS Baseline Survey & Monitoring/Picture10.jpg",
     ctaText: "AQUACONS ADVISORY",
     ctaHref: "/verticals",
     moreText: "MEET LEADERSHIP",
@@ -79,6 +84,7 @@ const heroSlides: HeroSlide[] = [
     description: "14+ Waste Mgmt Products • Processing Fish & Poultry Waste to Bio-Fertilizers",
     videoSrc: "/hero-mne.mp4",
     fallbackVideoSrc: "/hero-mne.mp4",
+    posterSrc: "/Mahima ALF (Food Product & Marketing)/Picture64.jpg",
     ctaText: "AQUAXTRACT RANGE",
     ctaHref: "/products/aquaxtract",
     moreText: "STATE CLUSTERS",
@@ -114,11 +120,14 @@ export default function HeroSection() {
               loop
               muted
               playsInline
+              poster={item.posterSrc}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
                 isVideoActive ? "opacity-100 z-[1]" : "opacity-0 z-0 pointer-events-none"
               }`}
             >
-              <source src={item.videoSrc} type="video/mp4" />
+              {item.videoSrc && (
+                <source src={item.videoSrc} type="video/mp4" />
+              )}
               {item.fallbackVideoSrc && (
                 <source src={item.fallbackVideoSrc} type="video/mp4" />
               )}
@@ -136,7 +145,7 @@ export default function HeroSection() {
           <div key={slide.id} className="lg:col-span-10 space-y-1 sm:space-y-2 transition-all duration-700 ease-in-out">
             
             {/* Title Line 1 */}
-            <h1 className="font-hero-heading font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight leading-none uppercase">
+            <h1 className="font-hero-heading font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight leading-none">
               {slide.titleLine1}
             </h1>
 
@@ -146,7 +155,7 @@ export default function HeroSection() {
             </div>
 
             {/* Title Line 2 */}
-            <div className="font-hero-heading font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight leading-none uppercase">
+            <div className="font-hero-heading font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight leading-none">
               {slide.titleLine2}
             </div>
           </div>

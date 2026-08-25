@@ -53,7 +53,7 @@ export default function Contact() {
             {/* Direct Action Pill Buttons */}
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="https://maps.app.goo.gl/zAwKh7yAbi4tcuKDA"
+                href="https://www.google.com/maps/search/?api=1&query=Bansal+Hospital,+Shahpura,+Bhopal,+Madhya+Pradesh"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-background font-black text-xs hover:opacity-90 transition-all shadow-md uppercase tracking-wider"
@@ -82,7 +82,7 @@ export default function Contact() {
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Office Address</span>
                 <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
-                  Tyagi Bhawan 4-A Ashoka Garden, Near Axis Bank Raisen Road, Bhopal MP 462023
+                  Shahpura Near Bansal Hospital , Bhopal 462016
                 </p>
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function Contact() {
           <div className="lg:col-span-6 w-full min-h-[420px] lg:min-h-[500px] rounded-[15px] overflow-hidden border border-foreground/15 relative">
              <iframe
                title="AQUATIC Nature Bhopal Headquarters Map"
-               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3665.4199925206775!2d77.4418!3d23.2458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c42738a1a361b%3A0x8e8749a21dbbc5f1!2sAshoka%20Garden%2C%20Bhopal%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+               src="https://maps.google.com/maps?q=Bansal%20Hospital,%20Shahpura,%20Bhopal,%20Madhya%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
                className="w-full h-full min-h-[420px] lg:min-h-[500px] border-0"
                allowFullScreen
                loading="lazy"
@@ -197,14 +197,16 @@ function EnquiryForm() {
           className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer"
           defaultValue=""
         >
-          <option value="" disabled>Subject (Vertical of Interest)</option>
-          <option value="aquacons">AQUACONS (Consultancy & DPR Planning)</option>
-          <option value="agrix">AQUATIC AgriX (Internships & Youth Skill Training)</option>
-          <option value="bioinput">AQUATIC Nature Bio Input (Soil Diagnostics & Organic Fertilizers)</option>
-          <option value="aquacare">AQUATIC AquaCare (Aquarium Design, Maintenance & Biofloc)</option>
-          <option value="mahima">Mahima ALF Enterprises (Women Food Processing Unit)</option>
-          <option value="finance">AQUATIC Finance Development (SHG & Rural Credit Support)</option>
-          <option value="general">General Corporate Enquiry</option>
+          <option value="" disabled>Subject (Area of Interest / Service)</option>
+          <option value="agriculture">Agriculture & Agri-Enterprise (Farm Advisory, Organic Inputs)</option>
+          <option value="aquaculture">Aquaculture & Fisheries (Pond Management, Hatchery, Feed)</option>
+          <option value="food-processing">Food Processing & Manufacturing (Multigrain, Namkeen)</option>
+          <option value="rural-enterprise">Rural Enterprise & Livelihood (SHG, Micro-Finance, Training)</option>
+          <option value="consultancy">Consultancy & DPR (Govt Advisory, Impact Assessment)</option>
+          <option value="technology">Products & Tech (Bio-Inputs, AquaXtract, Custom Aquariums)</option>
+          <option value="incubation">Incubation & Bio-Research (Rural Livelihood, Bio-Testing)</option>
+          <option value="career-academy">Student Training & Internships (AgriXa Academy, AgriX)</option>
+          <option value="general">General Corporate Enquiry / Other</option>
         </select>
         <ChevronDown className="w-4 h-4 text-foreground/50 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
       </div>

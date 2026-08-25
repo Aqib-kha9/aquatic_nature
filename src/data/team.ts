@@ -10,132 +10,184 @@ export interface TeamMember {
 
 export const TOP_LEADERSHIP: TeamMember[] = [
   {
-    id: "ankit-upadhyay",
-    name: "Dr. Ankit R. Upadhyay",
+    id: "id-1",
+    name: "Dr. Ankit R. Upadhayay",
     role: "Chairman",
     category: "Leadership",
     image: "/images/Dr._Ankit_R_Upadhyay_team.jpeg"
   },
   {
-    id: "sudheer-kol",
+    id: "id-2",
     name: "Mr. Sudheer Kol",
-    role: "Managing Director (MD)",
+    role: "Managing Director",
     category: "Leadership",
     image: "/images/Mr._Sudheer_Kol.jpeg"
   },
   {
-    id: "ramandeep-kaur",
+    id: "id-3",
     name: "Miss Raman Deep Kaur",
-    role: "Founder & Chief Executive Officer (CEO)",
+    role: "Chief Executive Officer",
     category: "Leadership",
     image: "/images/Miss_Raman_Deep_Kaur.jpeg"
-  }
+  },
 ];
 
 export const MANAGEMENT_OPERATIONS: TeamMember[] = [
   {
-    id: "prateek-singh",
+    id: "id-4",
     name: "Mr. Prateek Singh",
-    role: "Chief Financial Officer (CFO)",
+    role: "Chief Functional Officer",
     category: "Management & Operations",
-    image: "/images/alumni_1.png"
+    image: "/Team/Prateek%20Singh.jpg"
   },
   {
-    id: "yashwardan-singh",
-    name: "Mr. Yashwardan Singh",
-    role: "Company Project Manager",
+    id: "id-5",
+    name: "Mr. Yashwardhan Singh",
+    role: "Project Head",
     category: "Management & Operations",
     image: "/images/Shri_Yashwardan_Singh.jpeg"
   },
   {
-    id: "rakhi-sharnagat-ops",
-    name: "Mrs. Rakhi Sharnagat",
-    role: "Project Operations Head",
-    location: "Regional Office, Bhopal",
+    id: "id-8",
+    name: "Mrs. Pushpa Kushawaha",
+    role: "Food Processing Unit/Production Head",
     category: "Management & Operations",
-    image: "/images/alumni_2.png"
+    image: "/Team/Pushpa%20Kushawaha.jpg"
   },
   {
-    id: "virendra-yadav",
-    name: "Mr. Virendra Prasad Yadav",
-    role: "Marketing Manager",
+    id: "id-9",
+    name: "Mr. Ravikant Dhurvey",
+    role: "HR Head",
     category: "Management & Operations",
-    image: "/images/alumni_3.png"
+    image: "/Team/Ravikant%20Dhurvey.jpg"
   },
   {
-    id: "ravikant-dhurway",
-    name: "Mr. Ravikant Dhurway",
-    role: "HR Manager",
+    id: "id-10",
+    name: "Mrs. Rakhi Sharanagat",
+    role: "Project Operational Head",
     category: "Management & Operations",
-    image: "/images/parent_1.png"
+    image: "/Team/Rakhi%20Sharanagat.jpg"
   },
   {
-    id: "pushpa-kushwaha",
-    name: "Mrs. Pushpa Kushwaha",
-    role: "Head — Food Processing Unit",
-    category: "Management & Operations",
-    image: "/images/parent_2.png"
-  },
-  {
-    id: "kamlesh-garg",
-    name: "Mr. Kamlesh Kumar Garg",
-    role: "Branch Head",
-    category: "Management & Operations",
-    image: "/images/alumni_1.png"
-  },
-  {
-    id: "arun-sharma",
+    id: "id-11",
     name: "Mr. Arun Sharma",
-    role: "Company Accountant",
+    role: "Accountant",
     category: "Management & Operations",
-    image: "/images/alumni_2.png"
+    image: "/Team/Arun%20Sharma.jpg"
   },
   {
-    id: "rakhi-sanagat",
-    name: "Mrs. Rakhi Sanagat",
-    role: "Office Assistant",
+    id: "id-13",
+    name: "Miss Nupoor Khandelval",
+    role: "Development & Business Analysis",
     category: "Management & Operations",
-    image: "/images/alumni_3.png"
+    image: "/Team/Nupoor%20Khandelval.jpg"
   },
   {
-    id: "renu-karn",
-    name: "Miss. Renu Karn",
+    id: "id-19",
+    name: "Miss Pooja Singh",
+    role: "Office Assistant(R.O.)",
+    category: "Management & Operations",
+    image: "/Team/Pooja%20Singh.jpg"
+  },
+  {
+    id: "id-20",
+    name: "Miss Renu Rajput",
     role: "Office Assistant",
     category: "Management & Operations",
-    image: "/images/parent_1.png"
-  }
+    image: "/Team/Renu%20Rajput.jpg"
+  },
+  {
+    id: "id-21",
+    name: "Mr. Virendra Prasad Yadav",
+    role: "Marketing Head",
+    category: "Management & Operations",
+    image: "/Team/Virendra%20Prasad%20Yadav.png"
+  },
+  {
+    id: "id-23",
+    name: "Mr. Surendra Dalvi",
+    role: "Sales Executive",
+    category: "Management & Operations",
+    image: "/Team/Surendra%20Dalvi.jpg"
+  },
 ];
 
 export const REGIONAL_PROJECT_TEAM: TeamMember[] = [
   {
-    id: "devvrat-sharnagat",
-    name: "Mr. Devvrat Sharnagat",
-    role: "Rural Development Project Manager",
+    id: "id-6",
+    name: "Mr. Shrinarayan Shukla",
+    role: "State Head",
     category: "Regional Project Team",
-    image: "/images/alumni_1.png"
+    image: "/Team/Shrinarayan%20Shukla.jpg"
   },
   {
-    id: "shrinraya-shukla",
-    name: "Mr. Shrinraya Shukla",
-    role: "Uttar Pradesh State Head",
+    id: "id-7",
+    name: "Mr. Kamlesh Kumar Garg",
+    role: "Branch Head",
     category: "Regional Project Team",
-    location: "Uttar Pradesh",
-    image: "/images/alumni_2.png"
+    image: "/Team/Kamlesh%20Kumar%20Garg.jpg"
   },
   {
-    id: "manish-chhatarpur",
-    name: "Mr. Manish",
-    role: "Project Head — Chhatarpur",
+    id: "id-12",
+    name: "Mr. Anand Singh",
+    role: "Zonal Manager",
     category: "Regional Project Team",
-    location: "Chhatarpur, MP",
-    image: "/images/alumni_3.png"
+    image: "/Team/Anand%20Singh.jpg"
   },
   {
-    id: "azad-singh",
-    name: "Shri Azad Singh",
-    role: "Project Manager — Satna (BRACI)",
+    id: "id-14",
+    name: "Mr. Azad Singh",
+    role: "Satna Branch Manager",
     category: "Regional Project Team",
-    location: "Satna, MP",
-    image: "/images/parent_1.png"
-  }
+    image: "/Team/Azad%20Singh.jpg"
+  },
+  {
+    id: "id-15",
+    name: "Mr. Parthvi Singh Rajput",
+    role: "District Project Manager",
+    category: "Regional Project Team",
+    image: "/Team/Parthvi%20Singh%20Rajput.jpg"
+  },
+  {
+    id: "id-16",
+    name: "Mr. Dev Varat Sharnagt",
+    role: "Rural Development Manager",
+    category: "Regional Project Team",
+    image: "/Team/Dev%20Varat%20Sharnagt.jpg"
+  },
+  {
+    id: "id-17",
+    name: "Mr. Mohit Agnihotri",
+    role: "District Head",
+    category: "Regional Project Team",
+    image: "/Team/Mohit%20Agnihotri.png"
+  },
+  {
+    id: "id-18",
+    name: "Miss Rama Pandey",
+    role: "Chhatarpur Agri Coordinator",
+    category: "Regional Project Team",
+    image: "/Team/Rama%20Pandey.jpg"
+  },
+  {
+    id: "id-22",
+    name: "Miss Roshni Gautam",
+    role: "Satna Office Assistance",
+    category: "Regional Project Team",
+    image: "/Team/Roshni%20Gautam.jpg"
+  },
+  {
+    id: "id-24",
+    name: "Mr. Ankit Choudhary",
+    role: "Project Manager",
+    category: "Regional Project Team",
+    image: "/Team/Ankit%20Choudhary.jpg"
+  },
+  {
+    id: "id-25",
+    name: "Mr. Jigyanshu Singh",
+    role: "Project Co-ordinator",
+    category: "Regional Project Team",
+    image: "/Team/Jigyanshu%20Singh.jpg"
+  },
 ];

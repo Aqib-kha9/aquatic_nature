@@ -14,7 +14,7 @@ const ongoingProjects = [
     title: "Women Training Center – Airajpur",
     desc: "Established a Women Training Center at Airajpur, focusing on skill development, livelihood enhancement and entrepreneurship for rural women.",
     location: "Airajpur",
-    img: "/images/students.png",
+    img: "/Incubation Center/Picture147.jpg",
     highlights: ["Women Entrepreneurship", "Livelihood Training", "Skill Certification"]
   },
   {
@@ -23,7 +23,7 @@ const ongoingProjects = [
     title: "Impact Assessment – Jal Jeevan Mission (Bhabhra Block)",
     desc: "Conducting a comprehensive impact assessment study in Bhabhra Block under the Jal Jeevan Mission, evaluating service delivery, community outcomes and sustainability.",
     location: "Bhabhra Block",
-    img: "/images/hero.png",
+    img: "/AQUACONS Baseline Survey & Monitoring/Picture14.jpg",
     highlights: ["Service Delivery Study", "Community Outcomes", "Water Sustainability"]
   },
   {
@@ -32,7 +32,7 @@ const ongoingProjects = [
     title: "Community & Rural Development Initiative – Atul Gramin Prakriti, Maihar",
     desc: "Actively working with Atul Gramin Prakriti, Maihar on community-based natural resource management and rural development activities.",
     location: "Maihar",
-    img: "/images/classroom.png",
+    img: "/Farmer Traning & Visit/Picture152.jpg",
     highlights: ["Natural Resource Mgmt", "Rural Development", "Community Action"]
   },
   {
@@ -41,7 +41,7 @@ const ongoingProjects = [
     title: "Internship Certification Program",
     desc: "Launched structured Internship Certification, ensuring standardized learning outcomes, skill validation and professional recognition for participating students.",
     location: "AQUATIC AgriX",
-    img: "/images/why_choose_iqra_main.png",
+    img: "/Agri ex (Farmer Natural Farming traning)/Picture26.jpg",
     highlights: ["Skill Validation", "Standardized Learning", "Student Recognition"]
   },
   {
@@ -50,7 +50,7 @@ const ongoingProjects = [
     title: "DPR Development & Project Planning",
     desc: "Currently engaged in 10 Detailed Project Report (DPR) assignments across agriculture, fisheries, livelihood and rural development sectors.",
     location: "AQUACONS",
-    img: "/images/student_success.png",
+    img: "/AQUACONS Baseline Survey & Monitoring/Picture15.jpg",
     highlights: ["10 DPR Assignments", "Fisheries & Livelihood", "Technical Planning"]
   },
   {
@@ -59,7 +59,7 @@ const ongoingProjects = [
     title: "Fisheries & Women Livelihood Impact Assessment",
     desc: "Conducting impact assessment of women livelihood activities in collaboration with the Fisheries Department, focusing on income generation, skill enhancement and sustainability.",
     location: "Fisheries Vertical",
-    img: "/images/alumni_1.png",
+    img: "/Fisheries Tranning/Picture103.jpg",
     highlights: ["Fisheries Dept Advisory", "Income Generation", "Skill Enhancement"]
   }
 ];
@@ -333,7 +333,7 @@ export default function Events() {
 
                                {/* Title & Description */}
                                <div className="space-y-1 sm:space-y-2">
-                                  <h3 className="text-base sm:text-2xl font-black text-foreground uppercase tracking-tight group-hover:text-[#87CEFA] transition-colors leading-tight">
+                                  <h3 className="text-base sm:text-2xl font-black text-foreground tracking-tight group-hover:text-[#87CEFA] transition-colors leading-tight">
                                      {item.title}
                                   </h3>
 

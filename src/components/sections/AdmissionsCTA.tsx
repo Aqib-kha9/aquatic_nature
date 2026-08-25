@@ -18,7 +18,7 @@ export default function AdmissionsCTA() {
         >
           {/* High-Resolution Field Background Image with Dark Overlay */}
           <Image
-            src="/images/students.png"
+            src="/Mango Festival Participate/Picture88.jpg"
             alt="AQUATIC Nature Career Ecosystem"
             fill
             sizes="(max-width: 1400px) 100vw, 1400px"
@@ -51,7 +51,7 @@ export default function AdmissionsCTA() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                
                <div className="max-w-2xl space-y-3 text-white">
-                  <h2 className="text-3xl md:text-5xl lg:text-6xl font-black leading-[1.02] tracking-tight uppercase">
+                  <h2 className="text-3xl md:text-5xl lg:text-6xl font-black leading-[1.02] tracking-tight">
                      JOIN THE <br />
                      <span className="text-[#87CEFA] italic font-light lowercase text-2xl md:text-4xl lg:text-5xl font-serif">AQUATIC Nature</span> <br />
                      ECOSYSTEM

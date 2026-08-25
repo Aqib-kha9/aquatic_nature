@@ -113,7 +113,7 @@ export default function WhyChooseUs() {
               </div>
            </motion.div>
 
-           <Link href="#ecosystem">
+           <Link href="/about">
              <motion.button 
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export default function WhyChooseUs() {
                transition={{ delay: 0.2 }}
                className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] text-[10px] font-black tracking-widest px-10 py-4 rounded-full hover:scale-105 transition-transform shadow-xl shadow-[#A8D0A6]/20"
              >
-               EXPLORE OUR ECOSYSTEM
+               DISCOVER MORE ABOUT US
              </motion.button>
            </Link>
         </div>
@@ -135,7 +135,7 @@ export default function WhyChooseUs() {
           className="relative w-full aspect-[4/3.5] rounded-[15px] overflow-hidden shadow-2xl border border-foreground/10"
         >
            <Image 
-             src="/images/eco_agrix.png" 
+             src="/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg" 
              alt="AQUATIC Nature About Us"
              fill
              className="object-cover"
