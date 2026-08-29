@@ -30,17 +30,17 @@ const categories = [
 ];
 
 const verticalLogos: Record<string, string> = {
- aquacons: "/Our Domains  (Sub – Branches)/Picture208.jpg",
- aquaxtract: "/Our Domains  (Sub – Branches)/Picture209.jpg",
- aquavex: "/Our Domains  (Sub – Branches)/Picture219.jpg",
+ aquacons: "/Our Domains  (Sub – Branches)/Picture208-removebg-preview.png",
+ aquaxtract: "/Our Domains  (Sub – Branches)/Picture209-removebg-preview.png",
+ aquavex: "/Our Domains  (Sub – Branches)/Picture219-removebg-preview.png",
  "aquatic-finance": "/Our Domains  (Sub – Branches)/Picture214.jpg",
- agrix: "/Our Domains  (Sub – Branches)/Picture212.jpg",
- "aquatic-aquacare": "/Our Domains  (Sub – Branches)/Picture211.jpg",
+ agrix: "/Our Domains  (Sub – Branches)/Picture212-removebg-preview.png",
+ "aquatic-aquacare": "/Our Domains  (Sub – Branches)/Picture211-removebg-preview.png",
  aquavital: "/Our Domains  (Sub – Branches)/Picture216.png",
- "mahima-alf": "/Our Domains  (Sub – Branches)/Picture215.jpg",
- "livoxa-foundation": "/Our Domains  (Sub – Branches)/Picture217.jpg",
- "nariva-foods": "/Our Domains  (Sub – Branches)/Picture218.jpg",
- agrixa: "/Our Domains  (Sub – Branches)/Picture213.jpg"
+ "mahima-alf": "/Our Domains  (Sub – Branches)/Picture215-removebg-preview.png",
+ "livoxa-foundation": "/Our Domains  (Sub – Branches)/Picture217-removebg-preview.png",
+ "nariva-foods": "/Our Domains  (Sub – Branches)/Picture218-removebg-preview.png",
+ agrixa: "/Our Domains  (Sub – Branches)/Picture213-removebg-preview.png"
 };
 
 export default function VerticalsPage() {
@@ -157,23 +157,25 @@ export default function VerticalsPage() {
  </span>
  </div>
 
- <div className="flex items-center gap-3 pt-1">
- <div 
-   onClick={() => logoText.startsWith("/") && setActiveLogo(logoText)}
-   className={`w-12 h-12 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center font-mono font-black text-xs shrink-0 shadow-sm transition-transform overflow-hidden relative ${logoText.startsWith("/") ? "cursor-pointer hover:scale-110" : "group-hover:scale-105"}`}
- >
- {logoText.startsWith("/") ? (
- <img src={logoText} alt={item.name} className="w-full h-full object-contain p-1" />
- ) : (
- <span className="text-[#101827]">{logoText}</span>
- )}
- </div>
- <div>
- <span className="text-[10px] font-mono font-bold text-foreground/40 block uppercase tracking-widest">BRAND UNIT</span>
- <span className="text-xs font-mono font-bold text-[#87CEFA] uppercase tracking-wide">{item.subtitle}</span>
- </div>
- </div>
- </div>
+  <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
+  <div 
+    onClick={() => logoText.startsWith("/") && setActiveLogo(logoText)}
+    className={`w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center font-mono font-black text-xs shrink-0 transition-transform relative ${logoText.startsWith("/") ? "cursor-pointer hover:scale-105" : "group-hover:scale-105"}`}
+  >
+  {logoText.startsWith("/") ? (
+  <img src={logoText} alt={item.name} className="w-full h-full object-contain drop-shadow-sm" />
+  ) : (
+  <div className="w-full h-full rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shadow-sm">
+  <span className="text-[#101827]">{logoText}</span>
+  </div>
+  )}
+  </div>
+  <div className="space-y-1">
+  <span className="text-[10px] font-mono font-bold text-foreground/40 block uppercase tracking-widest">BRAND UNIT</span>
+  <span className="text-xs sm:text-sm font-mono font-bold text-[#87CEFA] uppercase tracking-wide leading-tight">{item.subtitle}</span>
+  </div>
+  </div>
+  </div>
 
  {/* Middle Column (6 Cols): Brand Title & Full Narrative Description */}
  <div className="lg:col-span-6 space-y-2">

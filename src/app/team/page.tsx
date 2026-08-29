@@ -11,27 +11,12 @@ import {
  RotateCcw,
  Maximize2,
  Minimize2,
- Hand,
- UserCheck,
- Building2,
- Mail,
- Phone,
- MapPin,
- X,
- ExternalLink,
- ChevronRight,
- Sparkle,
- ArrowRight,
- TrendingUp,
- Briefcase,
- Users,
- Megaphone,
- Cog,
- Calculator,
- Target,
+ Touchpad,
  Move,
  MousePointer,
- Touchpad
+ X,
+ Sparkle,
+ ArrowRight
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -122,7 +107,7 @@ const memberData: Record<number, MemberDetail> = {
   8: {
     id: 8,
     name: "MRS. PUSHPA KUSHAWAHA",
-    role: "FOOD PROCESSING UNIT / PRODUCTION HEAD",
+    role: "FOOD PROCESSING HEAD",
     category: "ops",
     categoryLabel: "MANAGEMENT & OPS",
     image: "/Team/Pushpa%20Kushawaha.jpg",
@@ -172,7 +157,7 @@ const memberData: Record<number, MemberDetail> = {
   13: {
     id: 13,
     name: "MISS NUPOOR KHANDELVAL",
-    role: "DEVELOPMENT & BUSINESS ANALYSIS",
+    role: "DEVELOPMENT & BUS. ANALYSIS",
     category: "ops",
     categoryLabel: "MANAGEMENT & OPS",
     image: "/Team/Nupoor%20Khandelval.jpg",
@@ -191,8 +176,8 @@ const memberData: Record<number, MemberDetail> = {
   },
   15: {
     id: 15,
-    name: "MR. PARTHVI SINGH RAJPUT",
-    role: "DISTRICT PROJECT MANAGER",
+    name: "MR. PARTHVI S. RAJPUT",
+    role: "DISTRICT PROJECT MGR",
     category: "field",
     categoryLabel: "FIELD OPERATIONS",
     image: "/Team/Parthvi%20Singh%20Rajput.jpg",
@@ -202,7 +187,7 @@ const memberData: Record<number, MemberDetail> = {
   16: {
     id: 16,
     name: "MR. DEV VARAT SHARNAGT",
-    role: "RURAL DEVELOPMENT MANAGER",
+    role: "RURAL DEV MANAGER",
     category: "field",
     categoryLabel: "FIELD OPERATIONS",
     image: "/Team/Dev%20Varat%20Sharnagt.jpg",
@@ -222,7 +207,7 @@ const memberData: Record<number, MemberDetail> = {
   18: {
     id: 18,
     name: "MISS RAMA PANDEY",
-    role: "CHHATARPUR AGRI COORDINATOR",
+    role: "CHHATARPUR AGRI COORD",
     category: "field",
     categoryLabel: "FIELD OPERATIONS",
     image: "/Team/Rama%20Pandey.jpg",
@@ -251,7 +236,7 @@ const memberData: Record<number, MemberDetail> = {
   },
   21: {
     id: 21,
-    name: "MR. VIRENDRA PRASAD YADAV",
+    name: "MR. VIRENDRA P. YADAV",
     role: "MARKETING HEAD",
     category: "ops",
     categoryLabel: "MANAGEMENT & OPS",
@@ -262,7 +247,7 @@ const memberData: Record<number, MemberDetail> = {
   22: {
     id: 22,
     name: "MISS ROSHNI GAUTAM",
-    role: "SATNA OFFICE ASSISTANCE",
+    role: "SATNA OFFICE ASST",
     category: "support",
     categoryLabel: "OFFICE SUPPORT",
     image: "/Team/Roshni%20Gautam.jpg",
@@ -301,90 +286,41 @@ const memberData: Record<number, MemberDetail> = {
   },
 };
 
-
 const allTeamList = Object.values(memberData);
 
-// Landing Page Style Team Card Component
-function LandingStyleTeamCard({ member, index, onImageClick }: { member: MemberDetail; index: number; onImageClick?: (url: string) => void }) {
- const [showBio, setShowBio] = useState(false);
-
- return (
- <motion.div
- initial={{ opacity: 0, y: 20 }}
- whileInView={{ opacity: 1, y: 0 }}
- viewport={{ once: true, amount: 0.1 }}
- transition={{ delay: index * 0.08, duration: 0.5 }}
- className="flex flex-col group cursor-pointer"
- >
- <div 
-    onClick={() => onImageClick?.(member.image)}
-    className="relative aspect-[4/5] rounded-[15px] overflow-hidden mb-4 bg-accent border border-foreground/5 group-hover:shadow-2xl transition-shadow duration-500 cursor-zoom-in">
-
- <Image
- src={member.image}
- alt={member.name}
- fill
- priority={index === 0}
- sizes="(max-width: 768px) 50vw, 25vw"
- style={{ objectPosition: member.objectPosition ?? "center top" }}
- className="object-cover transition-transform duration-700 group-hover:scale-105"
- />
- <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
- </div>
-
- <div className="space-y-1">
- <h3 className="text-sm md:text-lg lg:text-2xl font-black tracking-tighter text-foreground leading-none">
- {member.name}
- </h3>
- <p className="text-[7px] sm:text-[9px] lg:text-xs font-black tracking-[0.2em] text-foreground/40 mt-1">
- {member.role}
- </p>
- {member.qualification && (
- <p className="text-[7px] sm:text-[8px] lg:text-[10px] font-bold tracking-wider text-[#A8D0A6]/80 ">
- {member.qualification}
- </p>
- )}
- </div>
-
- <button
- onClick={() => setShowBio(!showBio)}
- className="mt-2 inline-flex items-center gap-1 text-[10px] font-mono font-bold text-foreground/50 hover:text-[#A8D0A6] uppercase tracking-wider transition-colors w-fit"
- >
- {showBio ? "Hide Bio ↑" : "Read Bio →"}
- </button>
-
- <AnimatePresence>
- {showBio && (
- <motion.p
- initial={{ opacity: 0, height: 0 }}
- animate={{ opacity: 1, height: "auto" }}
- exit={{ opacity: 0, height: 0 }}
- className="overflow-hidden text-[10px] sm:text-xs text-foreground/70 leading-relaxed font-medium mt-2 pt-2 border-t border-foreground/10"
- >
- {member.bio}
- </motion.p>
- )}
- </AnimatePresence>
- </motion.div>
- );
-}
-
-
-const OrgNode = ({ id, x, y, borderColor }: { id: number, x: number, y: number, borderColor: string }) => {
+// ── ORG NODE COMPONENT FOR CANVAS ──
+const OrgNode = ({ id, x, y, isActive }: { id: number, x: number, y: number, isActive: boolean }) => {
   const member = memberData[id];
   if (!member) return null;
+
+  let borderColor = "border-[#A8D0A6]";
+  let labelColor = "text-[#A8D0A6]";
+  
+  if (member.role === "CHAIRMAN") {
+    borderColor = "border-[#101827]";
+    labelColor = "text-[#101827]";
+  } else if (member.role === "MANAGING DIRECTOR" || member.role === "CHIEF EXECUTIVE OFFICER") {
+    borderColor = "border-[#2B6A9C]";
+    labelColor = "text-[#2B6A9C]";
+  } else if (member.category === "ops") {
+    borderColor = "border-[#E1B12C]";
+    labelColor = "text-[#E1B12C]";
+  }
+
   return (
     <div 
-      className={`absolute flex items-center gap-3 p-3 bg-white dark:bg-gray-900 border-2 ${borderColor} rounded-xl shadow-lg cursor-zoom-in hover:scale-105 transition-transform z-10`}
-      style={{ left: x, top: y, width: 200, height: 80 }}
+      className={`absolute flex flex-col items-center p-3 bg-white border-2 ${borderColor} rounded-[15px] shadow-lg cursor-zoom-in hover:shadow-2xl hover:scale-105 transition-all z-20 ${isActive ? 'opacity-100' : 'opacity-30 grayscale'}`}
+      style={{ left: x, top: y, width: 200, height: 110 }}
       onClick={() => window.dispatchEvent(new CustomEvent('openLightbox', { detail: member.image }))}
     >
-      <img src={member.image} alt={member.name} className="w-12 h-12 rounded-full object-cover shrink-0 border border-gray-200" />
-      <div className="flex flex-col justify-center overflow-hidden">
-        <h5 className="text-[10px] font-black font-heading text-gray-900 dark:text-white uppercase leading-tight truncate w-full" title={member.name}>
+      <div className={`absolute -top-6 w-14 h-14 rounded-full overflow-hidden border-[3px] bg-white ${borderColor} shadow-md`}>
+        <img src={member.image} alt={member.name} className="w-full h-full object-cover" style={{ objectPosition: member.objectPosition ?? "center top" }} />
+      </div>
+      <div className="pt-6 w-full flex flex-col items-center overflow-hidden">
+        <h5 className="text-[10px] font-black text-gray-900 uppercase leading-tight truncate w-full text-center" title={member.name}>
           {member.name}
         </h5>
-        <p className="text-[8px] font-mono text-gray-500 uppercase mt-0.5 truncate w-full" title={member.role}>
+        <p className={`text-[9px] font-mono font-bold uppercase mt-1 truncate w-full text-center ${labelColor}`} title={member.role}>
           {member.role}
         </p>
       </div>
@@ -392,21 +328,24 @@ const OrgNode = ({ id, x, y, borderColor }: { id: number, x: number, y: number, 
   );
 };
 
+
 export default function TeamPage() {
-
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
- const [viewMode, setViewMode] = useState<"canvas" | "grid">("grid");
- const [zoomLevel, setZoomLevel] = useState<number>(1);
- const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
- const [isDragging, setIsDragging] = useState<boolean>(false);
- const [dragStart, setDragStart] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
- const [initialPinchDist, setInitialPinchDist] = useState<number | null>(null);
- const [activeMemberId, setActiveMemberId] = useState<number | null>(null);
- const [activeFilter, setActiveFilter] = useState<"all" | "board" | "ops" | "field">("all");
- const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
- const [showCtrlNotice, setShowCtrlNotice] = useState<boolean>(false);
+  const [viewMode, setViewMode] = useState<"canvas" | "grid">("canvas");
 
- const containerRef = useRef<HTMLDivElement>(null);
+  // Canvas Engine State
+  const [zoomLevel, setZoomLevel] = useState<number>(1);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [dragStart, setDragStart] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [initialPinchDist, setInitialPinchDist] = useState<number | null>(null);
+  const [activeFilter, setActiveFilter] = useState<"all" | "board" | "ops" | "field">("all");
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [showCtrlNotice, setShowCtrlNotice] = useState<boolean>(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasWrapperRef = useRef<HTMLDivElement>(null);
+  const ctrlTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const handleLightbox = (e: Event) => {
@@ -417,508 +356,466 @@ export default function TeamPage() {
     return () => window.removeEventListener('openLightbox', handleLightbox);
   }, []);
 
- const canvasWrapperRef = useRef<HTMLDivElement>(null);
- const ctrlTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
- // Set lower initial zoom level on mobile devices for optimal framing
+  // Set lower initial zoom level on mobile devices for optimal framing
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setZoomLevel(0.65);
+      setZoomLevel(0.4); // Zoomed out more to see the wide structure
+      setPan({ x: -200, y: 0 });
+    } else {
+      setZoomLevel(0.85); // Fit well on desktop
     }
   }, []);
 
- // Zoom Controls
- const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.15, 2.0));
- const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.15, 0.35));
- const handleResetView = () => {
- const defaultZoom = typeof window !== "undefined" && window.innerWidth < 768 ? 0.65 : 1;
- setZoomLevel(defaultZoom);
- setPan({ x: 0, y: 0 });
- };
+  const handleZoomIn = () => setZoomLevel((prev) => Math.min(prev + 0.15, 2.0));
+  const handleZoomOut = () => setZoomLevel((prev) => Math.max(prev - 0.15, 0.2));
+  const handleResetView = () => {
+    const defaultZoom = typeof window !== "undefined" && window.innerWidth < 768 ? 0.4 : 0.85;
+    setZoomLevel(defaultZoom);
+    setPan(typeof window !== "undefined" && window.innerWidth < 768 ? { x: -200, y: 0 } : { x: 0, y: 0 });
+  };
 
- // Fullscreen Toggle
- const toggleFullscreen = () => {
- if (!isFullscreen) {
- if (canvasWrapperRef.current?.requestFullscreen) {
- canvasWrapperRef.current.requestFullscreen().catch(() => {});
- }
- setIsFullscreen(true);
- } else {
- if (document.fullscreenElement && document.exitFullscreen) {
- document.exitFullscreen().catch(() => {});
- }
- setIsFullscreen(false);
- }
- };
+  const toggleFullscreen = () => {
+    if (!isFullscreen) {
+      if (canvasWrapperRef.current?.requestFullscreen) {
+        canvasWrapperRef.current.requestFullscreen().catch(() => {});
+      }
+      setIsFullscreen(true);
+    } else {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      setIsFullscreen(false);
+    }
+  };
 
- useEffect(() => {
- const handleFsChange = () => {
- if (!document.fullscreenElement) {
- setIsFullscreen(false);
- }
- };
- document.addEventListener("fullscreenchange", handleFsChange);
- return () => document.removeEventListener("fullscreenchange", handleFsChange);
- }, []);
+  useEffect(() => {
+    const handleFsChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    document.addEventListener("fullscreenchange", handleFsChange);
+    return () => document.removeEventListener("fullscreenchange", handleFsChange);
+  }, []);
 
- // ── GOOGLE MAPS STYLE CTRL + WHEEL ZOOM LOGIC ──
- const handleWheelZoom = (e: React.WheelEvent<HTMLDivElement>) => {
- if (e.ctrlKey || e.metaKey) {
- e.preventDefault();
- const zoomFactor = e.deltaY > 0 ? -0.06 : 0.06;
- setZoomLevel((prev) => Math.min(Math.max(prev + zoomFactor, 0.35), 2.0));
- } else {
- if (ctrlTimeoutRef.current) clearTimeout(ctrlTimeoutRef.current);
- setShowCtrlNotice(true);
- ctrlTimeoutRef.current = setTimeout(() => {
- setShowCtrlNotice(false);
- }, 1600);
- }
- };
+  const handleWheelZoom = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const zoomFactor = e.deltaY > 0 ? -0.06 : 0.06;
+      setZoomLevel((prev) => Math.min(Math.max(prev + zoomFactor, 0.2), 2.0));
+    } else {
+      if (ctrlTimeoutRef.current) clearTimeout(ctrlTimeoutRef.current);
+      setShowCtrlNotice(true);
+      ctrlTimeoutRef.current = setTimeout(() => {
+        setShowCtrlNotice(false);
+      }, 1600);
+    }
+  };
 
- // Mouse Drag-to-Pan Handlers
- const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
- if (e.button === 0) {
- setIsDragging(true);
- setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
- }
- };
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button === 0) {
+      setIsDragging(true);
+      setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
+    }
+  };
 
- const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
- if (isDragging) {
- setPan({
- x: e.clientX - dragStart.x,
- y: e.clientY - dragStart.y
- });
- }
- };
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (isDragging) {
+      setPan({
+        x: e.clientX - dragStart.x,
+        y: e.clientY - dragStart.y
+      });
+    }
+  };
 
- const handleMouseUp = () => setIsDragging(false);
+  const handleMouseUp = () => setIsDragging(false);
 
- // ── MOBILE TOUCH HANDLERS (1-FINGER TOUCH PAN & 2-FINGER PINCH ZOOM) ──
- const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
- if (e.touches.length === 1) {
- setIsDragging(true);
- setDragStart({
- x: e.touches[0].clientX - pan.x,
- y: e.touches[0].clientY - pan.y
- });
- } else if (e.touches.length === 2) {
- setIsDragging(false);
- const dist = Math.hypot(
- e.touches[0].clientX - e.touches[1].clientX,
- e.touches[0].clientY - e.touches[1].clientY
- );
- setInitialPinchDist(dist);
- }
- };
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 1) {
+      setIsDragging(true);
+      setDragStart({
+        x: e.touches[0].clientX - pan.x,
+        y: e.touches[0].clientY - pan.y
+      });
+    } else if (e.touches.length === 2) {
+      setIsDragging(false);
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      setInitialPinchDist(dist);
+    }
+  };
 
- const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
- if (e.touches.length === 1 && isDragging) {
- setPan({
- x: e.touches[0].clientX - dragStart.x,
- y: e.touches[0].clientY - dragStart.y
- });
- } else if (e.touches.length === 2 && initialPinchDist !== null) {
- const dist = Math.hypot(
- e.touches[0].clientX - e.touches[1].clientX,
- e.touches[0].clientY - e.touches[1].clientY
- );
- const delta = (dist - initialPinchDist) * 0.006;
- setZoomLevel((prev) => Math.min(Math.max(prev + delta, 0.35), 2.0));
- setInitialPinchDist(dist);
- }
- };
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 1 && isDragging) {
+      setPan({
+        x: e.touches[0].clientX - dragStart.x,
+        y: e.touches[0].clientY - dragStart.y
+      });
+    } else if (e.touches.length === 2 && initialPinchDist !== null) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      const delta = (dist - initialPinchDist) * 0.006;
+      setZoomLevel((prev) => Math.min(Math.max(prev + delta, 0.2), 2.0));
+      setInitialPinchDist(dist);
+    }
+  };
 
- const handleTouchEnd = () => {
- setIsDragging(false);
- setInitialPinchDist(null);
- };
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+    setInitialPinchDist(null);
+  };
 
- const isNodeActive = (cat: string) => {
- if (activeFilter === "all") return true;
- if (activeFilter === "board" && cat === "board") return true;
- if (activeFilter === "ops" && (cat === "ops" || cat === "support")) return true;
- if (activeFilter === "field" && cat === "field") return true;
- return false;
- };
+  const isNodeActive = (cat: string) => {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "board" && cat === "board") return true;
+    if (activeFilter === "ops" && (cat === "ops" || cat === "support")) return true;
+    if (activeFilter === "field" && cat === "field") return true;
+    return false;
+  };
 
- return (
- <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-x-hidden">
- 
- {/* ── 1. HERO BANNER ── */}
- <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 pt-1 pb-6 sm:pb-8">
- <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
- 
- {/* LEFT COLUMN (7 COLS) */}
- <div className="lg:col-span-7 space-y-3 sm:space-y-4">
- 
- <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-[#A8D0A6] uppercase pt-4 sm:pt-2">
- EXECUTIVE LEADERSHIP & TEAM
- </div>
+  // Base canvas size for perfectly mapped org chart
+  const CANVAS_W = 2800;
+  const CANVAS_H = 1400;
 
- <h1 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground tracking-tight leading-tight sm:whitespace-nowrap">
- Leadership Team.
- </h1>
+  return (
+    <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-x-hidden">
+      
+      {/* ── 1. HERO BANNER ── */}
+      <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 pt-1 pb-6 sm:pb-8">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          
+          <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+            <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-[#A8D0A6] uppercase pt-4 sm:pt-2">
+              EXECUTIVE LEADERSHIP & TEAM
+            </div>
+            <h1 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground tracking-tight leading-tight sm:whitespace-nowrap">
+              Leadership Team.
+            </h1>
+            <h2 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[#A8D0A6] tracking-tight leading-tight sm:whitespace-nowrap">
+              Organization Structure.
+            </h2>
 
- <h2 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[#A8D0A6] tracking-tight leading-tight sm:whitespace-nowrap">
- Organization Structure.
- </h2>
+            {/* VIEW MODE TOGGLE BUTTONS */}
+            <div className="flex items-center gap-2 pt-2 font-mono">
+              <button
+                onClick={() => setViewMode("canvas")}
+                className={`px-4 py-2 rounded-full text-xs font-mono font-black uppercase flex items-center gap-2 transition-all ${
+                  viewMode === "canvas"
+                    ? "bg-[#A8D0A6] text-[#101827] shadow-md scale-105"
+                    : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
+                }`}
+              >
+                <Network className="w-4 h-4" />
+                <span>ORGANOGRAM CANVAS VIEW</span>
+              </button>
 
- {/* VIEW MODE TOGGLE BUTTONS */}
- <div className="flex items-center gap-2 pt-2 font-mono">
- <button
- onClick={() => setViewMode("canvas")}
- className={`px-4 py-2 rounded-full text-xs font-mono font-black uppercase flex items-center gap-2 transition-all ${
- viewMode === "canvas"
- ? "bg-[#A8D0A6] text-[#101827] shadow-md scale-105"
- : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
- }`}
- >
- <Network className="w-4 h-4" />
- <span>ORGANOGRAM CANVAS VIEW</span>
- </button>
+              <button
+                onClick={() => setViewMode("grid")}
+                className={`px-4 py-2 rounded-full text-xs font-mono font-black uppercase flex items-center gap-2 transition-all ${
+                  viewMode === "grid"
+                    ? "bg-[#A8D0A6] text-[#101827] shadow-md scale-105"
+                    : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
+                }`}
+              >
+                <LayoutGrid className="w-4 h-4" />
+                <span>NORMAL GRID VIEW</span>
+              </button>
+            </div>
 
- <button
- onClick={() => setViewMode("grid")}
- className={`px-4 py-2 rounded-full text-xs font-mono font-black uppercase flex items-center gap-2 transition-all ${
- viewMode === "grid"
- ? "bg-[#A8D0A6] text-[#101827] shadow-md scale-105"
- : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
- }`}
- >
- <LayoutGrid className="w-4 h-4" />
- <span>NORMAL GRID VIEW</span>
- </button>
- </div>
+            <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-mono font-medium tracking-wide pt-2 text-justify max-w-2xl">
+              Use the interactive canvas below to zoom and pan across our precisely structured corporate organization chart.
+            </p>
+          </div>
 
- <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-mono font-medium tracking-wide pt-2 text-justify max-w-2xl">
- Switch between our interactive Organogram Tree Canvas and standard Team Cards Grid View to explore our executive board, department heads, and regional managers.
- </p>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
+            <div className="overflow-hidden w-full max-w-[320px] sm:max-w-[480px] lg:max-w-[580px] xl:max-w-[640px] max-h-[480px] sm:max-h-[620px] rounded-[15px] transform translate-y-3 sm:translate-y-6 lg:translate-y-8">
+              <img
+                src="/about_us.png"
+                alt="Aquatic Nature Leadership Team"
+                className="w-[200%] max-w-none h-auto object-cover object-left scale-105"
+              />
+            </div>
+          </div>
 
- </div>
+        </div>
+      </section>
 
- {/* RIGHT COLUMN (5 COLS): CLEAN IMAGE CONTAINER */}
- <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
- <div className="overflow-hidden w-full max-w-[320px] sm:max-w-[480px] lg:max-w-[580px] xl:max-w-[640px] max-h-[480px] sm:max-h-[620px] rounded-[15px] transform translate-y-3 sm:translate-y-6 lg:translate-y-8">
- <img
- src="/about_us.png"
- alt="Aquatic Nature Leadership Team"
- className="w-[200%] max-w-none h-auto object-cover object-left scale-105"
- />
- </div>
- </div>
+      {/* ── 2. VIEW MODE A: INTERACTIVE ORGANOGRAM CANVAS (STRUCTURED ORG CHART) ── */}
+      {viewMode === "canvas" && (
+        <div ref={canvasWrapperRef} className={`w-full ${
+          isFullscreen ? "fixed inset-0 z-[99999] bg-background text-foreground p-4 sm:p-6 overflow-hidden flex flex-col justify-between" : "max-w-[1400px] mx-auto px-2 sm:px-4 lg:px-2 py-4 sm:py-12 border-t border-foreground/10"
+        }`}>
+          
+          {/* Top Controls Toolbar */}
+          <div className={`flex flex-col lg:flex-row items-center justify-between gap-4 mb-4 sm:mb-6 p-4 rounded-[15px] border shadow-md font-mono ${
+            isFullscreen ? "bg-background border-foreground/20 text-foreground" : "bg-background/90 backdrop-blur-md border-foreground/10"
+          }`}>
+            
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-xl bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 text-[#101827] dark:text-[#A8D0A6]">
+                <Touchpad className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-sm sm:text-base font-black font-heading text-foreground flex items-center gap-2">
+                  <span>Organogram Canvas Engine</span>
+                  {isFullscreen && <span className="text-[10px] font-mono font-bold text-[#101827] dark:text-[#A8D0A6] bg-[#A8D0A6] px-2 py-0.5 rounded uppercase">FULLSCREEN</span>}
+                </h2>
+                <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono text-[#A8D0A6] font-bold uppercase pt-0.5">
+                  <Move className="w-3 h-3 text-[#A8D0A6] animate-pulse" />
+                  <span>TOUCH & DRAG TO PAN • PINCH / BUTTONS TO ZOOM</span>
+                </div>
+              </div>
+            </div>
 
- </div>
- </section>
+            {/* Department Filter Pills */}
+            <div className="flex flex-wrap items-center gap-1.5 font-mono justify-center">
+              <button onClick={() => setActiveFilter("all")} className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${activeFilter === "all" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"}`}>ALL (25)</button>
+              <button onClick={() => setActiveFilter("board")} className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${activeFilter === "board" ? "bg-blue-600 text-white shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"}`}>BOARD (3)</button>
+              <button onClick={() => setActiveFilter("ops")} className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${activeFilter === "ops" ? "bg-amber-500 text-white shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"}`}>OPS (12)</button>
+              <button onClick={() => setActiveFilter("field")} className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${activeFilter === "field" ? "bg-teal-600 text-white shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"}`}>FIELD/SUPPORT (10)</button>
+            </div>
 
- {/* ── 2. VIEW MODE A: NORMAL TEAM GRID VIEW ── */}
- {viewMode === "grid" && (
- <section className="relative w-full py-12 lg:py-20 px-2 bg-background border-t border-foreground/5 overflow-hidden font-heading max-w-[1400px] mx-auto">
- 
- <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 lg:mb-16">
- <div className="flex flex-col items-start space-y-4 lg:space-y-6">
- <div className="flex items-center gap-2">
- <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
- <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">OUR LEADERSHIP</span>
- </div>
- 
- <h2 className="text-4xl lg:text-7xl font-black tracking-tighter text-foreground leading-[0.9]">
- MEET OUR <br />
- <span className="text-[#87CEFA] italic font-light lowercase">experienced </span>EXPERTS
- </h2>
- </div>
- 
- <div className="relative lg:pb-4 border-l-2 border-[#A8D0A6] pl-4 max-w-md">
- <p className="text-xs lg:text-sm text-foreground/80 leading-relaxed font-light italic">
- “Our team of experienced leaders and specialists guide every vertical to deliver real ground impact across all districts.”
- </p>
- </div>
- </div>
+            {/* Canvas Controls */}
+            <div className="flex items-center gap-2 font-mono">
+              <button onClick={handleZoomOut} className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 active:scale-95 transition-all flex items-center gap-1 text-xs font-mono font-bold" title="Zoom Out"><ZoomOut className="w-4 h-4" /></button>
+              <span className="px-3 py-1 rounded-md bg-[#101827] text-[#A8D0A6] text-xs font-mono font-black border border-[#A8D0A6]/30">{Math.round(zoomLevel * 100)}%</span>
+              <button onClick={handleZoomIn} className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 active:scale-95 transition-all flex items-center gap-1 text-xs font-mono font-bold" title="Zoom In"><ZoomIn className="w-4 h-4" /></button>
+              <button onClick={handleResetView} className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 active:scale-95 transition-all flex items-center gap-1 text-xs font-mono font-bold" title="Reset View"><RotateCcw className="w-4 h-4" /></button>
+              <button onClick={toggleFullscreen} className="px-3 sm:px-4 py-2 rounded-lg bg-[#A8D0A6] text-[#101827] hover:bg-[#96c494] active:scale-95 transition-transform flex items-center gap-1.5 text-xs font-mono font-black shadow-md">
+                {isFullscreen ? <><Minimize2 className="w-4 h-4" /><span className="hidden sm:inline">EXIT FULLSCREEN</span></> : <><Maximize2 className="w-4 h-4" /><span className="hidden sm:inline">FULLSCREEN</span></>}
+              </button>
+            </div>
 
- <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
- {allTeamList.map((member, i) => (
- <LandingStyleTeamCard key={member.id} member={member} index={i} onImageClick={setLightboxImage} />
- ))}
- </div>
+          </div>
 
- </section>
- )}
+          {/* ── CANVAS VIEWPORT CONTAINER WITH MOUSE & TOUCH EVENT HANDLERS ── */}
+          <div
+            ref={containerRef}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseUp}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={handleTouchEnd}
+            onDoubleClick={handleResetView}
+            onWheel={handleWheelZoom}
+            style={{ touchAction: "none" }}
+            className={`w-full overflow-hidden flex-1 rounded-[20px] border shadow-inner relative user-select-none touch-none ${
+              isFullscreen ? "bg-slate-50 border-foreground/20 h-[calc(100vh-140px)]" : "bg-slate-50 border-foreground/10 h-[80vh] sm:h-[90vh]"
+            } ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+          >
 
- {/* ── 3. VIEW MODE B: INTERACTIVE ORGANOGRAM CANVAS VIEW (FULLY TOUCH-ENABLED FOR MOBILE) ── */}
- {viewMode === "canvas" && (
- <div ref={canvasWrapperRef} className={`w-full ${
- isFullscreen ? "fixed inset-0 z-[99999] bg-background text-foreground p-4 sm:p-6 overflow-hidden flex flex-col justify-between" : "max-w-[1400px] mx-auto px-2 sm:px-4 lg:px-2 py-4 sm:py-12 border-t border-foreground/10"
- }`}>
- 
- {/* Top Controls Toolbar */}
- <div className={`flex flex-col lg:flex-row items-center justify-between gap-4 mb-4 sm:mb-6 p-4 rounded-[15px] border shadow-md font-mono ${
- isFullscreen ? "bg-background border-foreground/20 text-foreground" : "bg-background/90 backdrop-blur-md border-foreground/10"
- }`}>
- 
- <div className="flex items-center gap-3">
- <div className="p-2 rounded-xl bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 text-[#101827] dark:text-[#A8D0A6]">
- <Touchpad className="w-5 h-5" />
- </div>
- <div>
- <h2 className="text-sm sm:text-base font-black font-heading text-foreground flex items-center gap-2">
- <span>Organogram Canvas Engine</span>
- {isFullscreen && <span className="text-[10px] font-mono font-bold text-[#101827] dark:text-[#A8D0A6] bg-[#A8D0A6] px-2 py-0.5 rounded uppercase">FULLSCREEN</span>}
- </h2>
- <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono text-[#A8D0A6] font-bold uppercase pt-0.5">
- <Move className="w-3 h-3 text-[#A8D0A6] animate-pulse" />
- <span>TOUCH & DRAG TO PAN • PINCH / BUTTONS TO ZOOM</span>
- </div>
- </div>
- </div>
+            <AnimatePresence>
+              {showCtrlNotice && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center pointer-events-none">
+                  <div className="bg-[#101827]/95 border-2 border-[#A8D0A6] text-[#A8D0A6] px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 font-mono font-black text-xs sm:text-base uppercase tracking-wider">
+                    <MousePointer className="w-4 h-4 text-[#A8D0A6] animate-bounce" />
+                    <span>Use ctrl + scroll to zoom canvas</span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+            
+            <div
+              style={{
+                transform: `translate3d(${pan.x}px, ${pan.y}px, 0px) scale(${zoomLevel})`,
+                transformOrigin: "center center",
+                transition: isDragging ? "none" : "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+                willChange: "transform"
+              }}
+              className="w-full h-full flex items-center justify-center pt-24"
+            >
+              <div className="relative shrink-0" style={{ width: CANVAS_W, height: CANVAS_H }}>
+                
+                {/* ── SVG LINES FOR PERFECT ORG CHART STRUCTURE ── */}
+                <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
+                  {/* Common Stroke Color for structure lines */}
+                  <g stroke="#94a3b8" strokeWidth="2" fill="none" strokeLinejoin="round" strokeLinecap="round">
+                    {/* Tier 1 to Split */}
+                    <line x1="1500" y1="210" x2="1500" y2="260" />
+                    {/* Split Line connecting MD (1000) and CEO (2000) */}
+                    <line x1="1000" y1="260" x2="2000" y2="260" />
+                    <line x1="1000" y1="260" x2="1000" y2="300" />
+                    <line x1="2000" y1="260" x2="2000" y2="300" />
 
- {/* Department Filter Pills */}
- <div className="flex flex-wrap items-center gap-1.5 font-mono justify-center">
- <button
- onClick={() => setActiveFilter("all")}
- className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${
- activeFilter === "all" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"
- }`}
- >
- ALL (16)
- </button>
- <button
- onClick={() => setActiveFilter("board")}
- className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${
- activeFilter === "board" ? "bg-blue-600 text-white shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"
- }`}
- >
- BOARD (3)
- </button>
- <button
- onClick={() => setActiveFilter("ops")}
- className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${
- activeFilter === "ops" ? "bg-teal-600 text-white shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"
- }`}
- >
- OPS (9)
- </button>
- <button
- onClick={() => setActiveFilter("field")}
- className={`px-3 py-1.5 rounded-full text-[10px] font-mono font-black uppercase transition-all ${
- activeFilter === "field" ? "bg-amber-600 text-white shadow-sm" : "bg-foreground/5 text-foreground/80 hover:bg-foreground/10"
- }`}
- >
- FIELD (4)
- </button>
- </div>
+                    {/* MD drop down to Tier 3 Split */}
+                    <line x1="1000" y1="410" x2="1000" y2="480" />
+                    {/* MD Horizontal Split across columns (400, 800, 1200) */}
+                    <line x1="400" y1="480" x2="1200" y2="480" />
+                    <line x1="400" y1="480" x2="400" y2="550" />
+                    <line x1="800" y1="480" x2="800" y2="550" />
+                    <line x1="1200" y1="480" x2="1200" y2="550" />
 
- {/* Canvas Controls */}
- <div className="flex items-center gap-2 font-mono">
- <button
- onClick={handleZoomOut}
- className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 active:scale-95 transition-all flex items-center gap-1 text-xs font-mono font-bold"
- title="Zoom Out"
- >
- <ZoomOut className="w-4 h-4" />
- </button>
+                    {/* CEO drop down to Tier 3 Split */}
+                    <line x1="2000" y1="410" x2="2000" y2="480" />
+                    {/* CEO Horizontal Split across columns (1600, 2000, 2400) */}
+                    <line x1="1600" y1="480" x2="2400" y2="480" />
+                    <line x1="1600" y1="480" x2="1600" y2="550" />
+                    <line x1="2000" y1="480" x2="2000" y2="550" />
+                    <line x1="2400" y1="480" x2="2400" y2="550" />
 
- <span className="px-3 py-1 rounded-md bg-[#101827] text-[#A8D0A6] text-xs font-mono font-black border border-[#A8D0A6]/30">
- {Math.round(zoomLevel * 100)}%
- </span>
+                    {/* VERTICAL BRANCHES (TIER 4 & 5) */}
+                    {/* Col 1 (400) - 2 children */}
+                    <line x1="400" y1="660" x2="400" y2="750" />
+                    <line x1="400" y1="860" x2="400" y2="900" />
 
- <button
- onClick={handleZoomIn}
- className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 active:scale-95 transition-all flex items-center gap-1 text-xs font-mono font-bold"
- title="Zoom In"
- >
- <ZoomIn className="w-4 h-4" />
- </button>
+                    {/* Col 2 (800) - 2 children */}
+                    <line x1="800" y1="660" x2="800" y2="750" />
+                    <line x1="800" y1="860" x2="800" y2="900" />
 
- <button
- onClick={handleResetView}
- className="p-2 rounded-lg bg-foreground/5 hover:bg-foreground/10 active:scale-95 transition-all flex items-center gap-1 text-xs font-mono font-bold"
- title="Reset View"
- >
- <RotateCcw className="w-4 h-4" />
- </button>
+                    {/* Col 3 (1200) - 2 children */}
+                    <line x1="1200" y1="660" x2="1200" y2="750" />
+                    <line x1="1200" y1="860" x2="1200" y2="900" />
 
- <button
- onClick={toggleFullscreen}
- className="px-3 sm:px-4 py-2 rounded-lg bg-[#A8D0A6] text-[#101827] hover:bg-[#96c494] active:scale-95 transition-transform flex items-center gap-1.5 text-xs font-mono font-black shadow-md"
- title="Toggle Fullscreen Canvas"
- >
- {isFullscreen ? (
- <>
- <Minimize2 className="w-4 h-4" />
- <span className="hidden sm:inline">EXIT FULLSCREEN</span>
- </>
- ) : (
- <>
- <Maximize2 className="w-4 h-4" />
- <span className="hidden sm:inline">FULLSCREEN</span>
- </>
- )}
- </button>
- </div>
+                    {/* Col 4 (1600) - 4 children */}
+                    <line x1="1600" y1="660" x2="1600" y2="750" />
+                    <line x1="1600" y1="860" x2="1600" y2="900" />
+                    <line x1="1600" y1="1010" x2="1600" y2="1050" />
+                    <line x1="1600" y1="1160" x2="1600" y2="1200" />
 
- </div>
+                    {/* Col 5 (2000) - 3 children */}
+                    <line x1="2000" y1="660" x2="2000" y2="750" />
+                    <line x1="2000" y1="860" x2="2000" y2="900" />
+                    <line x1="2000" y1="1010" x2="2000" y2="1050" />
 
- {/* ── CANVAS VIEWPORT CONTAINER WITH MOUSE & TOUCH EVENT HANDLERS ── */}
- <div
- ref={containerRef}
- onMouseDown={handleMouseDown}
- onMouseMove={handleMouseMove}
- onMouseUp={handleMouseUp}
- onMouseLeave={handleMouseUp}
- onTouchStart={handleTouchStart}
- onTouchMove={handleTouchMove}
- onTouchEnd={handleTouchEnd}
- onTouchCancel={handleTouchEnd}
- onDoubleClick={handleResetView}
- onWheel={handleWheelZoom}
- style={{ touchAction: "none" }}
- className={`w-full overflow-hidden flex-1 rounded-[20px] border shadow-inner relative user-select-none touch-none ${
-  isFullscreen ? "bg-background border-foreground/20 h-[calc(100vh-140px)]" : "bg-foreground/[0.01] border-foreground/10 h-[90vh]"
-  } ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
- >
+                    {/* Col 6 (2400) - 3 children */}
+                    <line x1="2400" y1="660" x2="2400" y2="750" />
+                    <line x1="2400" y1="860" x2="2400" y2="900" />
+                    <line x1="2400" y1="1010" x2="2400" y2="1050" />
+                  </g>
+                </svg>
 
- {/* ── GOOGLE MAPS STYLE OVERLAY NOTICE ── */}
- <AnimatePresence>
- {showCtrlNotice && (
- <motion.div
- initial={{ opacity: 0 }}
- animate={{ opacity: 1 }}
- exit={{ opacity: 0 }}
- transition={{ duration: 0.2 }}
- className="absolute inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center pointer-events-none"
- >
- <div className="bg-[#101827]/95 border-2 border-[#A8D0A6] text-[#A8D0A6] px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 font-mono font-black text-xs sm:text-base uppercase tracking-wider">
- <MousePointer className="w-4 h-4 text-[#A8D0A6] animate-bounce" />
- <span>Use ctrl + scroll to zoom canvas</span>
- </div>
- </motion.div>
- )}
- </AnimatePresence>
+                {/* ── PLACED ORG NODES USING EXACT COORDINATES ── */}
+                {/* Note: Nodes are w-200. X passed to OrgNode is left (center X - 100). */}
+                
+                {/* TIER 1 */}
+                <OrgNode id={1} x={1400} y={100} isActive={isNodeActive(memberData[1].category)} />
 
- 
-  
-  <div
-    style={{
-      transform: `translate3d(${pan.x}px, ${pan.y}px, 0px) scale(${zoomLevel})`,
-      transformOrigin: "center center",
-      transition: isDragging ? "none" : "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
-      willChange: "transform"
-    }}
-    className="w-full flex justify-center pt-12 pb-20"
-  >
-    <div className="relative w-[1850px] h-[1150px] bg-white/5 rounded-3xl shrink-0">
-      <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <defs>
-          <marker id="arrow-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#101827" />
-          </marker>
-          <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#60A5FA" />
-          </marker>
-          <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#34D399" />
-          </marker>
-          <marker id="arrow-pink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#F87171" />
-          </marker>
-          <marker id="arrow-blue-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="#3B82F6" />
-          </marker>
-        </defs>
+                {/* TIER 2 */}
+                <OrgNode id={2} x={900} y={300} isActive={isNodeActive(memberData[2].category)} />
+                <OrgNode id={3} x={1900} y={300} isActive={isNodeActive(memberData[3].category)} />
 
-        {/* Vertical Straight Lines (Black) */}
-        <line x1="1150" y1="130" x2="1150" y2="190" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="1150" y1="280" x2="1150" y2="340" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        
-        <line x1="400" y1="390" x2="400" y2="470" stroke="#84CC16" strokeWidth="3" markerEnd="url(#arrow-green)" />
-        <line x1="400" y1="560" x2="400" y2="600" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="400" y1="690" x2="400" y2="730" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        
-        <line x1="650" y1="430" x2="650" y2="470" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="650" y1="560" x2="650" y2="600" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="650" y1="690" x2="650" y2="730" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="650" y1="820" x2="650" y2="860" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="650" y1="950" x2="650" y2="990" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
+                {/* TIER 3 (Department Heads) */}
+                <OrgNode id={4} x={300} y={550} isActive={isNodeActive(memberData[4].category)} />
+                <OrgNode id={5} x={700} y={550} isActive={isNodeActive(memberData[5].category)} />
+                <OrgNode id={9} x={1100} y={550} isActive={isNodeActive(memberData[9].category)} />
+                <OrgNode id={10} x={1500} y={550} isActive={isNodeActive(memberData[10].category)} />
+                <OrgNode id={21} x={1900} y={550} isActive={isNodeActive(memberData[21].category)} />
+                <OrgNode id={6} x={2300} y={550} isActive={isNodeActive(memberData[6].category)} />
 
-        <line x1="900" y1="690" x2="900" y2="730" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="900" y1="820" x2="900" y2="860" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
+                {/* TIER 4 & 5 (Vertical Dropdowns) */}
+                
+                {/* Col 1 (Under ID 4) */}
+                <OrgNode id={11} x={300} y={750} isActive={isNodeActive(memberData[11].category)} />
+                <OrgNode id={13} x={300} y={900} isActive={isNodeActive(memberData[13].category)} />
 
-        <line x1="1400" y1="560" x2="1400" y2="600" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="1400" y1="690" x2="1400" y2="730" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
+                {/* Col 2 (Under ID 5) */}
+                <OrgNode id={24} x={700} y={750} isActive={isNodeActive(memberData[24].category)} />
+                <OrgNode id={25} x={700} y={900} isActive={isNodeActive(memberData[25].category)} />
 
-        <line x1="1650" y1="430" x2="1650" y2="470" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="1650" y1="560" x2="1650" y2="600" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
-        <line x1="1650" y1="690" x2="1650" y2="730" stroke="#101827" strokeWidth="2" markerEnd="url(#arrow-black)" />
+                {/* Col 3 (Under ID 9) */}
+                <OrgNode id={19} x={1100} y={750} isActive={isNodeActive(memberData[19].category)} />
+                <OrgNode id={20} x={1100} y={900} isActive={isNodeActive(memberData[20].category)} />
 
-        {/* Special Curved/Colored Lines */}
-        {/* Ankit to Shrinarayan (Blue) */}
-        <path d="M 1050 90 C 650 90, 650 200, 650 330" fill="none" stroke="#60A5FA" strokeWidth="5" markerEnd="url(#arrow-blue)" />
-        
-        {/* Shrinarayan Left T-Junction */}
-        <line x1="550" y1="390" x2="250" y2="390" stroke="#84CC16" strokeWidth="3" markerEnd="url(#arrow-green)" />
+                {/* Col 4 (Under ID 10) */}
+                <OrgNode id={14} x={1500} y={750} isActive={isNodeActive(memberData[14].category)} />
+                <OrgNode id={22} x={1500} y={900} isActive={isNodeActive(memberData[22].category)} />
+                <OrgNode id={17} x={1500} y={1050} isActive={isNodeActive(memberData[17].category)} />
+                <OrgNode id={18} x={1500} y={1200} isActive={isNodeActive(memberData[18].category)} />
 
-        {/* Kamlesh to Arun Sharma (Pink curved) */}
-        <path d="M 750 520 C 900 520, 900 550, 900 590" fill="none" stroke="#F87171" strokeWidth="4" markerEnd="url(#arrow-pink)" />
+                {/* Col 5 (Under ID 21) */}
+                <OrgNode id={23} x={1900} y={750} isActive={isNodeActive(memberData[23].category)} />
+                <OrgNode id={15} x={1900} y={900} isActive={isNodeActive(memberData[15].category)} />
+                <OrgNode id={16} x={1900} y={1050} isActive={isNodeActive(memberData[16].category)} />
 
-        {/* Raman Deep to Pushpa (Green curved) */}
-        <path d="M 1250 240 C 1400 240, 1400 350, 1400 460" fill="none" stroke="#34D399" strokeWidth="6" markerEnd="url(#arrow-green)" />
+                {/* Col 6 (Under ID 6) */}
+                <OrgNode id={12} x={2300} y={750} isActive={isNodeActive(memberData[12].category)} />
+                <OrgNode id={7} x={2300} y={900} isActive={isNodeActive(memberData[7].category)} />
+                <OrgNode id={8} x={2300} y={1050} isActive={isNodeActive(memberData[8].category)} />
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
-        {/* Sudheer to Prateek (Dark Blue curved) */}
-        <path d="M 1250 390 C 1500 390, 1500 340, 1640 340" fill="none" stroke="#3B82F6" strokeWidth="5" markerEnd="url(#arrow-blue-dark)" />
+      {/* ── 3. VIEW MODE B: NORMAL TEAM GRID VIEW ── */}
+      {viewMode === "grid" && (
+        <section className="relative w-full py-12 lg:py-20 px-4 bg-background border-t border-foreground/5 overflow-hidden font-heading max-w-[1400px] mx-auto rounded-3xl mt-8">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 lg:mb-16">
+            <div className="flex flex-col items-start space-y-4 lg:space-y-6">
+              <div className="flex items-center gap-2">
+                <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+                <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">OUR LEADERSHIP</span>
+              </div>
+              
+              <h2 className="text-4xl lg:text-7xl font-black tracking-tighter text-foreground leading-[0.9]">
+                MEET OUR <br />
+                <span className="text-[#87CEFA] italic font-light lowercase">experienced </span>EXPERTS
+              </h2>
+            </div>
+          </div>
 
-      </svg>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+            {allTeamList.map((member, i) => (
+              <motion.div
+                key={member.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: i * 0.05, duration: 0.4 }}
+                className="flex flex-col group cursor-pointer bg-card p-3 sm:p-4 rounded-[20px] border border-foreground/10 hover:shadow-lg transition-all"
+                onClick={() => setLightboxImage(member.image)}
+              >
+                <div className="relative aspect-[4/5] rounded-[12px] overflow-hidden mb-4 bg-accent">
+                  <Image
+                    src={member.image}
+                    alt={member.name}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    style={{ objectPosition: member.objectPosition ?? "center top" }}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="space-y-1 text-center">
+                  <h3 className="text-xs sm:text-sm lg:text-base font-black tracking-tighter text-foreground leading-tight uppercase">
+                    {member.name}
+                  </h3>
+                  <p className="text-[9px] sm:text-[10px] lg:text-[11px] font-mono font-bold text-[#A8D0A6] mt-1 uppercase">
+                    {member.role}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* RENDER ALL NODES */}
-      <OrgNode id={1} x={1050} y={50} borderColor="border-blue-600" />
-      <OrgNode id={3} x={1050} y={200} borderColor="border-emerald-600" />
-      <OrgNode id={2} x={1050} y={350} borderColor="border-amber-600" />
-      <OrgNode id={6} x={550} y={350} borderColor="border-foreground/20" />
-      <OrgNode id={7} x={550} y={480} borderColor="border-foreground/20" />
-      <OrgNode id={5} x={550} y={610} borderColor="border-foreground/20" />
-      <OrgNode id={10} x={550} y={740} borderColor="border-foreground/20" />
-      <OrgNode id={12} x={550} y={870} borderColor="border-foreground/20" />
-      <OrgNode id={25} x={550} y={1000} borderColor="border-foreground/20" />
-      <OrgNode id={11} x={800} y={610} borderColor="border-foreground/20" />
-      <OrgNode id={14} x={800} y={740} borderColor="border-foreground/20" />
-      <OrgNode id={22} x={800} y={870} borderColor="border-foreground/20" />
-      <OrgNode id={16} x={300} y={480} borderColor="border-foreground/20" />
-      <OrgNode id={18} x={300} y={610} borderColor="border-foreground/20" />
-      <OrgNode id={17} x={300} y={740} borderColor="border-foreground/20" />
-      <OrgNode id={24} x={50} y={350} borderColor="border-foreground/20" />
-      <OrgNode id={8} x={1300} y={480} borderColor="border-foreground/20" />
-      <OrgNode id={21} x={1300} y={610} borderColor="border-foreground/20" />
-      <OrgNode id={23} x={1300} y={740} borderColor="border-foreground/20" />
-      <OrgNode id={4} x={1550} y={350} borderColor="border-foreground/20" />
-      <OrgNode id={13} x={1550} y={480} borderColor="border-foreground/20" />
-      <OrgNode id={19} x={1550} y={610} borderColor="border-foreground/20" />
-      <OrgNode id={20} x={1550} y={740} borderColor="border-foreground/20" />
-    </div>
-  </div>
-</div>
-</div>
-  )}
+      {/* ── CTA BANNER ── */}
+      <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 pt-8 sm:pt-12 font-mono">
+        <div className="p-6 sm:p-12 rounded-[20px] bg-[#101827] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-2xl border border-white/10">
+          <div className="space-y-2">
+            <h3 className="text-xl sm:text-3xl font-black font-heading text-[#A8D0A6]">Connect With Our Leadership</h3>
+            <p className="text-xs sm:text-sm text-[#F0FDF4]/70 font-bold tracking-wider max-w-xl leading-relaxed">
+              Inquire about strategic partnerships, consultancy projects, or career opportunities.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-mono font-black text-xs tracking-widest uppercase transition-transform hover:scale-105 shadow-lg shrink-0 flex items-center justify-center gap-2 text-center"
+          >
+            <span>GET IN TOUCH</span> <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
 
-  {/* ── CTA BANNER ── */}
-  <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 pt-4 sm:pt-6 font-mono">
-  <div className="p-6 sm:p-12 rounded-[15px] bg-[#101827] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl border border-foreground/10">
- <div className="space-y-2">
- <h3 className="text-xl sm:text-3xl font-black font-heading text-[#A8D0A6]">Connect With Our Leadership</h3>
- <p className="text-xs sm:text-sm text-[#F0FDF4]/70 font-bold tracking-wider max-w-xl leading-relaxed">
- Inquire about strategic partnerships, consultancy projects, or career opportunities.
- </p>
- </div>
- <Link
- href="/contact"
- className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-mono font-black text-xs tracking-widest uppercase transition-transform hover:scale-105 shadow-lg shrink-0 flex items-center justify-center gap-2 text-center"
- >
- <span>GET IN TOUCH</span> <ArrowRight className="w-4 h-4" />
- </Link>
- </div>
- </section>
-
- 
       {/* FULL SCREEN LIGHTBOX MODAL */}
       <AnimatePresence>
         {lightboxImage && (
@@ -952,6 +849,5 @@ export default function TeamPage() {
         )}
       </AnimatePresence>
     </main>
-
- );
+  );
 }

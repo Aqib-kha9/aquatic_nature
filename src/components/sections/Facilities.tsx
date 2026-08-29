@@ -89,7 +89,7 @@ export default function Facilities() {
               {[
                 { title: "AQUATIC", highlight: "AgriX", suffix: "Unit", sub: "TRAINING & STUDENT INTERNSHIPS", vid: "/hero-agri.mp4", poster: "/Mahima ALF (Food Product & Marketing)/Picture67.jpg" },
                 { title: "Bio", highlight: "Input", suffix: "Supply", sub: "ECO-FRIENDLY SOIL HEALTH", vid: "/hero-bioinput.mp4", poster: "/Mahima ALF (Food Product & Marketing)/Picture69.jpg" },
-                { title: "Mahima", highlight: "ALF", suffix: "Enterprises", sub: "WOMEN FOOD PROCESSING", vid: "/hero-mne.mp4", poster: "/AQUACONS Baseline Survey & Monitoring/Picture16.jpg" }
+                { title: "Mahima", highlight: "ALF", suffix: "Enterprises", sub: "WOMEN FOOD PROCESSING", vid: "", poster: "/AQUACONS Baseline Survey & Monitoring/Picture16.jpg" }
               ].map((f, i) => (
                 <motion.div 
                   key={i}
@@ -99,12 +99,20 @@ export default function Facilities() {
                   transition={{ delay: i * 0.1 + 0.2 }}
                   className="h-[280px] lg:h-full relative rounded-[15px] overflow-hidden group cursor-pointer shadow-lg border border-foreground/10"
                 >
-                  <video 
-                     src={f.vid} 
-                     poster={f.poster}
-                     autoPlay loop muted playsInline 
-                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[0.3] group-hover:grayscale-0" 
-                  />
+                  {f.vid ? (
+                    <video 
+                       src={f.vid} 
+                       poster={f.poster}
+                       autoPlay loop muted playsInline 
+                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[0.3] group-hover:grayscale-0" 
+                    />
+                  ) : (
+                    <img 
+                       src={f.poster}
+                       alt={f.title}
+                       className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[0.3] group-hover:grayscale-0" 
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
                   
                   <div className="absolute top-5 right-5 w-8 h-8 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center border border-white/20 group-hover:bg-[#A8D0A6] group-hover:border-[#A8D0A6] transition-colors duration-500">

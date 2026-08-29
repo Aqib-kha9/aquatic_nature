@@ -282,7 +282,7 @@ export default function ClientsMarquee() {
               }}
             >
               {[...row1, ...row1, ...row1, ...row1].map((client, i) => (
-                <div key={i} className="flex flex-col items-center justify-center gap-3 opacity-70 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300">
+                <div key={i} className="flex flex-col items-center justify-center gap-3 hover:scale-105 transition-transform duration-300">
                   <div className="w-[160px] sm:w-[220px] h-[80px] sm:h-[100px] rounded-[15px] border border-foreground/10 bg-foreground/[0.02] flex items-center justify-center relative overflow-hidden shadow-sm">
                     {/* Fallback to text if image isn't loaded/found yet. It uses standard img tag so you can replace the src. */}
                     <img 
@@ -317,7 +317,7 @@ export default function ClientsMarquee() {
               }}
             >
               {[...row2, ...row2, ...row2, ...row2].map((client, i) => (
-                <div key={i} className="flex flex-col items-center justify-center gap-3 opacity-70 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300">
+                <div key={i} className="flex flex-col items-center justify-center gap-3 hover:scale-105 transition-transform duration-300">
                   <div className="w-[140px] sm:w-[220px] h-[70px] sm:h-[100px] rounded-[15px] border border-foreground/10 bg-foreground/[0.02] flex items-center justify-center relative overflow-hidden shadow-sm">
                     <img 
                       src={client.src} 
@@ -350,7 +350,7 @@ export default function ClientsMarquee() {
               }}
             >
               {[...row3, ...row3, ...row3, ...row3].map((client, i) => (
-                <div key={i} className="flex flex-col items-center justify-center gap-3 opacity-70 hover:opacity-100 grayscale hover:grayscale-0 transition-all duration-300">
+                <div key={i} className="flex flex-col items-center justify-center gap-3 hover:scale-105 transition-transform duration-300">
                   <div className="w-[140px] h-[70px] rounded-[15px] border border-foreground/10 bg-foreground/[0.02] flex items-center justify-center relative overflow-hidden shadow-sm">
                     <img 
                       src={client.src} 

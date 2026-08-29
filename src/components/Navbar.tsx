@@ -75,27 +75,21 @@ export function Navbar() {
         <div className="container mx-auto px-5 sm:px-6 lg:px-3 h-full flex items-center justify-between max-w-[1400px]">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-12 h-12 transition-transform duration-300 group-hover:scale-105">
-              <Image src="/logo.png" alt="Aquatic Nature Logo" fill className="object-contain" priority />
-            </div>
-            <div className="flex flex-col">
-              <span
+          <Link 
+            href="/" 
+            className="flex items-center gap-3 group transition-all duration-300"
+          >
+            <div className="relative w-40 h-8 sm:w-48 sm:h-8 transition-transform duration-300 group-hover:scale-105">
+              <Image 
+                src="/websitelogo/aquaticnature_logo.png" 
+                alt="Aquatic Nature Logo" 
+                fill 
                 className={cn(
-                  "font-heading text-sm sm:text-base font-black tracking-tight block whitespace-nowrap transition-colors leading-none",
-                  isSolidNav ? "text-foreground" : "text-white"
-                )}
-              >
-                AQUATIC NATURE
-              </span>
-              <span
-                className={cn(
-                  "text-[9px] font-bold tracking-widest uppercase opacity-80 transition-colors mt-0.5",
-                  isSolidNav ? "text-foreground/60" : "text-[#87CEFA]"
-                )}
-              >
-                PVT. LTD.
-              </span>
+                  "object-contain object-left",
+                  !isSolidNav && "drop-shadow-[0_0_15px_rgba(255,255,255,1)]"
+                )} 
+                priority 
+              />
             </div>
           </Link>
 
@@ -180,16 +174,8 @@ export function Navbar() {
             {/* Header inside Mobile Drawer */}
             <div className="flex items-center justify-between pb-6 border-b border-foreground/10 shrink-0">
               <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3">
-                <div className="relative w-12 h-12 transition-transform duration-300 hover:scale-105">
-                  <Image src="/logo.png" alt="Aquatic Nature Logo" fill className="object-contain" priority />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-heading text-base font-black tracking-tight block leading-none text-foreground">
-                    AQUATIC NATURE
-                  </span>
-                  <span className="text-[9px] font-extrabold tracking-widest uppercase text-foreground/60 pt-0.5">
-                    PVT. LTD.
-                  </span>
+                <div className="relative w-40 h-8 sm:w-48 sm:h-8 transition-transform duration-300 hover:scale-105">
+                  <Image src="/websitelogo/aquaticnature_logo.png" alt="Aquatic Nature Logo" fill className="object-contain object-left" priority />
                 </div>
               </Link>
 

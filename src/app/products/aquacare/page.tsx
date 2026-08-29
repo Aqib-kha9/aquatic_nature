@@ -29,7 +29,7 @@ export default function AquaCarePage() {
  <div className="lg:col-span-7 space-y-3 sm:space-y-4">
  
  <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-[#A8D0A6] uppercase pt-2">
- AQUARIUM & AQUATIC SYSTEMS DIVISION
+   AQUARIUM & AQUATIC SYSTEMS DIVISION
  </div>
 
  <h1 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground tracking-tight leading-tight sm:whitespace-nowrap">
@@ -51,12 +51,12 @@ export default function AquaCarePage() {
  </div>
 
  {/* RIGHT COLUMN (5 COLS): CLEAN IMAGE CONTAINER */}
- <div className="lg:col-span-5 flex justify-center lg:justify-end mt-4 lg:mt-0">
- <div className="overflow-hidden w-full max-w-[320px] sm:max-w-[480px] lg:max-w-[580px] xl:max-w-[640px] max-h-[480px] sm:max-h-[620px] rounded-[15px] transform translate-y-3 sm:translate-y-6 lg:translate-y-8">
+ <div className="lg:col-span-5 flex justify-center lg:justify-end -mt-4 lg:-mt-12 xl:-mt-16 relative z-10">
+ <div className="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[480px]">
  <img
- src="/about_us.png"
- alt="AQUATIC AquaCare Products"
- className="w-[200%] max-w-none h-auto object-cover object-left scale-105"
+ src="/Our Domains  (Sub – Branches)/Picture211-removebg-preview.png"
+ alt="Aquatic Aquacare Logo"
+ className="w-full h-auto object-contain"
  />
  </div>
  </div>

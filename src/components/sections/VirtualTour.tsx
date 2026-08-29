@@ -29,13 +29,9 @@ export default function VirtualTour() {
           transition={{ duration: 0.8 }}
           className="relative rounded-[15px] overflow-hidden aspect-[21/9] group cursor-pointer shadow-2xl border border-foreground/10"
         >
-          <video
-            src="/hero-mne.mp4"
-            poster="/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
+          <img
+            src="/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg"
+            alt="Virtual Tour"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[0.2] group-hover:grayscale-0"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />

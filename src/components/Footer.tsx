@@ -29,7 +29,7 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-6">
              <div className="flex items-center gap-3">
                 <div className="relative w-10 h-10 transition-transform duration-300 hover:scale-105">
-                  <Image src="/logo.png" alt="Aquatic Nature Logo" fill className="object-contain" />
+                  <Image src="/websitelogo/aquaticnature_logo.png" alt="Aquatic Nature Logo" fill className="object-contain" />
                 </div>
                 <span className="font-mono text-xs font-black uppercase tracking-[0.25em] text-[#A8D0A6]">
                    BHOPAL HEADQUARTERS

@@ -76,20 +76,7 @@ const heroSlides: HeroSlide[] = [
     moreText: "MEET LEADERSHIP",
     moreHref: "/team",
   },
-  {
-    id: "05",
-    categoryLabel: "WASTE-TO-WEALTH & CIRCULAR ECONOMY",
-    titleLine1: "Transforming",
-    titleLine2: "Waste to Wealth.",
-    description: "14+ Waste Mgmt Products • Processing Fish & Poultry Waste to Bio-Fertilizers",
-    videoSrc: "/hero-mne.mp4",
-    fallbackVideoSrc: "/hero-mne.mp4",
-    posterSrc: "/Mahima ALF (Food Product & Marketing)/Picture64.jpg",
-    ctaText: "AQUAXTRACT RANGE",
-    ctaHref: "/products/aquaxtract",
-    moreText: "STATE CLUSTERS",
-    moreHref: "/network",
-  },
+
 ];
 
 export default function HeroSection() {
@@ -103,7 +90,8 @@ export default function HeroSection() {
     return () => clearInterval(timer);
   }, []);
 
-  const slide = heroSlides[activeIdx];
+  const currentIdx = activeIdx >= heroSlides.length ? 0 : activeIdx;
+  const slide = heroSlides[currentIdx];
 
   return (
     <section className="bg-background pt-2 pb-6 px-3 sm:px-4 lg:px-2 max-w-[1400px] mx-auto">
@@ -112,7 +100,7 @@ export default function HeroSection() {
         
         {/* Fullscreen Category Videos Stack for 100% Smooth Cross-Fade */}
         {heroSlides.map((item, idx) => {
-          const isVideoActive = idx === activeIdx;
+          const isVideoActive = idx === currentIdx;
           return (
             <video
               key={item.id}
@@ -163,7 +151,7 @@ export default function HeroSection() {
           {/* Right Side Vertical Category Slide Indicators (Desktop 5-slide list) */}
           <div className="lg:col-span-2 hidden lg:flex flex-col items-end gap-3.5 text-white pt-2">
             {heroSlides.map((item, idx) => {
-              const isActive = idx === activeIdx;
+              const isActive = idx === currentIdx;
               return (
                 <button
                   key={item.id}
@@ -195,7 +183,7 @@ export default function HeroSection() {
                 key={item.id}
                 onClick={() => setActiveIdx(idx)}
                 className={`text-xs font-mono font-bold transition-all whitespace-nowrap ${
-                  idx === activeIdx ? "text-white border-b-2 border-white pb-0.5" : "text-white/50"
+                  idx === currentIdx ? "text-white border-b-2 border-white pb-0.5" : "text-white/50"
                 }`}
               >
                 {item.id}

@@ -8,14 +8,6 @@ import Link from "next/link";
 
 const galleryItems = [
   {
-    id: 1,
-    title: "Aquatic Life Management",
-    category: "Aquaculture",
-    img: "/Aquacare All Type Aquariam Reletated Work/Picture57.jpg",
-    video: "/hero-fish.mp4",
-    span: "col-span-2 md:col-span-3 lg:col-span-4 lg:row-span-2",
-  },
-  {
     id: 2,
     title: "Hatchery Systems",
     category: "Aquaculture",
@@ -120,12 +112,12 @@ export default function Gallery() {
                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
                    
                    <div className="absolute top-4 right-4 sm:top-6 sm:right-6 lg:top-8 lg:right-8">
-                      <div className={`${i === 0 ? 'w-10 h-10 lg:w-14 lg:h-14' : 'w-8 h-8 md:w-10 md:h-10'} rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-[#A8D0A6] group-hover:border-[#A8D0A6] transition-all duration-500`}>
-                         <ArrowRight className={`${i === 0 ? 'w-5 h-5 lg:w-7 lg:h-7' : 'w-4 h-4'} text-white group-hover:text-[#101827] -rotate-45 group-hover:rotate-0 transition-transform duration-500`} />
+                      <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-[#A8D0A6] group-hover:border-[#A8D0A6] transition-all duration-500">
+                         <ArrowRight className="w-4 h-4 text-white group-hover:text-[#101827] -rotate-45 group-hover:rotate-0 transition-transform duration-500" />
                       </div>
                    </div>
 
-                   <div className={`absolute left-5 right-5 sm:left-8 sm:right-8 ${i === 0 ? 'bottom-8 lg:bottom-10' : 'bottom-5 sm:bottom-6'} text-white`}>
+                   <div className="absolute left-5 right-5 sm:left-8 sm:right-8 bottom-5 sm:bottom-6 text-white">
                       <div className="flex items-center gap-2 mb-2">
                          <span className="relative flex h-2 w-2">
                             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#87CEFA] opacity-75"></span>
@@ -136,7 +128,7 @@ export default function Gallery() {
                          </span>
                       </div>
 
-                      <h3 className={`font-black tracking-tight leading-tight ${i === 0 ? 'text-3xl lg:text-5xl' : 'text-lg lg:text-2xl'}`}>
+                      <h3 className="font-black tracking-tight leading-tight text-lg lg:text-2xl">
                          {item.title}
                       </h3>
                    </div>

@@ -93,7 +93,7 @@ export default function StatsBar() {
           >
             <div className="relative w-full aspect-video md:aspect-[21/7] overflow-hidden group cursor-pointer">
               <video
-                src="/hero-fish.mp4"
+                src="/hero-fish2.mp4"
                 autoPlay loop muted playsInline
                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 grayscale-[0.2] group-hover:grayscale-0"
               />
