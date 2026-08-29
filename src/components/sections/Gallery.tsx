@@ -92,23 +92,14 @@ export default function Gallery() {
                transition={{ delay: i * 0.05 }}
                className={`${item.span} group relative cursor-pointer rounded-[15px] overflow-hidden bg-card border border-foreground/10 shadow-md hover:shadow-2xl transition-all duration-500`}
              >
-                   {item.video ? (
-                     <video 
-                       src={item.video}
-                       poster={item.img}
-                       autoPlay loop muted playsInline
-                       className="absolute inset-0 w-full h-full object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-105 transition-transform duration-700"
-                     />
-                   ) : (
-                     <Image 
-                       src={item.img} 
-                       alt={item.title} 
-                       fill 
-                       priority={i === 0}
-                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                       className="object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-105 transition-transform duration-700" 
-                     />
-                   )}
+                   <Image 
+                     src={item.img} 
+                     alt={item.title} 
+                     fill 
+                     priority={i === 0}
+                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                     className="object-cover grayscale-[0.2] group-hover:grayscale-0 group-hover:scale-105 transition-transform duration-700" 
+                   />
                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
                    
                    <div className="absolute top-4 right-4 sm:top-6 sm:right-6 lg:top-8 lg:right-8">
