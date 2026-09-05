@@ -271,11 +271,11 @@ export default function AboutPage() {
  <div className="p-5 sm:p-10 rounded-[15px] bg-foreground/[0.02] border border-foreground/10 space-y-4 sm:space-y-6">
  <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
  <div>
- <span className="text-[10px] sm:text-xs font-mono font-black uppercase tracking-widest text-[#A8D0A6]">PARTNER ECOSYSTEM</span>
- <h3 className="text-xl sm:text-2xl font-black font-heading text-foreground">Implementing & Partner Organisations</h3>
+ <span className="text-[10px] sm:text-xs font-mono font-black uppercase tracking-widest text-[#A8D0A6]">GOVERNMENT AFFILIATIONS</span>
+ <h3 className="text-xl sm:text-2xl font-black font-heading text-foreground">Government Associations</h3>
  </div>
  <span className="px-3 py-1 rounded-full bg-[#A8D0A6]/20 text-[#101827] font-mono font-black text-[10px] sm:text-xs uppercase shrink-0">
- 22 KEY ORGANISATIONS
+ 22 KEY BODIES
  </span>
  </div>
 

@@ -100,7 +100,7 @@ export function Footer() {
              </h4>
              <div className="space-y-3 font-mono text-xs font-bold tracking-wider text-foreground/80 leading-relaxed">
                 <p className="text-foreground">+91 755-4322241</p>
-                <p className="text-foreground">info@aquaticnature.in / New Mail Id</p>
+                <p className="text-foreground">info@aquaticnature.in</p>
                 <p className="text-foreground/70 normal-case font-sans text-xs font-semibold">
                    Regional Office: Shahpura Near Bansal Hospital , Bhopal 462016
                 </p>

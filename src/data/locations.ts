@@ -33,7 +33,7 @@ export const OFFICES: OfficeLocation[] = [
     state: "Madhya Pradesh",
     pincode: "462016",
     phone: "+91 755-4322241",
-    email: "info@aquaticnature.in / New Mail Id"
+    email: "info@aquaticnature.in"
   },
   {
     type: "Corporate Office",

@@ -1,0 +1,1 @@
+const fs = require('fs'); const content = fs.readFileSync('src/app/gallery/page.tsx', 'utf8'); const regex = /src:\s*[\"'\']\/([^\/]+)\//g; const folders = new Set(); let match; while ((match = regex.exec(content)) !== null) { folders.add(match[1]); } console.log(Array.from(folders));

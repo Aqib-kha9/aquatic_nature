@@ -35,7 +35,7 @@ const verticalLogos: Record<string, string> = {
  aquavex: "/Our Domains  (Sub – Branches)/Picture219-removebg-preview.png",
  "aquatic-finance": "/Our Domains  (Sub – Branches)/Picture214.jpg",
  agrix: "/Our Domains  (Sub – Branches)/Picture212-removebg-preview.png",
- "aquatic-aquacare": "/Our Domains  (Sub – Branches)/Picture211-removebg-preview.png",
+ "aquatic-aquacare": "/Our Domains  (Sub – Branches)/Picture210-removebg-preview (1).png",
  aquavital: "/Our Domains  (Sub – Branches)/Picture216.png",
  "mahima-alf": "/Our Domains  (Sub – Branches)/Picture215-removebg-preview.png",
  "livoxa-foundation": "/Our Domains  (Sub – Branches)/Picture217-removebg-preview.png",

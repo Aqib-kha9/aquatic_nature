@@ -479,7 +479,7 @@ export default function TeamPage() {
 
   // Base canvas size for perfectly mapped org chart
   const CANVAS_W = 2800;
-  const CANVAS_H = 1400;
+  const CANVAS_H = 1600;
 
   return (
     <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-x-hidden">
@@ -635,109 +635,92 @@ export default function TeamPage() {
                 
                 {/* ── SVG LINES FOR PERFECT ORG CHART STRUCTURE ── */}
                 <svg className="absolute inset-0 w-full h-full pointer-events-none z-0">
-                  {/* Common Stroke Color for structure lines */}
                   <g stroke="#94a3b8" strokeWidth="2" fill="none" strokeLinejoin="round" strokeLinecap="round">
-                    {/* Tier 1 to Split */}
-                    <line x1="1500" y1="210" x2="1500" y2="260" />
-                    {/* Split Line connecting MD (1000) and CEO (2000) */}
-                    <line x1="1000" y1="260" x2="2000" y2="260" />
-                    <line x1="1000" y1="260" x2="1000" y2="300" />
-                    <line x1="2000" y1="260" x2="2000" y2="300" />
+                    {/* Ankit to Raman to Sudheer */}
+                    <line x1="1400" y1="190" x2="1400" y2="240" />
+                    <line x1="1400" y1="350" x2="1400" y2="400" />
 
-                    {/* MD drop down to Tier 3 Split */}
-                    <line x1="1000" y1="410" x2="1000" y2="480" />
-                    {/* MD Horizontal Split across columns (400, 800, 1200) */}
-                    <line x1="400" y1="480" x2="1200" y2="480" />
-                    <line x1="400" y1="480" x2="400" y2="550" />
-                    <line x1="800" y1="480" x2="800" y2="550" />
-                    <line x1="1200" y1="480" x2="1200" y2="550" />
+                    {/* Sudheer drop down & split */}
+                    <line x1="1400" y1="510" x2="1400" y2="535" />
+                    <line x1="750" y1="535" x2="2550" y2="535" />
+                    <line x1="750" y1="535" x2="750" y2="560" />
+                    <line x1="1650" y1="535" x2="1650" y2="560" />
+                    <line x1="1950" y1="535" x2="1950" y2="560" />
+                    <line x1="2250" y1="535" x2="2250" y2="560" />
+                    <line x1="2550" y1="535" x2="2550" y2="560" />
 
-                    {/* CEO drop down to Tier 3 Split */}
-                    <line x1="2000" y1="410" x2="2000" y2="480" />
-                    {/* CEO Horizontal Split across columns (1600, 2000, 2400) */}
-                    <line x1="1600" y1="480" x2="2400" y2="480" />
-                    <line x1="1600" y1="480" x2="1600" y2="550" />
-                    <line x1="2000" y1="480" x2="2000" y2="550" />
-                    <line x1="2400" y1="480" x2="2400" y2="550" />
+                    {/* Shrinarayan drop down & split */}
+                    <line x1="750" y1="670" x2="750" y2="695" />
+                    <line x1="450" y1="695" x2="1050" y2="695" />
+                    <line x1="450" y1="695" x2="450" y2="720" />
+                    <line x1="1050" y1="695" x2="1050" y2="720" />
 
-                    {/* VERTICAL BRANCHES (TIER 4 & 5) */}
-                    {/* Col 1 (400) - 2 children */}
-                    <line x1="400" y1="660" x2="400" y2="750" />
-                    <line x1="400" y1="860" x2="400" y2="900" />
+                    {/* Kamlesh drop down & split */}
+                    <line x1="450" y1="830" x2="450" y2="855" />
+                    <line x1="150" y1="855" x2="750" y2="855" />
+                    <line x1="150" y1="855" x2="150" y2="880" />
+                    <line x1="350" y1="855" x2="350" y2="880" />
+                    <line x1="550" y1="855" x2="550" y2="880" />
+                    <line x1="750" y1="855" x2="750" y2="880" />
 
-                    {/* Col 2 (800) - 2 children */}
-                    <line x1="800" y1="660" x2="800" y2="750" />
-                    <line x1="800" y1="860" x2="800" y2="900" />
+                    {/* Directs under Kamlesh's directs */}
+                    <line x1="150" y1="990" x2="150" y2="1040" />
+                    <line x1="550" y1="990" x2="550" y2="1040" />
+                    <line x1="750" y1="990" x2="750" y2="1040" />
 
-                    {/* Col 3 (1200) - 2 children */}
-                    <line x1="1200" y1="660" x2="1200" y2="750" />
-                    <line x1="1200" y1="860" x2="1200" y2="900" />
+                    {/* Dev Varat Chain */}
+                    <line x1="1050" y1="830" x2="1050" y2="880" />
+                    <line x1="1050" y1="990" x2="1050" y2="1040" />
+                    <line x1="1050" y1="1150" x2="1050" y2="1200" />
+                    <line x1="1050" y1="1310" x2="1050" y2="1360" />
 
-                    {/* Col 4 (1600) - 4 children */}
-                    <line x1="1600" y1="660" x2="1600" y2="750" />
-                    <line x1="1600" y1="860" x2="1600" y2="900" />
-                    <line x1="1600" y1="1010" x2="1600" y2="1050" />
-                    <line x1="1600" y1="1160" x2="1600" y2="1200" />
+                    {/* Pushpa Chain */}
+                    <line x1="1650" y1="670" x2="1650" y2="720" />
+                    <line x1="1650" y1="830" x2="1650" y2="880" />
 
-                    {/* Col 5 (2000) - 3 children */}
-                    <line x1="2000" y1="660" x2="2000" y2="750" />
-                    <line x1="2000" y1="860" x2="2000" y2="900" />
-                    <line x1="2000" y1="1010" x2="2000" y2="1050" />
+                    {/* Prateek -> Nupoor */}
+                    <line x1="1950" y1="670" x2="1950" y2="720" />
 
-                    {/* Col 6 (2400) - 3 children */}
-                    <line x1="2400" y1="660" x2="2400" y2="750" />
-                    <line x1="2400" y1="860" x2="2400" y2="900" />
-                    <line x1="2400" y1="1010" x2="2400" y2="1050" />
+                    {/* Ravikant -> Pooja */}
+                    <line x1="2250" y1="670" x2="2250" y2="720" />
                   </g>
                 </svg>
 
                 {/* ── PLACED ORG NODES USING EXACT COORDINATES ── */}
                 {/* Note: Nodes are w-200. X passed to OrgNode is left (center X - 100). */}
                 
-                {/* TIER 1 */}
-                <OrgNode id={1} x={1400} y={100} isActive={isNodeActive(memberData[1].category)} />
-
-                {/* TIER 2 */}
-                <OrgNode id={2} x={900} y={300} isActive={isNodeActive(memberData[2].category)} />
-                <OrgNode id={3} x={1900} y={300} isActive={isNodeActive(memberData[3].category)} />
-
-                {/* TIER 3 (Department Heads) */}
-                <OrgNode id={4} x={300} y={550} isActive={isNodeActive(memberData[4].category)} />
-                <OrgNode id={5} x={700} y={550} isActive={isNodeActive(memberData[5].category)} />
-                <OrgNode id={9} x={1100} y={550} isActive={isNodeActive(memberData[9].category)} />
-                <OrgNode id={10} x={1500} y={550} isActive={isNodeActive(memberData[10].category)} />
-                <OrgNode id={21} x={1900} y={550} isActive={isNodeActive(memberData[21].category)} />
-                <OrgNode id={6} x={2300} y={550} isActive={isNodeActive(memberData[6].category)} />
-
-                {/* TIER 4 & 5 (Vertical Dropdowns) */}
+                <OrgNode id={1} x={1300} y={80} isActive={isNodeActive(memberData[1].category)} />
+                <OrgNode id={3} x={1300} y={240} isActive={isNodeActive(memberData[3].category)} />
+                <OrgNode id={2} x={1300} y={400} isActive={isNodeActive(memberData[2].category)} />
                 
-                {/* Col 1 (Under ID 4) */}
-                <OrgNode id={11} x={300} y={750} isActive={isNodeActive(memberData[11].category)} />
-                <OrgNode id={13} x={300} y={900} isActive={isNodeActive(memberData[13].category)} />
+                <OrgNode id={6} x={650} y={560} isActive={isNodeActive(memberData[6].category)} />
+                <OrgNode id={8} x={1550} y={560} isActive={isNodeActive(memberData[8].category)} />
+                <OrgNode id={4} x={1850} y={560} isActive={isNodeActive(memberData[4].category)} />
+                <OrgNode id={9} x={2150} y={560} isActive={isNodeActive(memberData[9].category)} />
+                <OrgNode id={15} x={2450} y={560} isActive={isNodeActive(memberData[15].category)} />
 
-                {/* Col 2 (Under ID 5) */}
-                <OrgNode id={24} x={700} y={750} isActive={isNodeActive(memberData[24].category)} />
-                <OrgNode id={25} x={700} y={900} isActive={isNodeActive(memberData[25].category)} />
+                <OrgNode id={7} x={350} y={720} isActive={isNodeActive(memberData[7].category)} />
+                <OrgNode id={16} x={950} y={720} isActive={isNodeActive(memberData[16].category)} />
 
-                {/* Col 3 (Under ID 9) */}
-                <OrgNode id={19} x={1100} y={750} isActive={isNodeActive(memberData[19].category)} />
-                <OrgNode id={20} x={1100} y={900} isActive={isNodeActive(memberData[20].category)} />
+                <OrgNode id={5} x={50} y={880} isActive={isNodeActive(memberData[5].category)} />
+                <OrgNode id={12} x={250} y={880} isActive={isNodeActive(memberData[12].category)} />
+                <OrgNode id={11} x={450} y={880} isActive={isNodeActive(memberData[11].category)} />
+                <OrgNode id={14} x={650} y={880} isActive={isNodeActive(memberData[14].category)} />
 
-                {/* Col 4 (Under ID 10) */}
-                <OrgNode id={14} x={1500} y={750} isActive={isNodeActive(memberData[14].category)} />
-                <OrgNode id={22} x={1500} y={900} isActive={isNodeActive(memberData[22].category)} />
-                <OrgNode id={17} x={1500} y={1050} isActive={isNodeActive(memberData[17].category)} />
-                <OrgNode id={18} x={1500} y={1200} isActive={isNodeActive(memberData[18].category)} />
+                <OrgNode id={10} x={50} y={1040} isActive={isNodeActive(memberData[10].category)} />
+                <OrgNode id={20} x={450} y={1040} isActive={isNodeActive(memberData[20].category)} />
+                <OrgNode id={22} x={650} y={1040} isActive={isNodeActive(memberData[22].category)} />
 
-                {/* Col 5 (Under ID 21) */}
-                <OrgNode id={23} x={1900} y={750} isActive={isNodeActive(memberData[23].category)} />
-                <OrgNode id={15} x={1900} y={900} isActive={isNodeActive(memberData[15].category)} />
-                <OrgNode id={16} x={1900} y={1050} isActive={isNodeActive(memberData[16].category)} />
+                <OrgNode id={17} x={950} y={880} isActive={isNodeActive(memberData[17].category)} />
+                <OrgNode id={18} x={950} y={1040} isActive={isNodeActive(memberData[18].category)} />
+                <OrgNode id={24} x={950} y={1200} isActive={isNodeActive(memberData[24].category)} />
+                <OrgNode id={25} x={950} y={1360} isActive={isNodeActive(memberData[25].category)} />
 
-                {/* Col 6 (Under ID 6) */}
-                <OrgNode id={12} x={2300} y={750} isActive={isNodeActive(memberData[12].category)} />
-                <OrgNode id={7} x={2300} y={900} isActive={isNodeActive(memberData[7].category)} />
-                <OrgNode id={8} x={2300} y={1050} isActive={isNodeActive(memberData[8].category)} />
+                <OrgNode id={21} x={1550} y={720} isActive={isNodeActive(memberData[21].category)} />
+                <OrgNode id={23} x={1550} y={880} isActive={isNodeActive(memberData[23].category)} />
+
+                <OrgNode id={13} x={1850} y={720} isActive={isNodeActive(memberData[13].category)} />
+                <OrgNode id={19} x={2150} y={720} isActive={isNodeActive(memberData[19].category)} />
                 
               </div>
             </div>

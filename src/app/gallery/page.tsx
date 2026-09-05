@@ -6,7 +6,7 @@ import { Camera, Sparkles, Filter, PlayCircle } from "lucide-react";
 import Link from "next/link";
 
 // Categories for the filter
-const CATEGORIES = ["All", "Photos", "Videos", "Aquaculture", "Community", "Products"];
+const CATEGORIES = ["All", "AQUACONS", "AquaXtract", "AquaVex", "AQUATIC Fin. & Development", "AgriX", "AQUATIC Aqua Care", "AquaVital", "Mahima ALF Enterprises", "LIVOXA Foundation", "NARIVA Foods", "AgriXA"];
 
 // Dummy gallery data supporting both images and videos
 const GALLERY_ITEMS = [
@@ -14,7 +14,7 @@ const GALLERY_ITEMS = [
     "id": 100,
     "type": "image",
     "title": "Incubation Center...",
-    "category": "Photos",
+    "category": "LIVOXA Foundation",
     "src": "/Incubation Center/Picture147.jpg",
     "description": "Captured moment from Incubation Center"
   },
@@ -22,7 +22,7 @@ const GALLERY_ITEMS = [
     "id": 101,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture41.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -30,7 +30,7 @@ const GALLERY_ITEMS = [
     "id": 102,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture13.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -38,7 +38,7 @@ const GALLERY_ITEMS = [
     "id": 103,
     "type": "image",
     "title": "Aquacare All Type Aquaria...",
-    "category": "Photos",
+    "category": "AQUATIC Aqua Care",
     "src": "/Aquacare All Type Aquariam Reletated Work/Picture60.jpg",
     "description": "Captured moment from Aquacare All Type Aquariam Reletated Work"
   },
@@ -46,7 +46,7 @@ const GALLERY_ITEMS = [
     "id": 104,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture108.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -54,7 +54,7 @@ const GALLERY_ITEMS = [
     "id": 105,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture19.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -62,7 +62,7 @@ const GALLERY_ITEMS = [
     "id": 106,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture20.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -70,7 +70,7 @@ const GALLERY_ITEMS = [
     "id": 107,
     "type": "image",
     "title": "AQUATIC Finance & Develop...",
-    "category": "Photos",
+    "category": "AQUATIC Fin. & Development",
     "src": "/AQUATIC Finance & Development Pvt. Ltd/Picture55.jpg",
     "description": "Captured moment from AQUATIC Finance & Development Pvt. Ltd"
   },
@@ -78,7 +78,7 @@ const GALLERY_ITEMS = [
     "id": 108,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture18.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -86,7 +86,7 @@ const GALLERY_ITEMS = [
     "id": 109,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture38.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -94,7 +94,7 @@ const GALLERY_ITEMS = [
     "id": 110,
     "type": "image",
     "title": "AQUATIC Finance & Develop...",
-    "category": "Photos",
+    "category": "AQUATIC Fin. & Development",
     "src": "/AQUATIC Finance & Development Pvt. Ltd/Picture56.jpg",
     "description": "Captured moment from AQUATIC Finance & Development Pvt. Ltd"
   },
@@ -102,7 +102,7 @@ const GALLERY_ITEMS = [
     "id": 111,
     "type": "image",
     "title": "Agri ex (Farmer Natural F...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Agri ex (Farmer Natural Farming traning)/Picture28.jpg",
     "description": "Captured moment from Agri ex (Farmer Natural Farming traning)"
   },
@@ -110,7 +110,7 @@ const GALLERY_ITEMS = [
     "id": 112,
     "type": "image",
     "title": "Farmer Traning & Visit...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Farmer Traning & Visit/Picture152.jpg",
     "description": "Captured moment from Farmer Traning & Visit"
   },
@@ -118,7 +118,7 @@ const GALLERY_ITEMS = [
     "id": 113,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture48.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -126,7 +126,7 @@ const GALLERY_ITEMS = [
     "id": 114,
     "type": "image",
     "title": "Farmer Traning & Visit...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Farmer Traning & Visit/Picture149.jpg",
     "description": "Captured moment from Farmer Traning & Visit"
   },
@@ -134,7 +134,7 @@ const GALLERY_ITEMS = [
     "id": 115,
     "type": "image",
     "title": "Agri ex (Farmer Natural F...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Agri ex (Farmer Natural Farming traning)/Picture29.jpg",
     "description": "Captured moment from Agri ex (Farmer Natural Farming traning)"
   },
@@ -142,7 +142,7 @@ const GALLERY_ITEMS = [
     "id": 116,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture6.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -150,7 +150,7 @@ const GALLERY_ITEMS = [
     "id": 117,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture124.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -158,7 +158,7 @@ const GALLERY_ITEMS = [
     "id": 118,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture35.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -166,7 +166,7 @@ const GALLERY_ITEMS = [
     "id": 119,
     "type": "image",
     "title": "Agri ex (Farmer Natural F...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Agri ex (Farmer Natural Farming traning)/Picture30.jpg",
     "description": "Captured moment from Agri ex (Farmer Natural Farming traning)"
   },
@@ -174,7 +174,7 @@ const GALLERY_ITEMS = [
     "id": 120,
     "type": "image",
     "title": "Agri ex (Farmer Natural F...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Agri ex (Farmer Natural Farming traning)/Picture27.jpg",
     "description": "Captured moment from Agri ex (Farmer Natural Farming traning)"
   },
@@ -182,7 +182,7 @@ const GALLERY_ITEMS = [
     "id": 121,
     "type": "image",
     "title": "Kisan Seminar...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Kisan Seminar/Picture121.jpg",
     "description": "Captured moment from Kisan Seminar"
   },
@@ -190,7 +190,7 @@ const GALLERY_ITEMS = [
     "id": 122,
     "type": "image",
     "title": "MSME & Startup Particepat...",
-    "category": "Photos",
+    "category": "LIVOXA Foundation",
     "src": "/MSME & Startup Particepation/Picture95.jpg",
     "description": "Captured moment from MSME & Startup Particepation"
   },
@@ -198,7 +198,7 @@ const GALLERY_ITEMS = [
     "id": 123,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture123.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -206,7 +206,7 @@ const GALLERY_ITEMS = [
     "id": 124,
     "type": "image",
     "title": "Mango Festival Participat...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mango Festival Participate/Picture89.jpg",
     "description": "Captured moment from Mango Festival Participate"
   },
@@ -214,7 +214,7 @@ const GALLERY_ITEMS = [
     "id": 125,
     "type": "image",
     "title": "Agri ex (Farmer Natural F...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Agri ex (Farmer Natural Farming traning)/Picture31.jpg",
     "description": "Captured moment from Agri ex (Farmer Natural Farming traning)"
   },
@@ -222,7 +222,7 @@ const GALLERY_ITEMS = [
     "id": 126,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture42.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -230,7 +230,7 @@ const GALLERY_ITEMS = [
     "id": 127,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture15.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -238,7 +238,7 @@ const GALLERY_ITEMS = [
     "id": 128,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture139.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -246,7 +246,7 @@ const GALLERY_ITEMS = [
     "id": 129,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture132.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -254,7 +254,7 @@ const GALLERY_ITEMS = [
     "id": 131,
     "type": "image",
     "title": "Mahima ALF (Food Product ...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mahima ALF (Food Product & Marketing)/Picture77.jpg",
     "description": "Captured moment from Mahima ALF (Food Product & Marketing)"
   },
@@ -262,7 +262,7 @@ const GALLERY_ITEMS = [
     "id": 132,
     "type": "image",
     "title": "Mango Festival Participat...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mango Festival Participate/Picture84.jpg",
     "description": "Captured moment from Mango Festival Participate"
   },
@@ -270,7 +270,7 @@ const GALLERY_ITEMS = [
     "id": 133,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture129.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -278,7 +278,7 @@ const GALLERY_ITEMS = [
     "id": 134,
     "type": "image",
     "title": "Mahima ALF (Food Product ...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mahima ALF (Food Product & Marketing)/Picture73.jpg",
     "description": "Captured moment from Mahima ALF (Food Product & Marketing)"
   },
@@ -286,7 +286,7 @@ const GALLERY_ITEMS = [
     "id": 135,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture137.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -294,7 +294,7 @@ const GALLERY_ITEMS = [
     "id": 136,
     "type": "image",
     "title": "AQUATIC Finance & Develop...",
-    "category": "Photos",
+    "category": "AQUATIC Fin. & Development",
     "src": "/AQUATIC Finance & Development Pvt. Ltd/Picture53.jpg",
     "description": "Captured moment from AQUATIC Finance & Development Pvt. Ltd"
   },
@@ -302,7 +302,7 @@ const GALLERY_ITEMS = [
     "id": 137,
     "type": "image",
     "title": "Mango Festival Participat...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mango Festival Participate/Picture83.jpg",
     "description": "Captured moment from Mango Festival Participate"
   },
@@ -310,7 +310,7 @@ const GALLERY_ITEMS = [
     "id": 139,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture97.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -318,7 +318,7 @@ const GALLERY_ITEMS = [
     "id": 140,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture34.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -326,7 +326,7 @@ const GALLERY_ITEMS = [
     "id": 141,
     "type": "image",
     "title": "AQUATIC Finance & Develop...",
-    "category": "Photos",
+    "category": "AQUATIC Fin. & Development",
     "src": "/AQUATIC Finance & Development Pvt. Ltd/Picture51.jpg",
     "description": "Captured moment from AQUATIC Finance & Development Pvt. Ltd"
   },
@@ -334,7 +334,7 @@ const GALLERY_ITEMS = [
     "id": 142,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture110.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -342,7 +342,7 @@ const GALLERY_ITEMS = [
     "id": 143,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture9.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -350,7 +350,7 @@ const GALLERY_ITEMS = [
     "id": 144,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture107.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -358,7 +358,7 @@ const GALLERY_ITEMS = [
     "id": 145,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture99.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -366,7 +366,7 @@ const GALLERY_ITEMS = [
     "id": 146,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture134.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -374,7 +374,7 @@ const GALLERY_ITEMS = [
     "id": 148,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture133.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -382,7 +382,7 @@ const GALLERY_ITEMS = [
     "id": 149,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture98.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -390,7 +390,7 @@ const GALLERY_ITEMS = [
     "id": 150,
     "type": "image",
     "title": "Farmer Traning & Visit...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Farmer Traning & Visit/Picture150.jpg",
     "description": "Captured moment from Farmer Traning & Visit"
   },
@@ -398,7 +398,7 @@ const GALLERY_ITEMS = [
     "id": 151,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture14.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -406,7 +406,7 @@ const GALLERY_ITEMS = [
     "id": 152,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture125.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -414,7 +414,7 @@ const GALLERY_ITEMS = [
     "id": 154,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture114.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -422,7 +422,7 @@ const GALLERY_ITEMS = [
     "id": 156,
     "type": "image",
     "title": "Aquacare All Type Aquaria...",
-    "category": "Photos",
+    "category": "AQUATIC Aqua Care",
     "src": "/Aquacare All Type Aquariam Reletated Work/Picture63.jpg",
     "description": "Captured moment from Aquacare All Type Aquariam Reletated Work"
   },
@@ -430,7 +430,7 @@ const GALLERY_ITEMS = [
     "id": 157,
     "type": "image",
     "title": "Aquacare All Type Aquaria...",
-    "category": "Photos",
+    "category": "AQUATIC Aqua Care",
     "src": "/Aquacare All Type Aquariam Reletated Work/Picture61.jpg",
     "description": "Captured moment from Aquacare All Type Aquariam Reletated Work"
   },
@@ -438,7 +438,7 @@ const GALLERY_ITEMS = [
     "id": 159,
     "type": "image",
     "title": "Farmer Traning & Visit...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Farmer Traning & Visit/Picture154.jpg",
     "description": "Captured moment from Farmer Traning & Visit"
   },
@@ -446,7 +446,7 @@ const GALLERY_ITEMS = [
     "id": 160,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture47.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -454,7 +454,7 @@ const GALLERY_ITEMS = [
     "id": 161,
     "type": "image",
     "title": "Mahima ALF (Food Product ...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mahima ALF (Food Product & Marketing)/Picture75.jpg",
     "description": "Captured moment from Mahima ALF (Food Product & Marketing)"
   },
@@ -462,7 +462,7 @@ const GALLERY_ITEMS = [
     "id": 162,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture45.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -470,7 +470,7 @@ const GALLERY_ITEMS = [
     "id": 163,
     "type": "image",
     "title": "Mango Festival Participat...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mango Festival Participate/Picture85.jpg",
     "description": "Captured moment from Mango Festival Participate"
   },
@@ -478,7 +478,7 @@ const GALLERY_ITEMS = [
     "id": 164,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture112.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -486,7 +486,7 @@ const GALLERY_ITEMS = [
     "id": 165,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture21.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -494,7 +494,7 @@ const GALLERY_ITEMS = [
     "id": 166,
     "type": "image",
     "title": "Mahima ALF (Food Product ...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mahima ALF (Food Product & Marketing)/Picture76.jpg",
     "description": "Captured moment from Mahima ALF (Food Product & Marketing)"
   },
@@ -502,7 +502,7 @@ const GALLERY_ITEMS = [
     "id": 167,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture105.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -510,7 +510,7 @@ const GALLERY_ITEMS = [
     "id": 168,
     "type": "image",
     "title": "AQUATIC Finance & Develop...",
-    "category": "Photos",
+    "category": "AQUATIC Fin. & Development",
     "src": "/AQUATIC Finance & Development Pvt. Ltd/Picture54.jpg",
     "description": "Captured moment from AQUATIC Finance & Development Pvt. Ltd"
   },
@@ -518,7 +518,7 @@ const GALLERY_ITEMS = [
     "id": 169,
     "type": "image",
     "title": "Mahima ALF (Food Product ...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mahima ALF (Food Product & Marketing)/Picture79.jpg",
     "description": "Captured moment from Mahima ALF (Food Product & Marketing)"
   },
@@ -526,7 +526,7 @@ const GALLERY_ITEMS = [
     "id": 170,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture3.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -534,7 +534,7 @@ const GALLERY_ITEMS = [
     "id": 171,
     "type": "image",
     "title": "MSME & Startup Particepat...",
-    "category": "Photos",
+    "category": "LIVOXA Foundation",
     "src": "/MSME & Startup Particepation/Picture94.jpg",
     "description": "Captured moment from MSME & Startup Particepation"
   },
@@ -542,7 +542,7 @@ const GALLERY_ITEMS = [
     "id": 172,
     "type": "image",
     "title": "Farmer Traning & Visit...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Farmer Traning & Visit/Picture155.jpg",
     "description": "Captured moment from Farmer Traning & Visit"
   },
@@ -550,7 +550,7 @@ const GALLERY_ITEMS = [
     "id": 173,
     "type": "image",
     "title": "Aquacare All Type Aquaria...",
-    "category": "Photos",
+    "category": "AQUATIC Aqua Care",
     "src": "/Aquacare All Type Aquariam Reletated Work/Picture59.jpg",
     "description": "Captured moment from Aquacare All Type Aquariam Reletated Work"
   },
@@ -558,7 +558,7 @@ const GALLERY_ITEMS = [
     "id": 174,
     "type": "image",
     "title": "Kisan Seminar...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Kisan Seminar/Picture117.jpg",
     "description": "Captured moment from Kisan Seminar"
   },
@@ -566,7 +566,7 @@ const GALLERY_ITEMS = [
     "id": 175,
     "type": "image",
     "title": "Mahima ALF (Food Product ...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mahima ALF (Food Product & Marketing)/Picture72.jpg",
     "description": "Captured moment from Mahima ALF (Food Product & Marketing)"
   },
@@ -574,7 +574,7 @@ const GALLERY_ITEMS = [
     "id": 176,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture5.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -582,7 +582,7 @@ const GALLERY_ITEMS = [
     "id": 177,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture40.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -590,7 +590,7 @@ const GALLERY_ITEMS = [
     "id": 178,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture46.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -598,7 +598,7 @@ const GALLERY_ITEMS = [
     "id": 179,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture36.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -606,7 +606,7 @@ const GALLERY_ITEMS = [
     "id": 180,
     "type": "image",
     "title": "Farmer Traning & Visit...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Farmer Traning & Visit/Picture153.jpg",
     "description": "Captured moment from Farmer Traning & Visit"
   },
@@ -614,7 +614,7 @@ const GALLERY_ITEMS = [
     "id": 181,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture103.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -622,7 +622,7 @@ const GALLERY_ITEMS = [
     "id": 182,
     "type": "image",
     "title": "Agri ex (Farmer Natural F...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Agri ex (Farmer Natural Farming traning)/Picture26.jpg",
     "description": "Captured moment from Agri ex (Farmer Natural Farming traning)"
   },
@@ -630,7 +630,7 @@ const GALLERY_ITEMS = [
     "id": 183,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture128.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -638,7 +638,7 @@ const GALLERY_ITEMS = [
     "id": 184,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture144.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -646,7 +646,7 @@ const GALLERY_ITEMS = [
     "id": 185,
     "type": "image",
     "title": "Kisan Seminar...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Kisan Seminar/Picture120.jpg",
     "description": "Captured moment from Kisan Seminar"
   },
@@ -654,7 +654,7 @@ const GALLERY_ITEMS = [
     "id": 186,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture142.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -662,7 +662,7 @@ const GALLERY_ITEMS = [
     "id": 187,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture17.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -670,7 +670,7 @@ const GALLERY_ITEMS = [
     "id": 188,
     "type": "image",
     "title": "AQUATIC Nature Bio Input...",
-    "category": "Photos",
+    "category": "AquaXtract",
     "src": "/AQUATIC Nature Bio Input/Picture44.jpg",
     "description": "Captured moment from AQUATIC Nature Bio Input"
   },
@@ -678,7 +678,7 @@ const GALLERY_ITEMS = [
     "id": 190,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture113.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -686,7 +686,7 @@ const GALLERY_ITEMS = [
     "id": 191,
     "type": "image",
     "title": "Mango Festival Participat...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mango Festival Participate/Picture87.jpg",
     "description": "Captured moment from Mango Festival Participate"
   },
@@ -694,7 +694,7 @@ const GALLERY_ITEMS = [
     "id": 192,
     "type": "image",
     "title": "Mahima ALF (Food Product ...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Mahima ALF (Food Product & Marketing)/Picture68.jpg",
     "description": "Captured moment from Mahima ALF (Food Product & Marketing)"
   },
@@ -702,7 +702,7 @@ const GALLERY_ITEMS = [
     "id": 193,
     "type": "image",
     "title": "Nariva Foods...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Nariva Foods/Picture82.jpg",
     "description": "Captured moment from Nariva Foods"
   },
@@ -710,7 +710,7 @@ const GALLERY_ITEMS = [
     "id": 194,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture126.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -718,7 +718,7 @@ const GALLERY_ITEMS = [
     "id": 195,
     "type": "image",
     "title": "Fisheries Tranning...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Fisheries Tranning/Picture100.jpg",
     "description": "Captured moment from Fisheries Tranning"
   },
@@ -726,7 +726,7 @@ const GALLERY_ITEMS = [
     "id": 196,
     "type": "image",
     "title": "MSME & Startup Particepat...",
-    "category": "Photos",
+    "category": "LIVOXA Foundation",
     "src": "/MSME & Startup Particepation/Picture93.jpg",
     "description": "Captured moment from MSME & Startup Particepation"
   },
@@ -734,7 +734,7 @@ const GALLERY_ITEMS = [
     "id": 197,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture7.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -742,7 +742,7 @@ const GALLERY_ITEMS = [
     "id": 198,
     "type": "image",
     "title": "Agri ex (Farmer Natural F...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Agri ex (Farmer Natural Farming traning)/Picture25.jpg",
     "description": "Captured moment from Agri ex (Farmer Natural Farming traning)"
   },
@@ -750,7 +750,7 @@ const GALLERY_ITEMS = [
     "id": 199,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture127.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -758,7 +758,7 @@ const GALLERY_ITEMS = [
     "id": 200,
     "type": "image",
     "title": "Aquacare All Type Aquaria...",
-    "category": "Photos",
+    "category": "AQUATIC Aqua Care",
     "src": "/Aquacare All Type Aquariam Reletated Work/Picture62.jpg",
     "description": "Captured moment from Aquacare All Type Aquariam Reletated Work"
   },
@@ -766,7 +766,7 @@ const GALLERY_ITEMS = [
     "id": 201,
     "type": "image",
     "title": "AQUACONS Baseline Survey ...",
-    "category": "Photos",
+    "category": "AQUACONS",
     "src": "/AQUACONS Baseline Survey & Monitoring/Picture22.jpg",
     "description": "Captured moment from AQUACONS Baseline Survey & Monitoring"
   },
@@ -774,7 +774,7 @@ const GALLERY_ITEMS = [
     "id": 202,
     "type": "image",
     "title": "Incubation Center...",
-    "category": "Photos",
+    "category": "LIVOXA Foundation",
     "src": "/Incubation Center/Picture148.jpg",
     "description": "Captured moment from Incubation Center"
   },
@@ -782,7 +782,7 @@ const GALLERY_ITEMS = [
     "id": 204,
     "type": "image",
     "title": "Kisan Seminar...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Kisan Seminar/Picture119.jpg",
     "description": "Captured moment from Kisan Seminar"
   },
@@ -790,7 +790,7 @@ const GALLERY_ITEMS = [
     "id": 206,
     "type": "image",
     "title": "AQUATIC Finance & Develop...",
-    "category": "Photos",
+    "category": "AQUATIC Fin. & Development",
     "src": "/AQUATIC Finance & Development Pvt. Ltd/Picture52.jpg",
     "description": "Captured moment from AQUATIC Finance & Development Pvt. Ltd"
   },
@@ -798,7 +798,7 @@ const GALLERY_ITEMS = [
     "id": 207,
     "type": "image",
     "title": "Natural Farming Demo – Si...",
-    "category": "Photos",
+    "category": "AgriX",
     "src": "/Natural Farming Demo – Site/Picture131.jpg",
     "description": "Captured moment from Natural Farming Demo – Site"
   },
@@ -806,7 +806,7 @@ const GALLERY_ITEMS = [
     "id": 208,
     "type": "image",
     "title": "Incubation Center...",
-    "category": "Photos",
+    "category": "LIVOXA Foundation",
     "src": "/Incubation Center/Picture146.jpg",
     "description": "Captured moment from Incubation Center"
   },
@@ -866,8 +866,7 @@ export default function GalleryPage() {
 
       {/* ── 2. FILTER TABS ── */}
       <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 py-6 border-t border-foreground/10">
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto no-scrollbar pb-2">
-          <div className="flex items-center gap-2 sm:gap-3 font-mono shrink-0">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-mono pb-2">
             <div className="hidden sm:flex items-center gap-2 mr-2 text-foreground/50">
               <Filter className="w-4 h-4" />
               <span className="text-[10px] font-bold uppercase tracking-widest">Filter:</span>
@@ -886,7 +885,6 @@ export default function GalleryPage() {
                 {category}
               </button>
             ))}
-          </div>
         </div>
       </section>
 

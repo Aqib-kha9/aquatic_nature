@@ -25,7 +25,7 @@ export const COMPANY_DETAILS = {
   corporateOffice: "Gali No. 14, Rajendra Nagar, Satna, Madhya Pradesh",
   authorisedCapital: "₹15 Lakh",
   paidUpCapital: "₹50,000",
-  email: "info@aquaticnature.in / New Mail Id",
+  email: "info@aquaticnature.in",
   phone: "+91 755-4322241",
   website: "https://aquaticnature.in",
   approachFormula: "Products + Professional Services + Technology + Partnerships = Sustainable Business Growth",
