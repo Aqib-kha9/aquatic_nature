@@ -1,18 +1,22 @@
 "use client";
 
-import { MAHIMA_PRODUCTS } from "@/data/products";
+import { MAHIMA_PRODUCTS as MAHIMA_PRODUCTS_FALLBACK, type ProductItem } from "@/data/products";
+import { brandHeroes, type BrandHeroContent } from "@/lib/deep-seed/brands";
+import { useCollection } from "@/lib/useContent";
 import { CheckCircle2, ArrowLeft, ArrowRight, ShieldCheck, Tag, ShoppingBag, Package } from "lucide-react";
 import Link from "next/link";
 
+interface BrandHeroDoc extends BrandHeroContent {
+ slug: string;
+ order: number;
+ active: boolean;
+}
+
 export default function MahimaPage() {
- const productValues = [
- "100% Natural Ingredients",
- "Rich in Nutrition & Protein",
- "No Preservatives",
- "Good for Health & Wellness",
- "Supporting Farmers",
- "FSSAI Certified"
- ];
+ const [MAHIMA_PRODUCTS] = useCollection<ProductItem>("products", { brand: "mahima" }, MAHIMA_PRODUCTS_FALLBACK);
+ const [heroDocs] = useCollection<BrandHeroDoc>("brands", { kind: "hero", slug: "mahima" }, []);
+ const hero = heroDocs[0] ?? brandHeroes.find((h) => h.id === "mahima")!;
+ const productValues = hero.values;
 
  return (
  <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-hidden">
@@ -29,23 +33,23 @@ export default function MahimaPage() {
  <div className="lg:col-span-7 space-y-3 sm:space-y-4">
  
  <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-[#A8D0A6] uppercase pt-2">
-   WHOLE GRAINS & FOOD PROCESSING DIVISION
+   {hero.eyebrow}
  </div>
 
  <h1 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground tracking-tight leading-tight sm:whitespace-nowrap">
- Mahima Alf
+ {hero.title}
  </h1>
 
  <h2 className="font-heading font-black text-xl sm:text-3xl md:text-4xl text-[#A8D0A6] tracking-tight leading-tight">
- “स्वाद भी, स्वास्थ्य भी”
+ {hero.tagline}
  </h2>
 
  <p className="text-[10px] sm:text-xs font-mono font-bold text-foreground/60 tracking-wider pt-1 leading-normal">
- PURE • NUTRITIOUS • MULTIGRAIN ATTA • DIGESTIVE SWEETS • FARM FRESH
+ {hero.sub}
  </p>
 
  <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-mono font-medium tracking-wide pt-2 text-justify max-w-2xl">
- Crafted everyday whole-grain nutrition, multigrain flour, low-GI specialty attas, digestive sweets, and authentic spices supporting smallholder farmers and rural livelihoods.
+ {hero.desc}
  </p>
 
  </div>
@@ -54,8 +58,8 @@ export default function MahimaPage() {
  <div className="lg:col-span-5 flex justify-center lg:justify-end -mt-4 lg:-mt-12 xl:-mt-16 relative z-10">
  <div className="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[480px]">
  <img
- src="/Our Domains  (Sub – Branches)/Picture215-removebg-preview.png"
- alt="Mahima Alf Logo"
+ src={hero.logo}
+ alt={hero.logoAlt}
  className="w-full h-auto object-contain"
  />
  </div>
@@ -77,9 +81,9 @@ export default function MahimaPage() {
  {/* ── 2. 9 PRODUCTS E-COMMERCE GRID ── */}
  <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 py-8 sm:py-12 border-t border-foreground/10 font-mono">
  <div className="space-y-2 mb-8 sm:mb-12">
- <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-[#87CEFA] uppercase">NUTRITIONAL CATALOG</span>
+ <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-[#87CEFA] uppercase">{hero.catalogEyebrow}</span>
  <h2 className="text-2xl sm:text-5xl font-black tracking-tight font-heading text-foreground">
- 9 Premium Nutritional Products
+ {hero.catalogHeading}
  </h2>
  </div>
 

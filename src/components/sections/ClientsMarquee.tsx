@@ -2,9 +2,24 @@
 
 import { motion } from "framer-motion";
 import { Sparkle } from "lucide-react";
+import { useCollection } from "@/lib/useContent";
+
+interface ClientLogo {
+  name: string;
+  type: string;
+  src: string;
+  row?: number;
+  order?: number;
+}
+
+/** Fallback rows = exact original inline arrays (pixel-identical SSR/first paint). */
+function pickClientRow(all: ClientLogo[], rowNumber: number, fallback: ClientLogo[]): ClientLogo[] {
+  const grouped = all.filter((c) => c.row === rowNumber);
+  return grouped.length > 0 ? grouped : fallback;
+}
 
 // You can replace these image paths with the actual logo files in public/images/
-const row1 = [
+const row1Fallback: ClientLogo[] = [
   {
     "name": "Client",
     "type": "Partner",
@@ -82,7 +97,7 @@ const row1 = [
   }
 ];
 
-const row2 = [
+const row2Fallback: ClientLogo[] = [
   {
     "name": "Client",
     "type": "Partner",
@@ -160,7 +175,7 @@ const row2 = [
   }
 ];
 
-const row3 = [
+const row3Fallback: ClientLogo[] = [
   {
     "name": "Client",
     "type": "Partner",
@@ -239,6 +254,15 @@ const row3 = [
 ];
 
 export default function ClientsMarquee() {
+  const [clients] = useCollection<ClientLogo>("clients", undefined, [
+    ...row1Fallback,
+    ...row2Fallback,
+    ...row3Fallback,
+  ]);
+  const row1 = pickClientRow(clients, 1, row1Fallback);
+  const row2 = pickClientRow(clients, 2, row2Fallback);
+  const row3 = pickClientRow(clients, 3, row3Fallback);
+
   return (
     <section className="w-full py-16 lg:py-24 px-2 bg-background border-t border-foreground/5 overflow-hidden font-heading lowercase">
       <div className="max-w-[1400px] mx-auto">

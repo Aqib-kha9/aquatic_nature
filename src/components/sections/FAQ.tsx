@@ -3,8 +3,20 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Plus, Minus, HelpCircle, MessageCircle } from "lucide-react";
+import { useCollection } from "@/lib/useContent";
 
-const faqData = [
+interface FaqDoc {
+  id?: string | number;
+  category?: string;
+  question?: string;
+  answer?: string;
+  kind?: string;
+  label?: string;
+  line?: string;
+}
+
+/** Fallback = exact original 6 home FAQs (numeric ids keep the accordion state). */
+const faqDataFallback: FaqDoc[] = [
   {
     id: 1,
     category: "Ecosystem Verticals",
@@ -44,6 +56,14 @@ const faqData = [
 ];
 
 export default function FAQ() {
+  const [faqDocs] = useCollection<FaqDoc>("faqs", "home", faqDataFallback);
+  // Home FAQs are seeded with string ids ("faq-home-1"...). Preserve the exact
+  // original accordion open-state behaviour (numeric id, first item open) by
+  // re-numbering by display order. The `kind: "support"` doc carries no
+  // `question` and is excluded from the accordion list.
+  const faqData = faqDocs
+    .filter((doc) => doc.question !== undefined)
+    .map((doc, i) => ({ ...doc, id: i + 1 }));
   const [openId, setOpenId] = useState<number | null>(1);
 
   return (

@@ -6,6 +6,8 @@ export interface Vertical {
   category: "Consultancy" | "Product & FMCG" | "Aquaculture" | "Rural & Finance" | "Skill & Education" | "Impact & NGO";
   focusAreas: string[];
   slug: string;
+  /** Brand emblem path (public/ Our Domains (Sub – Branches)/…) — drives the /verticals logo emblem. */
+  logo?: string;
 }
 
 export interface ServicePillar {
@@ -97,7 +99,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Professional consultancy for agriculture, aquaculture, fisheries, rural development, research, DPR preparation, and impact assessment.",
     category: "Consultancy",
     focusAreas: ["Project DPR & SOPs", "Impact Assessment", "Baseline Surveys", "Capacity Building"],
-    slug: "aquacons"
+    slug: "aquacons",
+    logo: "/Our Domains  (Sub – Branches)/Picture208-removebg-preview.png"
   },
   {
     id: "aquaxtract",
@@ -106,7 +109,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Processes fish market and poultry processing waste to manufacture sustainable, organic liquid fertilizers, fish hydrolysate, and feed meals.",
     category: "Product & FMCG",
     focusAreas: ["Organic Liquid Fertilizer", "Fish Hydrolysate", "Fish Meal & Bone Meal", "Bio-Stimulant"],
-    slug: "aquaxtract"
+    slug: "aquaxtract",
+    logo: "/Our Domains  (Sub – Branches)/Picture209-removebg-preview.png"
   },
   {
     id: "aquavex",
@@ -115,7 +119,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Focuses on high-quality fish feed production, seed distribution, technical pond advisory, and yield optimization.",
     category: "Aquaculture",
     focusAreas: ["Fish Feed Production", "Fish Seed Quality", "Technical Field Support", "Higher Yield Advisory"],
-    slug: "aquavex"
+    slug: "aquavex",
+    logo: "/Our Domains  (Sub – Branches)/Picture219-removebg-preview.png"
   },
   {
     id: "aquatic-finance",
@@ -124,7 +129,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Provides financial support, micro-finance linkages, and enterprise development for Rural Women Groups, SHGs, and local entrepreneurs.",
     category: "Rural & Finance",
     focusAreas: ["Micro-Finance Linkages", "SHG Group Support", "Women Entrepreneurship", "Rural Business Grants"],
-    slug: "aquatic-finance"
+    slug: "aquatic-finance",
+    logo: "/Our Domains  (Sub – Branches)/Picture214.jpg"
   },
   {
     id: "agrix",
@@ -133,7 +139,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Conducts practical training, hands-on skill development, workshops, and field exposure for Agriculture & Fishery students and farmers.",
     category: "Skill & Education",
     focusAreas: ["Student Internships", "Farmer Skill Workshops", "Practical Exposure", "Vocational Training"],
-    slug: "agrix"
+    slug: "agrix",
+    logo: "/Our Domains  (Sub – Branches)/Picture212-removebg-preview.png"
   },
   {
     id: "aquatic-aquacare",
@@ -142,7 +149,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Complete aquatic management, custom aquarium designing, installation, bio-filter setups, fish medicines, and maintenance contracts.",
     category: "Aquaculture",
     focusAreas: ["Custom Tank Design", "Aquarium Maintenance", "Fish Medicines & Feed", "Water Conditioners"],
-    slug: "aquacare"
+    slug: "aquacare",
+    logo: "/Our Domains  (Sub – Branches)/Picture210-removebg-preview (1).png"
   },
   {
     id: "aquavital",
@@ -151,7 +159,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Delivers natural, high-protein plant-based nutrition products for healthy living and wellness.",
     category: "Product & FMCG",
     focusAreas: ["Plant-Based Protein", "Natural Supplements", "Nutritional Wellness", "Healthy Living"],
-    slug: "aquavital"
+    slug: "aquavital",
+    logo: "/Our Domains  (Sub – Branches)/Picture216.png"
   },
   {
     id: "mahima-alf",
@@ -160,7 +169,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Crafts everyday nutritional products including Multigrain Atta, Daliya, Sattu, Methi Laddu, and traditional spices.",
     category: "Product & FMCG",
     focusAreas: ["Multigrain Atta & Daliya", "Sugar Sild Atta", "Sattu & Methi Laddu", "Special Spices"],
-    slug: "mahima"
+    slug: "mahima",
+    logo: "/Our Domains  (Sub – Branches)/Picture215-removebg-preview.png"
   },
   {
     id: "livoxa-foundation",
@@ -169,7 +179,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Non-profit foundation dedicated to inclusive community growth, environmental conservation, and rural empowerment.",
     category: "Impact & NGO",
     focusAreas: ["Community Upliftment", "Climate Resilience", "Resource Conservation", "Inclusive Growth"],
-    slug: "livoxa"
+    slug: "livoxa",
+    logo: "/Our Domains  (Sub – Branches)/Picture217-removebg-preview.png"
   },
   {
     id: "nariva-foods",
@@ -178,7 +189,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "FMCG Namkeen brand offering 12 delicious, hygienic, and traditional snacks prepared by rural women.",
     category: "Product & FMCG",
     focusAreas: ["Ratlami & Long Sev", "Bhopali Special", "Falari & Methi Sev", "100% Natural Ingredients"],
-    slug: "nariva"
+    slug: "nariva",
+    logo: "/Our Domains  (Sub – Branches)/Picture218-removebg-preview.png"
   },
   {
     id: "agrixa",
@@ -187,7 +199,8 @@ export const SUBSIDIARIES: Vertical[] = [
     description: "Specialized academic support, subject guidance, competitive exam preparation, and career mentorship for Agri & Fishery students.",
     category: "Skill & Education",
     focusAreas: ["Academic Guidance", "Competitive Exam Coaching", "Career Mentorship", "Student Classes"],
-    slug: "agrixa"
+    slug: "agrixa",
+    logo: "/Our Domains  (Sub – Branches)/Picture213-removebg-preview.png"
   }
 ];
 

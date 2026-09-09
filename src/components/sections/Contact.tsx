@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCollection } from "@/lib/useContent";
 import { 
   MapPin, 
   Phone, 
@@ -12,14 +13,41 @@ import {
   ExternalLink,
   MessageCircle,
   Sparkles,
-  ChevronDown
+  ChevronDown,
+  CheckCircle2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type FormType = "enquiry" | "project";
 
+/** Contact snapshot read from the siteConfig singleton (seeded via §4.1). */
+interface ContactDetailsDoc {
+  regionalOffice: string;
+  email: string;
+  phone: string;
+  mapQuery?: string;
+  whatsapp?: { primary?: string };
+}
+
+/** Pixel-identical fallback — mirrors the values the site rendered before the swap. */
+const contactDetailsFallback: ContactDetailsDoc = {
+  regionalOffice: "Shahpura Near Bansal Hospital , Bhopal 462016",
+  email: "support@aquaticnature.in",
+  phone: "0755-4481984",
+  mapQuery: "Bansal Hospital, Shahpura, Bhopal, Madhya Pradesh",
+  whatsapp: { primary: "9107554481984" },
+};
+
 export default function Contact() {
   const [activeForm, setActiveForm] = useState<FormType>("enquiry");
+
+  const [companyDocs] = useCollection<ContactDetailsDoc>("siteConfig", {}, [contactDetailsFallback]);
+  const details = companyDocs[0] ?? contactDetailsFallback;
+
+  const whatsappNumber = details.whatsapp?.primary ?? details.phone.replace(/\D/g, "");
+  const mapQuery = details.mapQuery ?? details.regionalOffice;
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+  const mapsEmbedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <section id="contact" className="py-20 lg:py-28 bg-background relative overflow-hidden font-heading border-t border-foreground/5">
@@ -53,7 +81,7 @@ export default function Contact() {
             {/* Direct Action Pill Buttons */}
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
-                href="https://www.google.com/maps/search/?api=1&query=Bansal+Hospital,+Shahpura,+Bhopal,+Madhya+Pradesh"
+                href={mapsHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-background font-black text-xs hover:opacity-90 transition-all shadow-md uppercase tracking-wider"
@@ -62,7 +90,7 @@ export default function Contact() {
               </a>
 
               <a
-                href="https://wa.me/9107554481984"
+                href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#A8D0A6] text-[#101827] font-black text-xs hover:bg-[#96c494] transition-all shadow-md uppercase tracking-wider"
@@ -82,7 +110,7 @@ export default function Contact() {
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Office Address</span>
                 <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
-                  Shahpura Near Bansal Hospital , Bhopal 462016
+                  {details.regionalOffice}
                 </p>
               </div>
             </div>
@@ -94,7 +122,7 @@ export default function Contact() {
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Phone Number</span>
                 <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
-                  0755-4481984
+                  {details.phone}
                 </p>
               </div>
             </div>
@@ -106,7 +134,7 @@ export default function Contact() {
               <div className="space-y-1">
                 <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Email Address</span>
                 <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
-                  support@aquaticnature.in
+                  {details.email}
                 </p>
               </div>
             </div>
@@ -123,7 +151,7 @@ export default function Contact() {
           <div className="lg:col-span-6 w-full min-h-[420px] lg:min-h-[500px] rounded-[15px] overflow-hidden border border-foreground/15 relative">
              <iframe
                title="AQUATIC Nature Bhopal Headquarters Map"
-               src="https://maps.google.com/maps?q=Bansal%20Hospital,%20Shahpura,%20Bhopal,%20Madhya%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+               src={mapsEmbedSrc}
                className="w-full h-full min-h-[420px] lg:min-h-[500px] border-0"
                allowFullScreen
                loading="lazy"
@@ -175,17 +203,73 @@ export default function Contact() {
   );
 }
 
+/** Shared submit helper for the two contact forms (same route as /contact page). */
+async function postEnquiry(payload: Record<string, string>, kind: "enquiry" | "project") {
+  const res = await fetch("/api/submissions/enquiry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ kind, ...payload }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body?.error || "Something went wrong. Please try again.");
+  return body;
+}
+
 function EnquiryForm() {
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    setSending(true);
+    const data = new FormData(e.currentTarget);
+    try {
+      await postEnquiry({
+        name: String(data.get("name") ?? ""),
+        email: String(data.get("email") ?? ""),
+        phone: String(data.get("phone") ?? ""),
+        city: String(data.get("city") ?? ""),
+        subject: String(data.get("subject") ?? ""),
+        message: String(data.get("message") ?? ""),
+      }, "enquiry");
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="p-8 rounded-[15px] bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3 font-mono">
+        <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
+        <h4 className="text-xl font-black font-heading text-emerald-900 dark:text-emerald-300">Thank You!</h4>
+        <p className="text-xs text-emerald-800 dark:text-emerald-200">
+          Your general inquiry has been received. Our team will get back to you shortly.
+        </p>
+        <button
+          onClick={() => setSubmitted(false)}
+          className="px-6 py-2 rounded-full bg-emerald-600 text-white font-mono font-bold text-xs uppercase"
+        >
+          Send Another Message
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Full Name" icon={<User className="w-4 h-4 text-foreground/50" />} />
-        <Input placeholder="Email Address" type="email" icon={<Mail className="w-4 h-4 text-foreground/50" />} />
+        <Input name="name" placeholder="Full Name" icon={<User className="w-4 h-4 text-foreground/50" />} required />
+        <Input name="email" placeholder="Email Address" type="email" icon={<Mail className="w-4 h-4 text-foreground/50" />} required />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Phone / WhatsApp Number" type="tel" icon={<Phone className="w-4 h-4 text-foreground/50" />} />
-        <Input placeholder="City / District" icon={<MapPin className="w-4 h-4 text-foreground/50" />} />
+        <Input name="phone" placeholder="Phone / WhatsApp Number" type="tel" icon={<Phone className="w-4 h-4 text-foreground/50" />} required />
+        <Input name="city" placeholder="City / District" icon={<MapPin className="w-4 h-4 text-foreground/50" />} required />
       </div>
 
       {/* Subject Dropdown */}
@@ -194,8 +278,10 @@ function EnquiryForm() {
           <Building2 className="w-4 h-4" />
         </div>
         <select 
+          name="subject"
           className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer"
           defaultValue=""
+          required
         >
           <option value="" disabled>Subject (Area of Interest / Service)</option>
           <option value="agriculture">Agriculture & Agri-Enterprise (Farm Advisory, Organic Inputs)</option>
@@ -214,41 +300,93 @@ function EnquiryForm() {
       {/* Message Field */}
       <div className="relative">
         <textarea 
+          name="message"
+          required
           placeholder="How can AQUATIC Nature help you?" 
           rows={4}
           className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50"
         />
       </div>
 
-      <Button size="lg" className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01]">
-        Send Message <Send className="ml-2 w-4 h-4 stroke-[2.5]" />
+      {error && (
+        <p className="text-[11px] font-mono text-red-500 font-bold">{error}</p>
+      )}
+
+      <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
+        {sending ? "Sending..." : <>Send Message <Send className="ml-2 w-4 h-4 stroke-[2.5]" /></>}
       </Button>
     </form>
   );
 }
 
 function ProjectForm() {
+  const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError("");
+    setSending(true);
+    const data = new FormData(e.currentTarget);
+    try {
+      await postEnquiry({
+        name: String(data.get("contactPerson") ?? ""),
+        email: String(data.get("email") ?? ""),
+        phone: String(data.get("phone") ?? ""),
+        city: String(data.get("cityState") ?? ""),
+        subject: String(data.get("projectType") ?? ""),
+        message: String(data.get("message") ?? ""),
+      }, "project");
+      setSubmitted(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  if (submitted) {
+    return (
+      <div className="p-8 rounded-[15px] bg-emerald-500/10 border border-emerald-500/30 text-center space-y-3 font-mono">
+        <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
+        <h4 className="text-xl font-black font-heading text-emerald-900 dark:text-emerald-300">Proposal Received!</h4>
+        <p className="text-xs text-emerald-800 dark:text-emerald-200">
+          Your project proposal has been received. Our consultancy team (AQUACONS) will review and respond within 24 hours.
+        </p>
+        <button
+          onClick={() => setSubmitted(false)}
+          className="px-6 py-2 rounded-full bg-emerald-600 text-white font-mono font-bold text-xs uppercase"
+        >
+          Submit Another Proposal
+        </button>
+      </div>
+    );
+  }
+
   return (
-    <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+    <form className="space-y-4" onSubmit={handleSubmit}>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Organization / NGO / FPO Name" icon={<Building2 className="w-4 h-4 text-foreground/50" />} />
-        <Input placeholder="Contact Person Name" icon={<User className="w-4 h-4 text-foreground/50" />} />
+        <Input name="organization" placeholder="Organization / NGO / FPO Name" icon={<Building2 className="w-4 h-4 text-foreground/50" />} required />
+        <Input name="contactPerson" placeholder="Contact Person Name" icon={<User className="w-4 h-4 text-foreground/50" />} required />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="Email Address" type="email" icon={<Mail className="w-4 h-4 text-foreground/50" />} />
-        <Input placeholder="Phone / WhatsApp Number" type="tel" icon={<Phone className="w-4 h-4 text-foreground/50" />} />
+        <Input name="email" placeholder="Email Address" type="email" icon={<Mail className="w-4 h-4 text-foreground/50" />} required />
+        <Input name="phone" placeholder="Phone / WhatsApp Number" type="tel" icon={<Phone className="w-4 h-4 text-foreground/50" />} required />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input placeholder="City / District / State" icon={<MapPin className="w-4 h-4 text-foreground/50" />} />
+        <Input name="cityState" placeholder="City / District / State" icon={<MapPin className="w-4 h-4 text-foreground/50" />} required />
         <div className="relative group">
           <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 pointer-events-none">
             <Building2 className="w-4 h-4" />
           </div>
-          <select 
+          <select
+            name="projectType"
             className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer"
             defaultValue="dpr"
+            required
           >
             <option value="dpr">DPR Preparation & Planning</option>
             <option value="field">Field Execution & Advisory</option>
@@ -261,15 +399,21 @@ function ProjectForm() {
       </div>
 
       <div className="relative">
-        <textarea 
-          placeholder="Describe your Project Proposal / DPR Requirements / Partnership Scope..." 
+        <textarea
+          name="message"
+          required
+          placeholder="Describe your Project Proposal / DPR Requirements / Partnership Scope..."
           rows={4}
           className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50"
         />
       </div>
 
-      <Button size="lg" className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01]">
-        Submit Project Proposal <Send className="ml-2 w-4 h-4 stroke-[2.5]" />
+      {error && (
+        <p className="text-[11px] font-mono text-red-500 font-bold">{error}</p>
+      )}
+
+      <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
+        {sending ? "Submitting..." : <>Submit Project Proposal <Send className="ml-2 w-4 h-4 stroke-[2.5]" /></>}
       </Button>
 
       <p className="text-[11px] font-mono text-center text-foreground/60 font-bold pt-1">
@@ -279,18 +423,19 @@ function ProjectForm() {
   );
 }
 
-function Input({ placeholder, icon, type = "text" }: { placeholder: string, icon: React.ReactNode, type?: string }) {
+function Input({ name, placeholder, icon, type = "text", required = false }: { name?: string, placeholder: string, icon: React.ReactNode, type?: string, required?: boolean }) {
   return (
     <div className="relative group">
       <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 group-focus-within:text-[#A8D0A6] transition-colors">
         {icon}
       </div>
-      <input 
-        type={type} 
+      <input
+        name={name}
+        type={type}
+        required={required}
         placeholder={placeholder}
         className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-4 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] transition-all placeholder:text-foreground/50"
       />
     </div>
   );
 }
-

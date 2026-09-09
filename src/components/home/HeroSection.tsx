@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { useCollection } from "@/lib/useContent";
 
 export interface HeroSlide {
   id: string;
@@ -19,7 +20,8 @@ export interface HeroSlide {
   moreHref: string;
 }
 
-const heroSlides: HeroSlide[] = [
+/** Fallback = exact original inline data (kept verbatim for pixel-identical SSR/first paint). */
+const heroSlidesFallback: HeroSlide[] = [
   {
     id: "01",
     categoryLabel: "AGRICULTURE & ALLIED SECTORS",
@@ -80,6 +82,8 @@ const heroSlides: HeroSlide[] = [
 ];
 
 export default function HeroSection() {
+  // Live slides from the content API; fallback keeps SSR/first paint pixel-identical.
+  const [heroSlides] = useCollection<HeroSlide>("heroSlides", undefined, heroSlidesFallback);
   const [activeIdx, setActiveIdx] = useState(0);
 
   // Auto-advance slide every 7 seconds
@@ -97,7 +101,7 @@ export default function HeroSection() {
     <section className="bg-background pt-2 pb-6 px-3 sm:px-4 lg:px-2 max-w-[1400px] mx-auto">
       {/* Hero Frame with 15px rounded corner radius matching user directive */}
       <div className="relative rounded-[15px] overflow-hidden border border-slate-300 min-h-[680px] sm:min-h-[620px] lg:min-h-[650px] flex flex-col justify-between p-5 sm:p-8 lg:p-12 pt-24 sm:pt-24 lg:pt-28 bg-slate-950">
-        
+
         {/* Fullscreen Category Videos Stack for 100% Smooth Cross-Fade */}
         {heroSlides.map((item, idx) => {
           const isVideoActive = idx === currentIdx;
@@ -109,9 +113,8 @@ export default function HeroSection() {
               muted
               playsInline
               poster={item.posterSrc}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
-                isVideoActive ? "opacity-100 z-[1]" : "opacity-0 z-0 pointer-events-none"
-              }`}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${isVideoActive ? "opacity-100 z-[1]" : "opacity-0 z-0 pointer-events-none"
+                }`}
             >
               {item.videoSrc && (
                 <source src={item.videoSrc} type="video/mp4" />
@@ -128,10 +131,10 @@ export default function HeroSection() {
 
         {/* MAIN TYPOGRAPHY AREA - Outfit Display Font strictly ONLY for Hero main titles */}
         <div className="relative z-10 grid lg:grid-cols-12 gap-6 items-start">
-          
+
           {/* Headline & Category Label (Left 10 cols) */}
           <div key={slide.id} className="lg:col-span-10 space-y-1 sm:space-y-2 transition-all duration-700 ease-in-out">
-            
+
             {/* Title Line 1 */}
             <h1 className="font-hero-heading font-black text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white tracking-tight leading-none">
               {slide.titleLine1}
@@ -156,15 +159,13 @@ export default function HeroSection() {
                 <button
                   key={item.id}
                   onClick={() => setActiveIdx(idx)}
-                  className={`flex items-center gap-3 transition-all duration-300 text-xs font-mono font-bold tracking-wider ${
-                    isActive ? "text-white opacity-100 scale-105" : "text-white/50 hover:text-white/80"
-                  }`}
+                  className={`flex items-center gap-3 transition-all duration-300 text-xs font-mono font-bold tracking-wider ${isActive ? "text-white opacity-100 scale-105" : "text-white/50 hover:text-white/80"
+                    }`}
                 >
                   <span>{item.id}</span>
                   <span
-                    className={`h-[2px] transition-all duration-300 ${
-                      isActive ? "w-8 bg-white" : "w-4 bg-white/30"
-                    }`}
+                    className={`h-[2px] transition-all duration-300 ${isActive ? "w-8 bg-white" : "w-4 bg-white/30"
+                      }`}
                   />
                 </button>
               );
@@ -175,16 +176,15 @@ export default function HeroSection() {
 
         {/* BOTTOM AREA - Concise Info Pills */}
         <div className="relative z-10 mt-auto pt-6 sm:pt-8">
-          
+
           {/* Mobile Horizontal Slide Switcher */}
           <div className="flex lg:hidden items-center gap-3 mb-4 text-white overflow-x-auto pb-1">
             {heroSlides.map((item, idx) => (
               <button
                 key={item.id}
                 onClick={() => setActiveIdx(idx)}
-                className={`text-xs font-mono font-bold transition-all whitespace-nowrap ${
-                  idx === currentIdx ? "text-white border-b-2 border-white pb-0.5" : "text-white/50"
-                }`}
+                className={`text-xs font-mono font-bold transition-all whitespace-nowrap ${idx === currentIdx ? "text-white border-b-2 border-white pb-0.5" : "text-white/50"
+                  }`}
               >
                 {item.id}
               </button>
@@ -195,7 +195,7 @@ export default function HeroSection() {
           <div className="w-full h-px bg-white/30 mb-5 sm:mb-7" />
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6">
-            
+
             {/* Bottom Left: Pill Button + Circle Arrow Button */}
             <div className="flex items-center gap-3 shrink-0">
               <Link

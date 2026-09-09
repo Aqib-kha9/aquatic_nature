@@ -1,37 +1,73 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { GraduationCap, BookOpen, Users, ShieldCheck, Sparkle, Compass, Target, ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
+import { useCollection } from "@/lib/useContent";
+
+interface WhyChooseUsContent {
+  eyebrow: string;
+  headingLine1: string;
+  headingLine2: string;
+  body: string;
+  visionShort: string;
+  visionFull: string;
+  missionShort: string;
+  missionFull: string;
+  imageSrc: string;
+  imageAlt: string;
+  bottomFeatures: { icon: string; title: string; desc: string }[];
+  discoverMoreLabel: string;
+  discoverMoreHref: string;
+}
+
+interface BottomFeatureItem {
+  icon: ReactNode;
+  title: string;
+  desc: string;
+}
+
+const featureIcons: Record<string, ReactNode> = {
+  BookOpen: <BookOpen className="w-4 h-4 text-[#101827]" />,
+  ShieldCheck: <ShieldCheck className="w-4 h-4 text-[#101827]" />,
+  GraduationCap: <GraduationCap className="w-4 h-4 text-[#101827]" />,
+  Users: <Users className="w-4 h-4 text-[#101827]" />
+};
+
+const whyChooseUsFallback: WhyChooseUsContent = {
+  eyebrow: "ABOUT US",
+  headingLine1: "ABOUT",
+  headingLine2: "aquatic NATURE",
+  body: "AQUATIC Nature Private Limited is an integrated rural and agricultural development platform headquartered in Bhopal, Madhya Pradesh. Established in 2023, we provide multi-vertical solutions in sustainable agriculture, aquaculture, bio-inputs, women-led food processing, and rural financial inclusion. Our goal is to empower local communities and assist government & NGO initiatives through evidence-based planning, DPR preparation, and ground-level execution across 49+ districts.",
+  visionShort: "To be a trusted partner in sustainable agriculture, aquaculture & rural development via evidence-based planning.",
+  visionFull: "Our goal is to establish ourselves as a reliable partner in the implementation and dissemination of knowledge pertaining to sustainable agriculture, aquaculture, and rural development. We aim to achieve this by providing comprehensive solutions, empowering local communities, and assisting government initiatives through professional impact assessments, monitoring, and evidence-based planning.",
+  missionShort: "Empowering farmers, women & youth while supporting government initiatives through sustainable ground execution.",
+  missionFull: "To provide comprehensive solutions in agriculture, aquaculture, and rural development while empowering farmers, women, and youth, and assisting government initiatives through professional impact assessment, monitoring, and sustainable implementation.",
+  imageSrc: "/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg",
+  imageAlt: "AQUATIC Nature About Us",
+  bottomFeatures: [
+    { icon: "BookOpen", title: "SUSTAINABLE FARMING", desc: "Bio-inputs, soil testing & organic conditioners for higher crop productivity." },
+    { icon: "ShieldCheck", title: "CONSULTANCY & DPRs", desc: "Detailed DPR reports & project advisory for 20+ NGOs, FPOs & SHGs." },
+    { icon: "GraduationCap", title: "SKILL & TRAINING", desc: "570+ students & 2,000+ farmers trained through AQUATIC AgriX." },
+    { icon: "Users", title: "WOMEN ENTERPRISES", desc: "Empowering rural women through Mahima ALF food processing & livelihoods." }
+  ],
+  discoverMoreLabel: "DISCOVER MORE ABOUT US",
+  discoverMoreHref: "/about"
+};
 
 export default function WhyChooseUs() {
   const [showFullVision, setShowFullVision] = useState(false);
   const [showFullMission, setShowFullMission] = useState(false);
 
-  const bottomFeatures = [
-    {
-      icon: <BookOpen className="w-4 h-4 text-[#101827]" />,
-      title: "SUSTAINABLE FARMING",
-      desc: "Bio-inputs, soil testing & organic conditioners for higher crop productivity."
-    },
-    {
-      icon: <ShieldCheck className="w-4 h-4 text-[#101827]" />,
-      title: "CONSULTANCY & DPRs",
-      desc: "Detailed DPR reports & project advisory for 20+ NGOs, FPOs & SHGs."
-    },
-    {
-      icon: <GraduationCap className="w-4 h-4 text-[#101827]" />,
-      title: "SKILL & TRAINING",
-      desc: "570+ students & 2,000+ farmers trained through AQUATIC AgriX."
-    },
-    {
-      icon: <Users className="w-4 h-4 text-[#101827]" />,
-      title: "WOMEN ENTERPRISES",
-      desc: "Empowering rural women through Mahima ALF food processing & livelihoods."
-    }
-  ];
+  const [sectionDocs] = useCollection<{ payload?: WhyChooseUsContent }>("sections", { page: "home", section: "whyChooseUs" }, []);
+  const about = sectionDocs[0]?.payload ?? whyChooseUsFallback;
+  const bottomFeatures: BottomFeatureItem[] = about.bottomFeatures.map((b) => ({
+    icon: featureIcons[b.icon] ?? featureIcons.BookOpen,
+    title: b.title,
+    desc: b.desc
+  }));
 
   return (
     <section id="about" className="relative w-full py-16 lg:py-24 px-2 bg-background overflow-hidden uppercase font-heading">
@@ -43,7 +79,7 @@ export default function WhyChooseUs() {
         <div className="flex flex-col items-start space-y-8">
            <div className="flex items-center gap-2">
               <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
-              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50">ABOUT US</span>
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50">{about.eyebrow}</span>
            </div>
            
            <motion.h2 
@@ -63,7 +99,7 @@ export default function WhyChooseUs() {
              transition={{ delay: 0.1 }}
              className="text-sm lg:text-base text-foreground/80 max-w-xl leading-relaxed font-bold normal-case"
            >
-             AQUATIC Nature Private Limited is an integrated rural and agricultural development platform headquartered in Bhopal, Madhya Pradesh. Established in 2023, we provide multi-vertical solutions in sustainable agriculture, aquaculture, bio-inputs, women-led food processing, and rural financial inclusion. Our goal is to empower local communities and assist government & NGO initiatives through evidence-based planning, DPR preparation, and ground-level execution across 49+ districts.
+             {about.body}
            </motion.p>
 
            {/* Vision & Mission Line Accents with Read More Toggle */}
@@ -81,8 +117,8 @@ export default function WhyChooseUs() {
                  </div>
                  <p className="text-xs text-foreground/80 leading-relaxed font-medium">
                    {showFullVision
-                     ? "Our goal is to establish ourselves as a reliable partner in the implementation and dissemination of knowledge pertaining to sustainable agriculture, aquaculture, and rural development. We aim to achieve this by providing comprehensive solutions, empowering local communities, and assisting government initiatives through professional impact assessments, monitoring, and evidence-based planning."
-                     : "To be a trusted partner in sustainable agriculture, aquaculture & rural development via evidence-based planning."
+                     ? about.visionFull
+                     : about.visionShort
                    }
                  </p>
                  <button
@@ -100,8 +136,8 @@ export default function WhyChooseUs() {
                  </div>
                  <p className="text-xs text-foreground/80 leading-relaxed font-medium">
                    {showFullMission
-                     ? "To provide comprehensive solutions in agriculture, aquaculture, and rural development while empowering farmers, women, and youth, and assisting government initiatives through professional impact assessment, monitoring, and sustainable implementation."
-                     : "Empowering farmers, women & youth while supporting government initiatives through sustainable ground execution."
+                     ? about.missionFull
+                     : about.missionShort
                    }
                  </p>
                  <button
@@ -113,7 +149,7 @@ export default function WhyChooseUs() {
               </div>
            </motion.div>
 
-           <Link href="/about">
+           <Link href={about.discoverMoreHref}>
              <motion.button 
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
@@ -121,7 +157,7 @@ export default function WhyChooseUs() {
                transition={{ delay: 0.2 }}
                className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] text-[10px] font-black tracking-widest px-10 py-4 rounded-full hover:scale-105 transition-transform shadow-xl shadow-[#A8D0A6]/20"
              >
-               DISCOVER MORE ABOUT US
+               {about.discoverMoreLabel}
              </motion.button>
            </Link>
         </div>
@@ -134,9 +170,9 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.8 }}
           className="relative w-full aspect-[4/3.5] rounded-[15px] overflow-hidden shadow-2xl border border-foreground/10"
         >
-           <Image 
-             src="/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg" 
-             alt="AQUATIC Nature About Us"
+           <Image
+             src={about.imageSrc}
+             alt={about.imageAlt}
              fill
              className="object-cover"
              priority

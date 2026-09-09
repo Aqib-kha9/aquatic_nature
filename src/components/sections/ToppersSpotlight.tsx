@@ -5,80 +5,108 @@ import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { Sparkle, ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { useCollection } from "@/lib/useContent";
+
+interface AchievementItem {
+  id: string;
+  metric: string;
+  unit: string;
+  title: string;
+  desc: string;
+  image: string;
+  tag: string;
+  highlights: string[];
+  statLabel: string;
+}
+
+interface ToppersSection {
+  payload?: {
+    header?: {
+      eyebrow?: string;
+      headingLine1?: string;
+      headingLine2?: string;
+    };
+    achievements?: AchievementItem[];
+  };
+}
+
+const achievementsFallback: AchievementItem[] = [
+  {
+    id: "01",
+    metric: "15 NGOs & 10 FPOs",
+    unit: "Consultancy & Institutional Support",
+    title: "AQUACONS Consultancy",
+    desc: "Successfully provided consultancy services to 15 NGOs, 10 FPOs, and 20+ SHGs. Supported organizations in project planning, DPR preparation, impact assessment, and SOP development and reporting.",
+    image: "/AQUACONS Baseline Survey & Monitoring/Picture13.jpg",
+    tag: "AQUACONS",
+    highlights: ["15 NGOs & 10 FPOs", "20+ SHGs Supported", "DPR & SOP Reporting"],
+    statLabel: "Consultancy Impact"
+  },
+  {
+    id: "02",
+    metric: "570+ Students & 2,000+ Farmers",
+    unit: "Training & Internship Impact",
+    title: "AQUATIC AgriX Training",
+    desc: "Enabled 570+ students through structured internship and training programs. Reached 2,000+ farmers with capacity-building, field training and advisory services.",
+    image: "/Agri ex (Farmer Natural Farming traning)/Picture25.jpg",
+    tag: "AQUATIC AgriX",
+    highlights: ["570+ Students Trained", "2,000+ Farmers Reached", "Field Exposure & Advisory"],
+    statLabel: "Training Impact"
+  },
+  {
+    id: "03",
+    metric: "950+ Aquarium Services",
+    unit: "Aquarium & Aquatic Services",
+    title: "AQUATIC AquaCare",
+    desc: "Delivered 950+ aquarium services, including designing, installation, maintenance and aquatic health support for homes, offices and institutions.",
+    image: "/Aquacare All Type Aquariam Reletated Work/Picture59.jpg",
+    tag: "AQUATIC AquaCare",
+    highlights: ["950+ Services Delivered", "Homes, Offices & Institutions", "Aquatic Health Support"],
+    statLabel: "Aquatic Projects"
+  },
+  {
+    id: "04",
+    metric: "7+ Food Products Launched",
+    unit: "Food Processing & Value Addition",
+    title: "Mahima ALF Enterprises",
+    desc: "Successfully launched 7+ food products, focusing on nutrition, quality and women-led manufacturing converting farm produce into high-quality food.",
+    image: "/Mahima ALF (Food Product & Marketing)/Picture66.jpg",
+    tag: "Mahima ALF Enterprises",
+    highlights: ["7+ Food Products", "Women-Led Manufacturing", "Nutritious & Safe Quality"],
+    statLabel: "Food Products"
+  },
+  {
+    id: "05",
+    metric: "Bundelkhand Region Focus",
+    unit: "Sustainable Agriculture Inputs",
+    title: "AQUATIC Nature Bio Input",
+    desc: "Supported farmers across the Bundelkhand region by providing bio-inputs, organic solutions and sustainable farming guidance, contributing to improved productivity and soil health.",
+    image: "/AQUATIC Nature Bio Input/Picture35.jpg",
+    tag: "AQUATIC Nature Bio Input",
+    highlights: ["Bundelkhand Farmer Support", "Organic Bio-Inputs", "Soil Health & Yields"],
+    statLabel: "Agriculture Coverage"
+  }
+];
 
 export default function ToppersSpotlight() {
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const achievements = [
-    {
-      id: "01",
-      metric: "15 NGOs & 10 FPOs",
-      unit: "Consultancy & Institutional Support",
-      title: "AQUACONS Consultancy",
-      desc: "Successfully provided consultancy services to 15 NGOs, 10 FPOs, and 20+ SHGs. Supported organizations in project planning, DPR preparation, impact assessment, and SOP development and reporting.",
-      image: "/AQUACONS Baseline Survey & Monitoring/Picture13.jpg",
-      tag: "AQUACONS",
-      highlights: ["15 NGOs & 10 FPOs", "20+ SHGs Supported", "DPR & SOP Reporting"],
-      statLabel: "Consultancy Impact"
-    },
-    {
-      id: "02",
-      metric: "570+ Students & 2,000+ Farmers",
-      unit: "Training & Internship Impact",
-      title: "AQUATIC AgriX Training",
-      desc: "Enabled 570+ students through structured internship and training programs. Reached 2,000+ farmers with capacity-building, field training and advisory services.",
-      image: "/Agri ex (Farmer Natural Farming traning)/Picture25.jpg",
-      tag: "AQUATIC AgriX",
-      highlights: ["570+ Students Trained", "2,000+ Farmers Reached", "Field Exposure & Advisory"],
-      statLabel: "Training Impact"
-    },
-    {
-      id: "03",
-      metric: "950+ Aquarium Services",
-      unit: "Aquarium & Aquatic Services",
-      title: "AQUATIC AquaCare",
-      desc: "Delivered 950+ aquarium services, including designing, installation, maintenance and aquatic health support for homes, offices and institutions.",
-      image: "/Aquacare All Type Aquariam Reletated Work/Picture59.jpg",
-      tag: "AQUATIC AquaCare",
-      highlights: ["950+ Services Delivered", "Homes, Offices & Institutions", "Aquatic Health Support"],
-      statLabel: "Aquatic Projects"
-    },
-    {
-      id: "04",
-      metric: "7+ Food Products Launched",
-      unit: "Food Processing & Value Addition",
-      title: "Mahima ALF Enterprises",
-      desc: "Successfully launched 7+ food products, focusing on nutrition, quality and women-led manufacturing converting farm produce into high-quality food.",
-      image: "/Mahima ALF (Food Product & Marketing)/Picture66.jpg",
-      tag: "Mahima ALF Enterprises",
-      highlights: ["7+ Food Products", "Women-Led Manufacturing", "Nutritious & Safe Quality"],
-      statLabel: "Food Products"
-    },
-    {
-      id: "05",
-      metric: "Bundelkhand Region Focus",
-      unit: "Sustainable Agriculture Inputs",
-      title: "AQUATIC Nature Bio Input",
-      desc: "Supported farmers across the Bundelkhand region by providing bio-inputs, organic solutions and sustainable farming guidance, contributing to improved productivity and soil health.",
-      image: "/AQUATIC Nature Bio Input/Picture35.jpg",
-      tag: "AQUATIC Nature Bio Input",
-      highlights: ["Bundelkhand Farmer Support", "Organic Bio-Inputs", "Soil Health & Yields"],
-      statLabel: "Agriculture Coverage"
-    }
-  ];
+  const [sectionDocs] = useCollection<ToppersSection>("sections", { page: "home", section: "toppers" }, []);
+  const toppersHeader = sectionDocs[0]?.payload?.header;
+  const achievements: AchievementItem[] = sectionDocs[0]?.payload?.achievements ?? achievementsFallback;
 
   const activeItem = achievements[activeIdx];
 
   return (
     <section className="relative w-full py-16 lg:py-28 bg-background overflow-hidden font-heading border-t border-foreground/5">
       <div className="max-w-[1400px] mx-auto px-2 relative z-10">
-        
+
         {/* ── Branded Header ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 lg:gap-8 mb-10 lg:mb-16">
           <div className="flex flex-col items-start space-y-3">
             <div className="flex items-center gap-2">
               <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
-              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">COMPANY ACHIEVEMENTS</span>
+              <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">{toppersHeader?.eyebrow ?? "COMPANY ACHIEVEMENTS"}</span>
             </div>
 
             <motion.h2
@@ -87,12 +115,12 @@ export default function ToppersSpotlight() {
               viewport={{ once: true }}
               className="text-3xl lg:text-6xl font-black tracking-tight text-foreground leading-[1.05]"
             >
-              Company Achievements <br />
-              <span className="text-[#87CEFA] italic font-light">& Impact Summary</span>
+              {toppersHeader?.headingLine1 ?? "Company Achievements"} <br />
+              <span className="text-[#87CEFA] italic font-light">{toppersHeader?.headingLine2 ?? "& Impact Summary"}</span>
             </motion.h2>
           </div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -113,20 +141,18 @@ export default function ToppersSpotlight() {
               <div
                 key={item.id}
                 onClick={() => setActiveIdx(i)}
-                className={`rounded-[15px] border transition-all duration-300 overflow-hidden ${
-                  isExpanded
+                className={`rounded-[15px] border transition-all duration-300 overflow-hidden ${isExpanded
                     ? "bg-background border-[#A8D0A6] shadow-lg"
                     : "bg-background border-foreground/10 hover:border-foreground/20"
-                }`}
+                  }`}
               >
                 {/* Header Bar */}
                 <div className="p-3.5 flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
-                    <span className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black shrink-0 ${
-                      isExpanded 
-                        ? "bg-[#A8D0A6] text-[#101827]" 
+                    <span className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black shrink-0 ${isExpanded
+                        ? "bg-[#A8D0A6] text-[#101827]"
                         : "bg-foreground/5 text-foreground/40"
-                    }`}>
+                      }`}>
                       {item.id}
                     </span>
 
@@ -144,9 +170,8 @@ export default function ToppersSpotlight() {
                     <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-[#87CEFA]/15 text-[#87CEFA] border border-[#87CEFA]/30">
                       {item.metric}
                     </span>
-                    <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${
-                      isExpanded ? "rotate-90 text-[#A8D0A6]" : "text-foreground/30"
-                    }`} />
+                    <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? "rotate-90 text-[#A8D0A6]" : "text-foreground/30"
+                      }`} />
                   </div>
                 </div>
 
@@ -198,7 +223,7 @@ export default function ToppersSpotlight() {
 
         {/* ── DESKTOP LAYOUT (Clean Editorial 2-Column Split Canvas) ── */}
         <div className="hidden lg:grid grid-cols-12 gap-8 items-stretch">
-          
+
           {/* Left Column: Clean High-Res Image Spotlight Card (6 cols) */}
           <div className="col-span-6 flex flex-col h-full min-h-[460px]">
             <AnimatePresence mode="wait">
@@ -273,25 +298,22 @@ export default function ToppersSpotlight() {
                   key={item.id}
                   onClick={() => setActiveIdx(i)}
                   onMouseEnter={() => setActiveIdx(i)}
-                  className={`group cursor-pointer py-3 px-4 rounded-[15px] border transition-all duration-300 flex items-center justify-between gap-3 ${
-                    isSelected
+                  className={`group cursor-pointer py-3 px-4 rounded-[15px] border transition-all duration-300 flex items-center justify-between gap-3 ${isSelected
                       ? "bg-background border-[#A8D0A6] shadow-md shadow-[#A8D0A6]/10 translate-x-1"
                       : "bg-background border-foreground/10 hover:border-foreground/20"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black transition-all shrink-0 ${
-                      isSelected 
-                        ? "bg-[#A8D0A6] text-[#101827] shadow-sm" 
+                    <span className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black transition-all shrink-0 ${isSelected
+                        ? "bg-[#A8D0A6] text-[#101827] shadow-sm"
                         : "bg-foreground/5 text-foreground/40 group-hover:text-foreground/70"
-                    }`}>
+                      }`}>
                       {item.id}
                     </span>
 
                     <div className="space-y-0.5">
-                      <h3 className={`text-xs sm:text-sm font-black tracking-tight uppercase transition-colors ${
-                        isSelected ? "text-foreground font-black" : "text-foreground/80"
-                      }`}>
+                      <h3 className={`text-xs sm:text-sm font-black tracking-tight uppercase transition-colors ${isSelected ? "text-foreground font-black" : "text-foreground/80"
+                        }`}>
                         {item.unit}
                       </h3>
                       <p className="text-[10px] sm:text-xs text-foreground/50 font-medium leading-none">
@@ -301,16 +323,14 @@ export default function ToppersSpotlight() {
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className={`text-[10px] sm:text-xs font-black px-3 py-1 rounded-full transition-all ${
-                      isSelected
+                    <span className={`text-[10px] sm:text-xs font-black px-3 py-1 rounded-full transition-all ${isSelected
                         ? "bg-[#87CEFA] text-[#101827] shadow-sm font-black"
                         : "bg-foreground/5 text-[#87CEFA] border border-foreground/10"
-                    }`}>
+                      }`}>
                       {item.metric}
                     </span>
-                    <ChevronRight className={`w-3.5 h-3.5 transition-transform ${
-                      isSelected ? "translate-x-1 text-[#A8D0A6]" : "text-foreground/30"
-                    }`} />
+                    <ChevronRight className={`w-3.5 h-3.5 transition-transform ${isSelected ? "translate-x-1 text-[#A8D0A6]" : "text-foreground/30"
+                      }`} />
                   </div>
                 </div>
               );

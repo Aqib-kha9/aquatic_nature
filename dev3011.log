@@ -1,0 +1,89 @@
+
+> iqrapublicschool@0.1.0 dev
+> next dev -p 3011
+
+▲ Next.js 16.2.1 (Turbopack)
+- Local:         http://localhost:3011
+- Network:       http://192.168.56.1:3011
+- Environments: .env.local
+✓ Ready in 7.2s
+- Cache Components enabled
+
+ GET /api/content/siteConfig 200 in 11.0s (next.js: 9.3s, application-code: 1749ms)
+ GET /api/content/certifications 200 in 175ms (next.js: 20ms, application-code: 156ms)
+ GET /api/content/partners 200 in 155ms (next.js: 12ms, application-code: 143ms)
+ GET /api/content/brandPhilosophy 200 in 110ms (next.js: 8ms, application-code: 102ms)
+ GET /api/content/timelineEvents?placement=about 200 in 121ms (next.js: 7ms, application-code: 114ms)
+ GET /api/content/jobs 200 in 125ms (next.js: 7ms, application-code: 118ms)
+ GET /api/content/faqs?placement=contact 200 in 108ms (next.js: 14ms, application-code: 94ms)
+ GET /api/content/verticals 200 in 90ms (next.js: 6ms, application-code: 84ms)
+ GET /api/content/coreValues 200 in 100ms (next.js: 7ms, application-code: 92ms)
+ GET /careers 200 in 2.4s (next.js: 1398ms, application-code: 979ms)
+⨯ ./src/app/careers/[id]/page.tsx:104:14
+Route segment config "dynamic" is not compatible with `nextConfig.cacheComponents`. Please remove it.
+  [90m102 |[0m ];
+  [90m103 |[0m
+[31m[1m>[0m [90m104 |[0m [36mexport[0m [36mconst[0m dynamic = [32m"force-dynamic"[0m;
+  [90m    |[0m              [31m[1m^^^^^^^[0m
+  [90m105 |[0m
+  [90m106 |[0m [36mexport[0m [36mdefault[0m [36mfunction[0m [33mJobDetailsPage[0m() {
+  [90m107 |[0m   [36mconst[0m { id } = useParams();
+
+Ecmascript file had an error
+
+Import traces:
+  Client Component Browser:
+    ./src/app/careers/[id]/page.tsx [Client Component Browser]
+    ./src/app/careers/[id]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./src/app/careers/[id]/page.tsx [Client Component SSR]
+    ./src/app/careers/[id]/page.tsx [Server Component]
+
+
+○ Compiling /_error ...
+ GET /careers/1 500 in 5.8s (next.js: 5.5s, application-code: 311ms)
+ GET /contact 500 in 736ms (next.js: 719ms, application-code: 17ms)
+ GET /about 500 in 728ms (next.js: 714ms, application-code: 14ms)
+ GET /verticals 500 in 848ms (next.js: 832ms, application-code: 16ms)
+ GET /contact 500 in 37ms (next.js: 17ms, application-code: 19ms)
+✓ Compiled in 1423ms
+ GET /api/content/siteConfig 200 in 80ms (next.js: 49ms, application-code: 31ms)
+ GET /api/content/certifications 200 in 27ms (next.js: 8ms, application-code: 19ms)
+ GET /api/content/partners 200 in 29ms (next.js: 12ms, application-code: 18ms)
+ GET /api/content/brandPhilosophy 200 in 38ms (next.js: 10ms, application-code: 28ms)
+ GET /api/content/timelineEvents?placement=about 200 in 55ms (next.js: 33ms, application-code: 22ms)
+ GET /api/content/jobs 200 in 30ms (next.js: 10ms, application-code: 20ms)
+ GET /api/content/faqs?placement=contact 200 in 98ms (next.js: 9ms, application-code: 89ms)
+ GET /api/content/verticals 200 in 41ms (next.js: 8ms, application-code: 33ms)
+ GET /api/content/coreValues 200 in 24ms (next.js: 9ms, application-code: 16ms)
+ GET /careers 200 in 602ms (next.js: 13ms, application-code: 588ms)
+about://React/Prerender/e:%5Caquaticnature%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__0znz~qc._.js?0: Invalid source map. Only conformant source maps can be used to find the original code. Cause: Error: sourceMapURL could not be parsed
+Error: Route "/careers/[id]": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at Navbar (src\components\Navbar.tsx:39:31)
+    at RootLayout (about://React/Prerender/e:%5Caquaticnature%5C.next%5Cdev%5Cserver%5Cchunks%5Cssr%5C%5Broot-of-the-server%5D__0znz~qc._.js?0:173:268)
+  37 |
+  38 | export function Navbar() {
+> 39 |   const pathname = usePathname();
+     |                               ^
+  40 |   const [navLinks] = useCollection<NavLinkItem>("navigation", { kind: "navLink" }, navLink...
+  41 |   const [isOpen, setIsOpen] = React.useState(false);
+  42 |   const [isScrolled, setIsScrolled] = React.useState(false);
+Error: Route "/careers/[id]": Uncached data or `connection()` was accessed outside of `<Suspense>`. This delays the entire page from rendering, resulting in a slow user experience. Learn more: https://nextjs.org/docs/messages/blocking-route
+    at JobDetailsPage (src\app\careers\[id]\page.tsx:105:27)
+  103 |
+  104 | export default function JobDetailsPage() {
+> 105 |   const { id } = useParams();
+      |                           ^
+  106 |   const router = useRouter();
+  107 |   const [isModalOpen, setIsModalOpen] = useState(false);
+  108 |   const [isSubmitting, setIsSubmitting] = useState(false);
+ GET /careers/1 200 in 4.6s (next.js: 1372ms, generate-params: 1169ms, application-code: 3.2s)
+ GET /contact 200 in 791ms (next.js: 87ms, application-code: 704ms)
+ GET /about 200 in 1186ms (next.js: 81ms, application-code: 1106ms)
+⨯ TypeError: Cannot convert argument to a ByteString because the character at index 308 has a value of 8211 which is greater than 255.
+    at ignore-listed frames {
+  digest: '517432530'
+}
+ GET /verticals 200 in 1627ms (next.js: 99ms, application-code: 1528ms)
+✓ Compiled in 5.7s

@@ -15,8 +15,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { Waves, Menu, X, PhoneCall, ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCollection } from "@/lib/useContent";
 
-const navLinks = [
+interface NavLinkItem {
+  id: string;
+  title: string;
+  href: string;
+}
+
+/** Fallback = exact original inline data (kept verbatim for pixel-identical SSR/first paint). */
+const navLinksFallback: NavLinkItem[] = [
   { id: "01", title: "Home", href: "/" },
   { id: "02", title: "About Us", href: "/about" },
   { id: "03", title: "Our Verticals", href: "/verticals" },
@@ -27,8 +35,22 @@ const navLinks = [
   { id: "08", title: "Careers", href: "/careers" },
 ];
 
+interface SiteConfigDoc {
+  logo?: { src?: string; alt?: string };
+}
+
+/** Fallback = the bundled default logo (kept for pixel-identical SSR/first paint). */
+const siteConfigFallback: SiteConfigDoc = {
+  logo: { src: "/websitelogo/aquaticnature_logo.png", alt: "Aquatic Nature Logo" },
+};
+
 export function Navbar() {
   const pathname = usePathname();
+  const [navLinks] = useCollection<NavLinkItem>("navigation", { kind: "navLink" }, navLinksFallback);
+  const [siteConfigDocs] = useCollection<SiteConfigDoc>("siteConfig", {}, [siteConfigFallback]);
+  const siteConfig = siteConfigDocs[0] ?? siteConfigFallback;
+  const logoSrc = siteConfig.logo?.src ?? "/websitelogo/aquaticnature_logo.png";
+  const logoAlt = siteConfig.logo?.alt ?? "Aquatic Nature Logo";
   const [isOpen, setIsOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = React.useState(false);
 
@@ -80,9 +102,9 @@ export function Navbar() {
             className="flex items-center gap-3 group transition-all duration-300"
           >
             <div className="relative w-40 h-8 sm:w-48 sm:h-8 transition-transform duration-300 group-hover:scale-105">
-              <Image 
-                src="/websitelogo/aquaticnature_logo.png" 
-                alt="Aquatic Nature Logo" 
+              <Image
+                src={logoSrc}
+                alt={logoAlt}
                 fill 
                 className={cn(
                   "object-contain object-left",
@@ -175,7 +197,7 @@ export function Navbar() {
             <div className="flex items-center justify-between pb-6 border-b border-foreground/10 shrink-0">
               <Link href="/" onClick={() => setIsOpen(false)} className="flex items-center gap-3">
                 <div className="relative w-40 h-8 sm:w-48 sm:h-8 transition-transform duration-300 hover:scale-105">
-                  <Image src="/websitelogo/aquaticnature_logo.png" alt="Aquatic Nature Logo" fill className="object-contain object-left" priority />
+                  <Image src={logoSrc} alt={logoAlt} fill className="object-contain object-left" priority />
                 </div>
               </Link>
 

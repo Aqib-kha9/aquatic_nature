@@ -4,8 +4,17 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { useCollection } from "@/lib/useContent";
 
-const testimonials = [
+interface TestimonialItem {
+  name: string;
+  role: string;
+  location: string;
+  quote: string;
+  img: string;
+}
+
+const testimonialsFallback: TestimonialItem[] = [
   { 
     name: "Vikramaditya Sharma", 
     role: "NGO Development Director", 
@@ -37,6 +46,7 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  const [testimonials] = useCollection<TestimonialItem>("testimonials", undefined, testimonialsFallback);
   const [current, setCurrent] = useState(0);
 
   const next = () => setCurrent((prev) => (prev + 1) % testimonials.length);

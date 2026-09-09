@@ -2,54 +2,43 @@
 
 import { useState } from "react";
 import {
- NARIVA_PRODUCTS,
- MAHIMA_PRODUCTS,
- AQUAXTRACT_PRODUCTS,
- BIO_INPUTS_PRODUCTS,
- AQUACARE_PRODUCTS,
- ProductItem
+ NARIVA_PRODUCTS as NARIVA_PRODUCTS_FALLBACK,
+ MAHIMA_PRODUCTS as MAHIMA_PRODUCTS_FALLBACK,
+ AQUAXTRACT_PRODUCTS as AQUAXTRACT_PRODUCTS_FALLBACK,
+ BIO_INPUTS_PRODUCTS as BIO_INPUTS_PRODUCTS_FALLBACK,
+ AQUACARE_PRODUCTS as AQUACARE_PRODUCTS_FALLBACK,
+ type ProductItem
 } from "@/data/products";
+import {
+ brandImages as brandImagesFallback,
+ brandDetailUrls as brandDetailUrlsFallback,
+ brandBrands as brandBrandsFallback,
+ type BrandTab
+} from "@/lib/deep-seed/brands";
+import { useCollection } from "@/lib/useContent";
 import { Icon } from "@/components/Icon";
 import { Package, Sparkles, ArrowRight, CheckCircle2, Sparkle, ShoppingBag, Tag } from "lucide-react";
 import Link from "next/link";
 
-const brandImages: Record<string, string> = {
- nariva: "/Farmer Traning & Visit/Picture156.jpg",
- mahima: "/Our Domains  (Sub – Branches)/Picture218.jpg",
- aquaxtract: "/images/eco_aquaxtract.png",
- "bio-inputs": "/Mahima ALF (Food Product & Marketing)/Picture81.jpg",
- aquacare: "/AQUATIC Nature Bio Input/Picture43.jpg",
- "NARIVA Foods": "/Mahima ALF (Food Product & Marketing)/Picture71.jpg",
- "Mahima ALF": "/AQUATIC Nature Bio Input/Picture37.jpg",
- "AquaXtract": "/images/eco_aquaxtract.png",
- "Bio Inputs": "/MSME & Startup Particepation/Picture90.jpg",
- "AquaCare": "/Fisheries Tranning/Picture111.jpg"
-};
-
-const brandDetailUrls: Record<string, string> = {
- nariva: "/products/nariva",
- mahima: "/products/mahima",
- aquaxtract: "/products/aquaxtract",
- "bio-inputs": "/products/bio-inputs",
- aquacare: "/products/aquacare",
- "NARIVA Foods": "/products/nariva",
- "Mahima ALF": "/products/mahima",
- "AquaXtract": "/products/aquaxtract",
- "Bio Inputs": "/products/bio-inputs",
- "AquaCare": "/products/aquacare"
-};
+interface BrandDirectoryDoc {
+ tabs: BrandTab[];
+ images: Record<string, string>;
+ detailUrls: Record<string, string>;
+}
 
 export default function ProductsPage() {
  const [activeTab, setActiveTab] = useState<"all" | "nariva" | "mahima" | "aquaxtract" | "bio-inputs" | "aquacare">("all");
 
- const brandBrands = [
- { id: "all", name: "All Products", count: 45 },
- { id: "nariva", name: "NARIVA Foods (12 Namkeen)", count: 12, href: "/products/nariva" },
- { id: "mahima", name: "Mahima ALF (9 Healthy Foods)", count: 9, href: "/products/mahima" },
- { id: "aquaxtract", name: "AquaXtract (8 Waste-to-Wealth)", count: 8, href: "/products/aquaxtract" },
- { id: "bio-inputs", name: "Bio Inputs (12 Biological Solutions)", count: 10, href: "/products/bio-inputs" },
- { id: "aquacare", name: "AquaCare (Aquarium & Feed)", count: 4, href: "/products/aquacare" },
- ];
+ const [NARIVA_PRODUCTS] = useCollection<ProductItem>("products", { brand: "nariva" }, NARIVA_PRODUCTS_FALLBACK);
+ const [MAHIMA_PRODUCTS] = useCollection<ProductItem>("products", { brand: "mahima" }, MAHIMA_PRODUCTS_FALLBACK);
+ const [AQUAXTRACT_PRODUCTS] = useCollection<ProductItem>("products", { brand: "aquaxtract" }, AQUAXTRACT_PRODUCTS_FALLBACK);
+ const [BIO_INPUTS_PRODUCTS] = useCollection<ProductItem>("products", { brand: "bio-inputs" }, BIO_INPUTS_PRODUCTS_FALLBACK);
+ const [AQUACARE_PRODUCTS] = useCollection<ProductItem>("products", { brand: "aquacare" }, AQUACARE_PRODUCTS_FALLBACK);
+
+ const [dirDocs] = useCollection<BrandDirectoryDoc>("brands", { kind: "brandDirectory" }, []);
+ const brandImages = dirDocs[0]?.images ?? brandImagesFallback;
+ const brandDetailUrls = dirDocs[0]?.detailUrls ?? brandDetailUrlsFallback;
+ const brandBrands = dirDocs[0]?.tabs ?? brandBrandsFallback;
 
  let displayProducts: ProductItem[] = [];
  if (activeTab === "all") {

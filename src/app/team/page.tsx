@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -19,6 +19,7 @@ import {
  ArrowRight
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCollection } from "@/lib/useContent";
 
 interface MemberDetail {
  id: number;
@@ -33,7 +34,7 @@ interface MemberDetail {
  objectPosition?: string;
 }
 
-const memberData: Record<number, MemberDetail> = {
+const memberDataFallback: Record<number, MemberDetail> = {
   1: {
     id: 1,
     name: "DR. ANKIT R. UPADHAYAY",
@@ -286,10 +287,11 @@ const memberData: Record<number, MemberDetail> = {
   },
 };
 
-const allTeamList = Object.values(memberData);
+// allTeamList is derived inside TeamPage from the memberData record (below),
+// so the org-chart + grid views stream from the teamMembers collection.
 
 // ── ORG NODE COMPONENT FOR CANVAS ──
-const OrgNode = ({ id, x, y, isActive }: { id: number, x: number, y: number, isActive: boolean }) => {
+const OrgNode = ({ id, x, y, isActive, memberData }: { id: number, x: number, y: number, isActive: boolean, memberData: Record<number, MemberDetail> }) => {
   const member = memberData[id];
   if (!member) return null;
 
@@ -342,6 +344,18 @@ export default function TeamPage() {
   const [activeFilter, setActiveFilter] = useState<"all" | "board" | "ops" | "field">("all");
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [showCtrlNotice, setShowCtrlNotice] = useState<boolean>(false);
+
+  // §4.8 — team members stream from the teamMembers collection (visibleOn
+  // "team-page"). Until the first fetch lands (and on failure) the inline
+  // memberDataFallback above renders — pixel-identical SSR + first paint.
+  const [teamMemberRows] = useCollection<MemberDetail>("teamMembers", { visibleOn: "team-page" });
+  const memberData: Record<number, MemberDetail> = useMemo(() => {
+    if (teamMemberRows.length === 0) return memberDataFallback;
+    const rec: Record<number, MemberDetail> = {};
+    for (const row of teamMemberRows) rec[row.id] = row;
+    return rec;
+  }, [teamMemberRows]);
+  const allTeamList = Object.values(memberData);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasWrapperRef = useRef<HTMLDivElement>(null);
@@ -689,38 +703,38 @@ export default function TeamPage() {
                 {/* ── PLACED ORG NODES USING EXACT COORDINATES ── */}
                 {/* Note: Nodes are w-200. X passed to OrgNode is left (center X - 100). */}
                 
-                <OrgNode id={1} x={1300} y={80} isActive={isNodeActive(memberData[1].category)} />
-                <OrgNode id={3} x={1300} y={240} isActive={isNodeActive(memberData[3].category)} />
-                <OrgNode id={2} x={1300} y={400} isActive={isNodeActive(memberData[2].category)} />
+                <OrgNode id={1} x={1300} y={80} isActive={isNodeActive(memberData[1].category)} memberData={memberData} />
+                <OrgNode id={3} x={1300} y={240} isActive={isNodeActive(memberData[3].category)} memberData={memberData} />
+                <OrgNode id={2} x={1300} y={400} isActive={isNodeActive(memberData[2].category)} memberData={memberData} />
                 
-                <OrgNode id={6} x={650} y={560} isActive={isNodeActive(memberData[6].category)} />
-                <OrgNode id={8} x={1550} y={560} isActive={isNodeActive(memberData[8].category)} />
-                <OrgNode id={4} x={1850} y={560} isActive={isNodeActive(memberData[4].category)} />
-                <OrgNode id={9} x={2150} y={560} isActive={isNodeActive(memberData[9].category)} />
-                <OrgNode id={15} x={2450} y={560} isActive={isNodeActive(memberData[15].category)} />
+                <OrgNode id={6} x={650} y={560} isActive={isNodeActive(memberData[6].category)} memberData={memberData} />
+                <OrgNode id={8} x={1550} y={560} isActive={isNodeActive(memberData[8].category)} memberData={memberData} />
+                <OrgNode id={4} x={1850} y={560} isActive={isNodeActive(memberData[4].category)} memberData={memberData} />
+                <OrgNode id={9} x={2150} y={560} isActive={isNodeActive(memberData[9].category)} memberData={memberData} />
+                <OrgNode id={15} x={2450} y={560} isActive={isNodeActive(memberData[15].category)} memberData={memberData} />
 
-                <OrgNode id={7} x={350} y={720} isActive={isNodeActive(memberData[7].category)} />
-                <OrgNode id={16} x={950} y={720} isActive={isNodeActive(memberData[16].category)} />
+                <OrgNode id={7} x={350} y={720} isActive={isNodeActive(memberData[7].category)} memberData={memberData} />
+                <OrgNode id={16} x={950} y={720} isActive={isNodeActive(memberData[16].category)} memberData={memberData} />
 
-                <OrgNode id={5} x={50} y={880} isActive={isNodeActive(memberData[5].category)} />
-                <OrgNode id={12} x={250} y={880} isActive={isNodeActive(memberData[12].category)} />
-                <OrgNode id={11} x={450} y={880} isActive={isNodeActive(memberData[11].category)} />
-                <OrgNode id={14} x={650} y={880} isActive={isNodeActive(memberData[14].category)} />
+                <OrgNode id={5} x={50} y={880} isActive={isNodeActive(memberData[5].category)} memberData={memberData} />
+                <OrgNode id={12} x={250} y={880} isActive={isNodeActive(memberData[12].category)} memberData={memberData} />
+                <OrgNode id={11} x={450} y={880} isActive={isNodeActive(memberData[11].category)} memberData={memberData} />
+                <OrgNode id={14} x={650} y={880} isActive={isNodeActive(memberData[14].category)} memberData={memberData} />
 
-                <OrgNode id={10} x={50} y={1040} isActive={isNodeActive(memberData[10].category)} />
-                <OrgNode id={20} x={450} y={1040} isActive={isNodeActive(memberData[20].category)} />
-                <OrgNode id={22} x={650} y={1040} isActive={isNodeActive(memberData[22].category)} />
+                <OrgNode id={10} x={50} y={1040} isActive={isNodeActive(memberData[10].category)} memberData={memberData} />
+                <OrgNode id={20} x={450} y={1040} isActive={isNodeActive(memberData[20].category)} memberData={memberData} />
+                <OrgNode id={22} x={650} y={1040} isActive={isNodeActive(memberData[22].category)} memberData={memberData} />
 
-                <OrgNode id={17} x={950} y={880} isActive={isNodeActive(memberData[17].category)} />
-                <OrgNode id={18} x={950} y={1040} isActive={isNodeActive(memberData[18].category)} />
-                <OrgNode id={24} x={950} y={1200} isActive={isNodeActive(memberData[24].category)} />
-                <OrgNode id={25} x={950} y={1360} isActive={isNodeActive(memberData[25].category)} />
+                <OrgNode id={17} x={950} y={880} isActive={isNodeActive(memberData[17].category)} memberData={memberData} />
+                <OrgNode id={18} x={950} y={1040} isActive={isNodeActive(memberData[18].category)} memberData={memberData} />
+                <OrgNode id={24} x={950} y={1200} isActive={isNodeActive(memberData[24].category)} memberData={memberData} />
+                <OrgNode id={25} x={950} y={1360} isActive={isNodeActive(memberData[25].category)} memberData={memberData} />
 
-                <OrgNode id={21} x={1550} y={720} isActive={isNodeActive(memberData[21].category)} />
-                <OrgNode id={23} x={1550} y={880} isActive={isNodeActive(memberData[23].category)} />
+                <OrgNode id={21} x={1550} y={720} isActive={isNodeActive(memberData[21].category)} memberData={memberData} />
+                <OrgNode id={23} x={1550} y={880} isActive={isNodeActive(memberData[23].category)} memberData={memberData} />
 
-                <OrgNode id={13} x={1850} y={720} isActive={isNodeActive(memberData[13].category)} />
-                <OrgNode id={19} x={2150} y={720} isActive={isNodeActive(memberData[19].category)} />
+                <OrgNode id={13} x={1850} y={720} isActive={isNodeActive(memberData[13].category)} memberData={memberData} />
+                <OrgNode id={19} x={2150} y={720} isActive={isNodeActive(memberData[19].category)} memberData={memberData} />
                 
               </div>
             </div>

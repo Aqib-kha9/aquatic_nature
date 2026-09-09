@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { OFFICES, OPERATIONAL_CLUSTERS } from "@/data/locations";
+import { OFFICES, OPERATIONAL_CLUSTERS as operationalClustersFallback } from "@/data/locations";
+import type { StateCluster } from "@/data/locations";
+import { useCollection } from "@/lib/useContent";
 import {
  MapPin,
  Building2,
@@ -50,7 +52,7 @@ interface LocationMarker {
  googleMapUrl: string;
 }
 
-const allRealGpsMarkers: LocationMarker[] = [
+const allRealGpsMarkersFallback: LocationMarker[] = [
  {
  id: "bhopal-regional-hq",
  name: "AQUATIC NATURE REGIONAL OFFICE & HQ",
@@ -591,6 +593,11 @@ export default function NetworkPage() {
  const circleLayersRef = useRef<Record<string, any>>({});
  const markerObjectsRef = useRef<Record<string, any>>({});
  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+ // Live GPS map markers + operational clusters from the content API; the
+ // fallbacks keep SSR/first paint pixel-identical (swap-template invariant).
+ const [allRealGpsMarkers] = useCollection<LocationMarker>("locations", { kind: "gpsMarker" }, allRealGpsMarkersFallback);
+ const [OPERATIONAL_CLUSTERS] = useCollection<StateCluster>("operationalClusters", undefined, operationalClustersFallback);
 
  const filteredMarkers = allRealGpsMarkers.filter((m) => {
  if (selectedCategory === "all") return true;

@@ -1,18 +1,22 @@
 "use client";
 
-import { AQUACARE_PRODUCTS } from "@/data/products";
+import { AQUACARE_PRODUCTS as AQUACARE_PRODUCTS_FALLBACK, type ProductItem } from "@/data/products";
+import { brandHeroes, type BrandHeroContent } from "@/lib/deep-seed/brands";
+import { useCollection } from "@/lib/useContent";
 import { CheckCircle2, ArrowLeft, ArrowRight, ShieldCheck, Tag, ShoppingBag, Package } from "lucide-react";
 import Link from "next/link";
 
+interface BrandHeroDoc extends BrandHeroContent {
+ slug: string;
+ order: number;
+ active: boolean;
+}
+
 export default function AquaCarePage() {
- const brandValues = [
- "Custom Acrylic & Glass Tanks",
- "Biological Filter Media",
- "Fish Medicines & Stress Healers",
- "Water Quality Test Kits",
- "High-Efficiency Pumps",
- "Maintenance Contracts"
- ];
+ const [AQUACARE_PRODUCTS] = useCollection<ProductItem>("products", { brand: "aquacare" }, AQUACARE_PRODUCTS_FALLBACK);
+ const [heroDocs] = useCollection<BrandHeroDoc>("brands", { kind: "hero", slug: "aquacare" }, []);
+ const hero = heroDocs[0] ?? brandHeroes.find((h) => h.id === "aquacare")!;
+ const brandValues = hero.values;
 
  return (
  <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-hidden">
@@ -29,23 +33,23 @@ export default function AquaCarePage() {
  <div className="lg:col-span-7 space-y-3 sm:space-y-4">
  
  <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-[#A8D0A6] uppercase pt-2">
-   AQUARIUM & AQUATIC SYSTEMS DIVISION
+   {hero.eyebrow}
  </div>
 
  <h1 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground tracking-tight leading-tight sm:whitespace-nowrap">
- Aquatic Aquacare
+  {hero.title}
  </h1>
 
  <h2 className="font-heading font-black text-xl sm:text-3xl md:text-4xl text-[#A8D0A6] tracking-tight leading-tight">
- Aquarium Design & Hardware
+  {hero.tagline}
  </h2>
 
  <p className="text-[10px] sm:text-xs font-mono font-bold text-foreground/60 tracking-wider pt-1 leading-normal">
- CUSTOM TANKS • BIO-FILTERS • MEDICINES & FEED • WATER CONDITIONERS
+  {hero.sub}
  </p>
 
  <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-mono font-medium tracking-wide pt-2 text-justify max-w-2xl">
- Complete aquatic ecosystem solutions — from custom home & commercial aquarium designing and biofloc fish pond equipment to specialized fish healthcare medicines and maintenance contracts.
+  {hero.desc}
  </p>
 
  </div>
@@ -54,9 +58,9 @@ export default function AquaCarePage() {
  <div className="lg:col-span-5 flex justify-center lg:justify-end -mt-4 lg:-mt-12 xl:-mt-16 relative z-10">
  <div className="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[480px]">
  <img
- src="/Our Domains  (Sub – Branches)/Picture211-removebg-preview.png"
- alt="Aquatic Aquacare Logo"
- className="w-full h-auto object-contain"
+  src={hero.logo}
+  alt={hero.logoAlt}
+  className="w-full h-auto object-contain"
  />
  </div>
  </div>
@@ -77,9 +81,9 @@ export default function AquaCarePage() {
  {/* ── 2. AQUACARE PRODUCTS E-COMMERCE GRID ── */}
  <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 py-8 sm:py-12 border-t border-foreground/10 font-mono">
  <div className="space-y-2 mb-8 sm:mb-12">
- <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-[#87CEFA] uppercase">AQUATIC EQUIPMENT CATALOG</span>
+ <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-[#87CEFA] uppercase">{hero.catalogEyebrow}</span>
  <h2 className="text-2xl sm:text-5xl font-black tracking-tight font-heading text-foreground">
- Aquarium & Fish Care Solutions
+  {hero.catalogHeading}
  </h2>
  </div>
 

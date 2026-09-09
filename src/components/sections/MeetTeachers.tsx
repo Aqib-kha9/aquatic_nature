@@ -5,8 +5,34 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkle, ArrowRight, X } from "lucide-react";
 import Link from "next/link";
+import { useCollection } from "@/lib/useContent";
 
-const teamMembers = [
+interface TeamMember {
+  name: string;
+  role: string;
+  roleDetail: string;
+  image: string;
+  objectPosition?: string;
+  bio: string;
+  qualification: string;
+}
+
+interface MeetTeachersSection {
+  payload?: {
+    header?: {
+      eyebrow?: string;
+      headingLine1?: string;
+      headingHighlight?: string;
+      headingLine2?: string;
+      quote?: string;
+      viewLabel?: string;
+      viewHref?: string;
+    };
+    leaders?: TeamMember[];
+  };
+}
+
+const teamMembersFallback: TeamMember[] = [
   {
     name: "DR. ANKIT R. UPADHYAY",
     role: "CHAIRMAN",
@@ -42,7 +68,7 @@ const teamMembers = [
   }
 ];
 
-function TeamCard({ member, index, onImageClick }: { member: typeof teamMembers[0]; index: number; onImageClick: () => void }) {
+function TeamCard({ member, index, onImageClick }: { member: TeamMember; index: number; onImageClick: () => void }) {
   const [showBio, setShowBio] = useState(false);
 
   return (
@@ -65,7 +91,7 @@ function TeamCard({ member, index, onImageClick }: { member: typeof teamMembers[
           fill
           priority={index === 0}
           sizes="(max-width: 768px) 50vw, 25vw"
-          style={{ objectPosition: (member as typeof teamMembers[0] & { objectPosition?: string }).objectPosition ?? "center top" }}
+          style={{ objectPosition: member.objectPosition ?? "center top" }}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -110,6 +136,10 @@ function TeamCard({ member, index, onImageClick }: { member: typeof teamMembers[
 }
 
 export default function MeetTeachers() {
+  const [sectionDocs] = useCollection<MeetTeachersSection>("sections", { page: "home", section: "meetTeachers" }, []);
+  const meetSection = sectionDocs[0]?.payload;
+  const meetHeader = meetSection?.header;
+  const teamMembers: TeamMember[] = meetSection?.leaders ?? teamMembersFallback;
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   return (
@@ -121,7 +151,7 @@ export default function MeetTeachers() {
           <div className="flex flex-col items-start space-y-4 lg:space-y-6">
              <div className="flex items-center gap-2">
                 <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
-                <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">OUR TEAM</span>
+                <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">{meetHeader?.eyebrow ?? "OUR TEAM"}</span>
              </div>
              
              <motion.h2 
@@ -130,8 +160,8 @@ export default function MeetTeachers() {
                viewport={{ once: true }}
                className="text-4xl lg:text-7xl font-black tracking-tighter text-foreground leading-[0.9] uppercase"
              >
-               MEET OUR <br />
-               <span className="text-[#87CEFA] italic font-light lowercase">experienced </span>EXPERTS
+               {meetHeader?.headingLine1 ?? "MEET OUR"} <br />
+               <span className="text-[#87CEFA] italic font-light lowercase">{meetHeader?.headingHighlight ?? "experienced "}</span>{meetHeader?.headingLine2 ?? "EXPERTS"}
              </motion.h2>
           </div>
           
@@ -143,13 +173,13 @@ export default function MeetTeachers() {
             className="relative lg:pb-4 border-l-2 border-[#A8D0A6] pl-4 max-w-md"
           >
              <p className="text-xs lg:text-sm text-foreground/80 leading-relaxed font-light italic">
-               &ldquo;Our team of experienced leaders and specialists guide every vertical to deliver real ground impact across all districts.&rdquo;
+               {meetHeader?.quote ?? "“Our team of experienced leaders and specialists guide every vertical to deliver real ground impact across all districts.”"}
              </p>
              <Link 
-               href="/team" 
+               href={meetHeader?.viewHref ?? "/team"}
                className="inline-flex items-center gap-2 mt-5 text-[10px] sm:text-xs font-mono font-black text-foreground hover:text-[#A8D0A6] uppercase tracking-widest transition-all border-b-2 border-transparent hover:border-[#A8D0A6] pb-0.5 w-fit group"
              >
-               VIEW FULL TEAM DIRECTORY <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+               {meetHeader?.viewLabel ?? "VIEW FULL TEAM DIRECTORY"} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
              </Link>
           </motion.div>
         </div>

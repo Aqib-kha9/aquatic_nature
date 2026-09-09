@@ -1,0 +1,66 @@
+
+> iqrapublicschool@0.1.0 build
+> next build
+
+▲ Next.js 16.2.1 (Turbopack)
+- Environments: .env.local
+- Cache Components enabled
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.4s
+  Running TypeScript ...
+  Finished TypeScript in 7.1s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/32) ...
+  Generating static pages using 11 workers (8/32) 
+  Generating static pages using 11 workers (16/32) 
+  Generating static pages using 11 workers (24/32) 
+✓ Generating static pages using 11 workers (32/32) in 2.3s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /about
+├ ○ /admin
+├ ◐ /admin/collections/[collection]
+│ └ /admin/collections/[collection]
+├ ○ /admin/login
+├ ○ /admin/media
+├ ○ /admin/submissions
+├ ○ /admissions
+├ ƒ /api/admin/[collection]
+├ ƒ /api/admin/[collection]/[id]
+├ ƒ /api/admin/auth/login
+├ ƒ /api/admin/auth/logout
+├ ƒ /api/admin/auth/status
+├ ƒ /api/admin/media/[publicId]
+├ ƒ /api/admin/media/upload
+├ ƒ /api/content/[collection]
+├ ƒ /api/content/[collection]/[id]
+├ ƒ /api/submissions/enquiry
+├ ƒ /api/submissions/job-application
+├ ƒ /api/submissions/portal-application
+├ ○ /careers
+├ ◐ /careers/[id]
+│ └ /careers/[id]
+├ ○ /contact
+├ ○ /curriculum
+├ ○ /gallery
+├ ○ /network
+├ ○ /products
+├ ○ /products/aquacare
+├ ○ /products/aquaxtract
+├ ○ /products/bio-inputs
+├ ○ /products/mahima
+├ ○ /products/nariva
+├ ○ /team
+└ ○ /verticals
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+

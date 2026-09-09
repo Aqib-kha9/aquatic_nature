@@ -6,14 +6,22 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:dry-run": "node --experimental-strip-types scripts/seed-db.mjs --dry-run",
+    "seed:db": "node --env-file=.env.local --experimental-strip-types scripts/seed-db.mjs",
+    "seed:collection": "node --env-file=.env.local --experimental-strip-types scripts/seed-db.mjs --collection",
+    "media:scan": "node --experimental-strip-types scripts/media-import.mjs",
+    "media:import": "node --env-file=.env.local --experimental-strip-types scripts/media-import.mjs --upload --sync"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",
     "class-variance-authority": "^0.7.1",
+    "cloudinary": "^2.11.0",
     "clsx": "^2.1.1",
     "framer-motion": "^12.38.0",
+    "jose": "^6.2.12",
     "lucide-react": "^1.0.1",
+    "mongodb": "^7.6.0",
     "next": "16.2.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",

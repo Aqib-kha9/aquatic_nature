@@ -3,8 +3,16 @@
 import { motion } from "framer-motion";
 import { Play, Sparkle } from "lucide-react";
 import Link from "next/link";
+import { useCollection } from "@/lib/useContent";
 
-const stats = [
+interface StatItem {
+  value: string;
+  label: string;
+  desc: string;
+}
+
+/** Fallback = exact original inline data (kept verbatim for pixel-identical SSR/first paint). */
+const statsFallback: StatItem[] = [
   {
     value: "31+",
     label: "NGOs Supported",
@@ -28,6 +36,8 @@ const stats = [
 ];
 
 export default function StatsBar() {
+  const [stats] = useCollection<StatItem>("stats", "home", statsFallback);
+
   return (
     <section className="w-full py-16 lg:py-16 px-2 lg:px-2 bg-background border-t border-foreground/5 overflow-hidden font-heading lowercase">
       <div className="max-w-[1400px] mx-auto">

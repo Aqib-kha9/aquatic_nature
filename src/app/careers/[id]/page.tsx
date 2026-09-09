@@ -5,7 +5,101 @@ import { useParams, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Briefcase, MapPin, Building, Send, CheckCircle2, ChevronRight, X, UploadCloud } from "lucide-react";
 import Link from "next/link";
-import { openPositions } from "@/data/jobs";
+import { useCollection } from "@/lib/useContent";
+
+interface JobPosition {
+  id: number;
+  title: string;
+  department: string;
+  location: string;
+  type: string;
+  description: string;
+  requirements?: string[];
+  responsibilities?: string[];
+}
+
+const openPositionsFallback: JobPosition[] = [
+  {
+    id: 1,
+    title: "Aquaculture Specialist",
+    department: "Operations",
+    location: "Ranchi, Jharkhand",
+    type: "Full-Time",
+    description: "Looking for an experienced specialist to oversee sustainable fish farming practices and water quality management.",
+    requirements: [
+      "Degree in Fisheries Science, Aquaculture, or related field.",
+      "3+ years of experience in commercial fish farming.",
+      "Strong understanding of water quality parameters and bio-security protocols.",
+      "Ability to train and manage field staff."
+    ],
+    responsibilities: [
+      "Design and implement efficient aquaculture systems.",
+      "Monitor fish health and disease management.",
+      "Optimize feed formulations for maximum yield.",
+      "Ensure compliance with environmental regulations."
+    ]
+  },
+  {
+    id: 2,
+    title: "Rural Outreach Coordinator",
+    department: "Community",
+    location: "Gumla, Jharkhand",
+    type: "Full-Time",
+    description: "Engage with local communities, organize training programs, and facilitate our rural empowerment initiatives.",
+    requirements: [
+      "Bachelor's degree in Social Work, Rural Development, or related field.",
+      "Excellent communication and interpersonal skills in local languages.",
+      "Experience in community mobilization and grassroots project execution.",
+      "Willingness to travel extensively within rural districts."
+    ],
+    responsibilities: [
+      "Organize and conduct skill-development workshops for farmers.",
+      "Act as a liaison between the company and rural communities.",
+      "Monitor the impact of social initiatives and collect baseline data.",
+      "Promote sustainable livelihood programs."
+    ]
+  },
+  {
+    id: 3,
+    title: "Sales Exec - Seafood",
+    department: "Sales",
+    location: "Kolkata, West Bengal",
+    type: "Full-Time",
+    description: "Drive sales and expand our network of retailers and distributors for premium frozen seafood products.",
+    requirements: [
+      "Proven track record in B2B/FMCG sales, preferably in the food/seafood industry.",
+      "Strong negotiation and networking abilities.",
+      "Target-oriented mindset with excellent presentation skills.",
+      "Familiarity with the Kolkata and broader West Bengal market."
+    ],
+    responsibilities: [
+      "Identify and onboard new retail and wholesale partners.",
+      "Manage client relationships and ensure high customer satisfaction.",
+      "Achieve monthly sales targets and expand market share.",
+      "Gather market intelligence and report on competitor activities."
+    ]
+  },
+  {
+    id: 4,
+    title: "Supply Chain Manager",
+    department: "Logistics",
+    location: "Ranchi, Jharkhand",
+    type: "Full-Time",
+    description: "Optimize our cold chain logistics and ensure timely delivery of products from farms to markets.",
+    requirements: [
+      "Master's degree in Supply Chain Management or equivalent experience.",
+      "Expertise in cold chain logistics and temperature-sensitive transport.",
+      "Strong analytical and problem-solving skills.",
+      "Proficiency with supply chain management software."
+    ],
+    responsibilities: [
+      "Plan and oversee end-to-end logistics operations.",
+      "Manage vendor contracts and transportation fleets.",
+      "Optimize routes for cost-efficiency and timely delivery.",
+      "Maintain strict quality control during transit and warehousing."
+    ]
+  }
+];
 
 export default function JobDetailsPage() {
   const { id } = useParams();
@@ -13,6 +107,8 @@ export default function JobDetailsPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const [openPositions] = useCollection<JobPosition>("jobs", {}, openPositionsFallback);
 
   // Find job from data
   const job = openPositions.find((j) => j.id.toString() === id);
@@ -25,20 +121,36 @@ export default function JobDetailsPage() {
 
   if (!job) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    // Simulate network request
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    const data = new FormData(e.currentTarget);
+    data.set("jobId", String(job.id));
+    data.set("jobTitle", job.title);
+
+    try {
+      const res = await fetch("/api/submissions/job-application", {
+        method: "POST",
+        body: data, // multipart — includes the resume file
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(body?.error || "Something went wrong. Please try again.");
+      }
       setIsSubmitted(true);
-    }, 1500);
+    } catch {
+      // Keep the modal open on failure so the user can retry; show a hint.
+      alert("Could not submit your application. Please check your details and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <main className="min-h-screen bg-background text-foreground font-sans pt-24 sm:pt-28 pb-16 sm:pb-20">
       <section className="max-w-3xl mx-auto px-4 sm:px-6">
-        
+
         {/* Back Link */}
         <Link href="/careers" className="inline-flex items-center gap-2 text-foreground/60 hover:text-[#A8D0A6] font-mono text-xs uppercase tracking-widest transition-colors mb-8 sm:mb-12">
           <ArrowLeft className="w-4 h-4" /> BACK TO CAREERS
@@ -166,7 +278,7 @@ export default function JobDetailsPage() {
                       <p className="text-sm text-white/60 font-mono tracking-wide leading-relaxed max-w-sm mx-auto">
                         Thank you for applying to the {job.title} role. Our HR team will review your resume and contact you soon.
                       </p>
-                      <button 
+                      <button
                         onClick={() => {
                           setIsModalOpen(false);
                           setTimeout(() => setIsSubmitted(false), 500); // reset state after close
@@ -188,29 +300,30 @@ export default function JobDetailsPage() {
                       <div className="grid sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <label htmlFor="name" className="text-[10px] font-mono text-white/70 uppercase tracking-widest font-bold flex gap-1">Full Name <span className="text-red-400">*</span></label>
-                          <input required type="text" id="name" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors" placeholder="John Doe" />
+                          <input required type="text" id="name" name="name" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors" placeholder="John Doe" />
                         </div>
-                        
+
                         <div className="space-y-2">
                           <label htmlFor="email" className="text-[10px] font-mono text-white/70 uppercase tracking-widest font-bold flex gap-1">Email Address <span className="text-red-400">*</span></label>
-                          <input required type="email" id="email" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors" placeholder="john@example.com" />
+                          <input required type="email" id="email" name="email" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors" placeholder="john@example.com" />
                         </div>
                       </div>
 
                       <div className="space-y-2">
                         <label htmlFor="phone" className="text-[10px] font-mono text-white/70 uppercase tracking-widest font-bold flex gap-1">Phone Number <span className="text-red-400">*</span></label>
-                        <input required type="tel" id="phone" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors" placeholder="+91 XXXXX XXXXX" />
+                        <input required type="tel" id="phone" name="phone" className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors" placeholder="+91 XXXXX XXXXX" />
                       </div>
 
                       <div className="space-y-2">
                         <label className="text-[10px] font-mono text-white/70 uppercase tracking-widest font-bold flex gap-1">Upload Resume <span className="text-red-400">*</span></label>
                         <div className="relative w-full border-2 border-dashed border-white/20 hover:border-[#A8D0A6]/50 bg-white/5 hover:bg-white/10 transition-colors rounded-xl p-6 text-center group cursor-pointer">
-                          <input 
-                            required 
-                            type="file" 
-                            id="resume" 
+                          <input
+                            required
+                            type="file"
+                            id="resume"
+                            name="resume"
                             accept=".pdf,.doc,.docx"
-                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" 
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                           />
                           <UploadCloud className="w-8 h-8 text-white/40 group-hover:text-[#A8D0A6] mx-auto mb-3 transition-colors" />
                           <p className="text-sm font-bold text-white mb-1">Click to upload or drag and drop</p>
@@ -220,7 +333,7 @@ export default function JobDetailsPage() {
 
                       <div className="space-y-2">
                         <label htmlFor="cover" className="text-[10px] font-mono text-white/70 uppercase tracking-widest font-bold">Cover Letter (Optional)</label>
-                        <textarea id="cover" rows={4} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none" placeholder="Tell us why you are a good fit for this role..."></textarea>
+                        <textarea id="cover" name="coverLetter" rows={4} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none" placeholder="Tell us why you are a good fit for this role..."></textarea>
                       </div>
 
                       <div className="pt-4 mt-6 border-t border-white/5">
@@ -229,7 +342,7 @@ export default function JobDetailsPage() {
                           disabled={isSubmitting}
                           className="w-full sm:w-auto sm:float-right px-8 py-4 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-lg font-mono font-black text-xs tracking-widest uppercase transition-all flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed shadow-lg"
                         >
-                          {isSubmitting ? "SUBMITTING..." : "SUBMIT APPLICATION"} 
+                          {isSubmitting ? "SUBMITTING..." : "SUBMIT APPLICATION"}
                           {!isSubmitting && <Send className="w-4 h-4" />}
                         </button>
                       </div>

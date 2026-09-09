@@ -32,7 +32,7 @@ export const FY_IMPACT_METRICS: ImpactMetric[] = [
   {
     id: "farmers-registered",
     count: "2,896+",
-    label: "Farmers Registered",
+    label: "Farmers",
     category: "Grassroots Reach",
     description: "Registered under sustainable farming, bio-input, and livelihood programs."
   },
@@ -77,5 +77,12 @@ export const FY_IMPACT_METRICS: ImpactMetric[] = [
     label: "Incubation Centres",
     category: "R&D & Innovation",
     description: "Active incubation centres in Khajuraho and Kathi (Chhatarpur)."
+  },
+  {
+    id: "verticals",
+    count: "11",
+    label: "Verticals",
+    category: "Business Portfolio",
+    description: "Active business verticals & subsidiary brands under AQUATIC Nature."
   }
 ];

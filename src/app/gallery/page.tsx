@@ -4,12 +4,28 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Camera, Sparkles, Filter, PlayCircle } from "lucide-react";
 import Link from "next/link";
+import { useCollection } from "@/lib/useContent";
 
-// Categories for the filter
-const CATEGORIES = ["All", "AQUACONS", "AquaXtract", "AquaVex", "AQUATIC Fin. & Development", "AgriX", "AQUATIC Aqua Care", "AquaVital", "Mahima ALF Enterprises", "LIVOXA Foundation", "NARIVA Foods", "AgriXA"];
+interface GalleryItemDoc {
+  id: string | number;
+  galleryId?: number;
+  type: "image" | "video";
+  title: string;
+  category: string;
+  src: string;
+  description: string;
+}
 
-// Dummy gallery data supporting both images and videos
-const GALLERY_ITEMS = [
+interface GalleryCategoryDoc {
+  kind?: string;
+  categories?: string[];
+}
+
+// Categories for the filter (fallback — live copy served from galleryItems kind:galleryDirectory)
+const CATEGORIESFallback = ["All", "AQUACONS", "AquaXtract", "AquaVex", "AQUATIC Fin. & Development", "AgriX", "AQUATIC Aqua Care", "AquaVital", "Mahima ALF Enterprises", "LIVOXA Foundation", "NARIVA Foods", "AgriXA"];
+
+// Gallery media items (fallback — live copy served from galleryItems, featuredHome: false)
+const GALLERY_ITEMSFallback: GalleryItemDoc[] = [
   {
     "id": 100,
     "type": "image",
@@ -813,6 +829,10 @@ const GALLERY_ITEMS = [
 ];
 
 export default function GalleryPage() {
+  const [galleryCategoryDocs] = useCollection<GalleryCategoryDoc>("galleryItems", { kind: "galleryDirectory" }, []);
+  const CATEGORIES: string[] = galleryCategoryDocs[0]?.categories ?? CATEGORIESFallback;
+  const [GALLERY_ITEMS] = useCollection<GalleryItemDoc>("galleryItems", { featuredHome: false }, GALLERY_ITEMSFallback);
+
   const [activeFilter, setActiveFilter] = useState("All");
   const [selectedMedia, setSelectedMedia] = useState<typeof GALLERY_ITEMS[0] | null>(null);
 
@@ -825,7 +845,7 @@ export default function GalleryPage() {
 
   return (
     <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-hidden">
-      
+
       {/* ── 1. HERO SECTION ── */}
       <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 pt-1 pb-6 sm:pb-8">
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
@@ -867,24 +887,23 @@ export default function GalleryPage() {
       {/* ── 2. FILTER TABS ── */}
       <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 py-6 border-t border-foreground/10">
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 font-mono pb-2">
-            <div className="hidden sm:flex items-center gap-2 mr-2 text-foreground/50">
-              <Filter className="w-4 h-4" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Filter:</span>
-            </div>
-            
-            {CATEGORIES.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveFilter(category)}
-                className={`px-5 py-2 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-widest transition-all shrink-0 ${
-                  activeFilter === category
-                    ? "bg-[#A8D0A6] text-[#101827] shadow-md border-transparent"
-                    : "bg-background border border-foreground/10 text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+          <div className="hidden sm:flex items-center gap-2 mr-2 text-foreground/50">
+            <Filter className="w-4 h-4" />
+            <span className="text-[10px] font-bold uppercase tracking-widest">Filter:</span>
+          </div>
+
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              onClick={() => setActiveFilter(category)}
+              className={`px-5 py-2 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-widest transition-all shrink-0 ${activeFilter === category
+                  ? "bg-[#A8D0A6] text-[#101827] shadow-md border-transparent"
+                  : "bg-background border border-foreground/10 text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
                 }`}
-              >
-                {category}
-              </button>
-            ))}
+            >
+              {category}
+            </button>
+          ))}
         </div>
       </section>
 
@@ -921,7 +940,7 @@ export default function GalleryPage() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 )}
-                
+
                 {/* Top-Right Media Type Badge */}
                 <div className="absolute top-4 right-4 z-20">
                   <div className="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center border border-white/20">
@@ -932,24 +951,24 @@ export default function GalleryPage() {
                     )}
                   </div>
                 </div>
-                
+
                 {/* Hover Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#101827] via-[#101827]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 z-10">
-                  
+
                   <div className="translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                     <span className="inline-block px-3 py-1 mb-3 rounded-full bg-[#A8D0A6]/20 text-[#A8D0A6] font-mono font-black text-[9px] uppercase tracking-widest backdrop-blur-sm border border-[#A8D0A6]/30">
                       {item.category}
                     </span>
-                    
+
                     <h3 className="font-heading font-black text-xl text-white mb-2 leading-tight uppercase">
                       {item.title}
                     </h3>
-                    
+
                     <p className="text-xs font-mono text-white/80 leading-relaxed line-clamp-2">
                       {item.description}
                     </p>
                   </div>
-                  
+
                 </div>
               </motion.div>
             ))}

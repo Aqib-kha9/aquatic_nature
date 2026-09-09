@@ -5,8 +5,27 @@ import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { useCollection } from "@/lib/useContent";
 
-const galleryItems = [
+interface GalleryItem {
+  id: number;
+  title: string;
+  category: string;
+  img: string;
+  span: string;
+}
+
+interface GalleryHomeDoc {
+  galleryId: number;
+  title: string;
+  category: string;
+  img?: string;
+  src?: string;
+  span?: string;
+  featuredHome?: boolean;
+}
+
+const galleryItemsFallback: GalleryItem[] = [
   {
     id: 2,
     title: "Hatchery Systems",
@@ -52,6 +71,20 @@ const galleryItems = [
 ];
 
 export default function Gallery() {
+  const [galleryDocs] = useCollection<GalleryHomeDoc>("galleryItems", { featuredHome: true }, []);
+  const galleryItems: GalleryItem[] =
+    galleryDocs.length > 0
+      ? [...galleryDocs]
+          .sort((a, b) => a.galleryId - b.galleryId)
+          .map((d) => ({
+            id: d.galleryId,
+            title: d.title,
+            category: d.category,
+            img: d.img ?? d.src ?? "",
+            span: d.span ?? "lg:col-span-1 lg:row-span-1"
+          }))
+      : galleryItemsFallback;
+
   return (
     <section id="gallery" className="relative w-full py-20 lg:py-28 bg-background overflow-hidden border-t border-foreground/5 font-heading">
       <div className="container mx-auto px-2 max-w-[1400px]">
