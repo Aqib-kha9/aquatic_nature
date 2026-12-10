@@ -167,7 +167,7 @@ export default function SubmissionsInboxPage() {
             </div>
 
             {notice && (
-                <div className="rounded-xl border border-[#A8D0A6]/40 bg-[#A8D0A6]/10 px-4 py-3 text-sm font-bold text-[#3f7d4f]">
+                <div className="rounded-xl border border-brand-primary/40 bg-brand-primary/10 px-4 py-3 text-sm font-bold text-brand-text">
                     {notice}
                 </div>
             )}
@@ -180,7 +180,7 @@ export default function SubmissionsInboxPage() {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search name, email, subject…"
-                        className="w-full bg-background border border-foreground/10 rounded-xl h-10 pl-9 pr-3 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors"
+                        className="w-full bg-background border border-foreground/10 rounded-xl h-10 pl-9 pr-3 text-xs font-medium focus:outline-none focus:border-brand-primary transition-colors"
                     />
                 </div>
 
@@ -194,7 +194,7 @@ export default function SubmissionsInboxPage() {
                                 className={[
                                     "px-3 py-2 rounded-xl text-[11px] font-black uppercase tracking-wide transition-colors",
                                     kindFilter === k
-                                        ? "bg-[#A8D0A6] text-[#101827]"
+                                        ? "bg-brand-primary text-brand-on-primary"
                                         : "bg-card border border-foreground/10 text-foreground/60 hover:text-foreground",
                                 ].join(" ")}
                             >
@@ -212,7 +212,7 @@ export default function SubmissionsInboxPage() {
                     <select
                         value={statusFilter}
                         onChange={(e) => setStatusFilter(e.target.value)}
-                        className="bg-background border border-foreground/10 rounded-xl h-10 px-3 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors cursor-pointer"
+                        className="bg-background border border-foreground/10 rounded-xl h-10 px-3 text-xs font-medium focus:outline-none focus:border-brand-primary transition-colors cursor-pointer"
                     >
                         <option value="all">All</option>
                         <option value="new">New</option>
@@ -254,7 +254,7 @@ export default function SubmissionsInboxPage() {
                                     onClick={() => setExpanded(isOpen ? null : sub.id ?? null)}
                                     className="w-full flex items-center gap-4 px-4 sm:px-5 py-4 text-left hover:bg-foreground/5 transition-colors"
                                 >
-                                    <div className="w-10 h-10 rounded-full bg-[#A8D0A6]/20 text-[#3f7d4f] flex items-center justify-center shrink-0">
+                                    <div className="w-10 h-10 rounded-full bg-brand-primary/20 text-brand-text flex items-center justify-center shrink-0">
                                         <span className="text-sm font-black uppercase">
                                             {(sub.name || "?").slice(0, 2)}
                                         </span>
@@ -345,7 +345,7 @@ export default function SubmissionsInboxPage() {
                                                 href={sub.resumeUrl}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="inline-flex items-center gap-2 text-xs font-black text-[#3f7d4f] hover:underline"
+                                                className="inline-flex items-center gap-2 text-xs font-black text-brand-text hover:underline"
                                             >
                                                 <FileText className="w-4 h-4" />
                                                 View Resume

@@ -40,6 +40,12 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-text: var(--brand-text);
+  --color-brand-on-primary: var(--brand-on-primary);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -74,6 +80,27 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 1.5rem; /* Large rounded corners */
+
+  /* Active Brand Palette (Default: Sage & Sky) */
+  --brand-primary: #A8D0A6;
+  --brand-hover: #96c494;
+  --brand-secondary: #87CEFA;
+  --brand-dark: #101827;
+  --brand-text: #3f7d4f;
+  --brand-on-primary: #101827;
+}
+
+/* Blue Theme: keeps all backgrounds, text, cards & layout identical, swapping only Sage Green accents to Blue (#1b3c8e) */
+html[data-brand-theme="logo"] {
+  --primary: #1b3c8e;
+  --primary-foreground: #ffffff;
+  --accent: #1b3c8e;
+  --accent-foreground: #ffffff;
+
+  --brand-primary: #1b3c8e;
+  --brand-hover: #152f70;
+  --brand-text: #1b3c8e;
+  --brand-on-primary: #ffffff;
 }
 
 .dark {

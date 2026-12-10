@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import { GraduationCap, BookOpen, Users, ShieldCheck, Sparkle, Compass, Target, ChevronDown, ChevronUp } from "lucide-react";
+import { Sparkle, Compass, Target } from "lucide-react";
 import Link from "next/link";
 import { useCollection } from "@/lib/useContent";
 
@@ -18,23 +18,10 @@ interface WhyChooseUsContent {
   missionFull: string;
   imageSrc: string;
   imageAlt: string;
-  bottomFeatures: { icon: string; title: string; desc: string }[];
+  bottomFeatures?: { icon: string; title: string; desc: string }[];
   discoverMoreLabel: string;
   discoverMoreHref: string;
 }
-
-interface BottomFeatureItem {
-  icon: ReactNode;
-  title: string;
-  desc: string;
-}
-
-const featureIcons: Record<string, ReactNode> = {
-  BookOpen: <BookOpen className="w-4 h-4 text-[#101827]" />,
-  ShieldCheck: <ShieldCheck className="w-4 h-4 text-[#101827]" />,
-  GraduationCap: <GraduationCap className="w-4 h-4 text-[#101827]" />,
-  Users: <Users className="w-4 h-4 text-[#101827]" />
-};
 
 const whyChooseUsFallback: WhyChooseUsContent = {
   eyebrow: "ABOUT US",
@@ -45,8 +32,8 @@ const whyChooseUsFallback: WhyChooseUsContent = {
   visionFull: "Our goal is to establish ourselves as a reliable partner in the implementation and dissemination of knowledge pertaining to sustainable agriculture, aquaculture, and rural development. We aim to achieve this by providing comprehensive solutions, empowering local communities, and assisting government initiatives through professional impact assessments, monitoring, and evidence-based planning.",
   missionShort: "Empowering farmers, women & youth while supporting government initiatives through sustainable ground execution.",
   missionFull: "To provide comprehensive solutions in agriculture, aquaculture, and rural development while empowering farmers, women, and youth, and assisting government initiatives through professional impact assessment, monitoring, and sustainable implementation.",
-  imageSrc: "/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg",
-  imageAlt: "AQUATIC Nature About Us",
+  imageSrc: "/images/about-aquatic-nature.jpg",
+  imageAlt: "AQUATIC Nature sustainable agriculture and aquaculture field operations",
   bottomFeatures: [
     { icon: "BookOpen", title: "SUSTAINABLE FARMING", desc: "Bio-inputs, soil testing & organic conditioners for higher crop productivity." },
     { icon: "ShieldCheck", title: "CONSULTANCY & DPRs", desc: "Detailed DPR reports & project advisory for 20+ NGOs, FPOs & SHGs." },
@@ -63,22 +50,17 @@ export default function WhyChooseUs() {
 
   const [sectionDocs] = useCollection<{ payload?: WhyChooseUsContent }>("sections", { page: "home", section: "whyChooseUs" }, []);
   const about = sectionDocs[0]?.payload ?? whyChooseUsFallback;
-  const bottomFeatures: BottomFeatureItem[] = about.bottomFeatures.map((b) => ({
-    icon: featureIcons[b.icon] ?? featureIcons.BookOpen,
-    title: b.title,
-    desc: b.desc
-  }));
 
   return (
     <section id="about" className="relative w-full py-16 lg:py-24 px-2 bg-background overflow-hidden uppercase font-heading">
       
       {/* Top Section: Story + Image */}
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center mb-16 lg:mb-20">
+      <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
         
         {/* Left: Content */}
         <div className="flex flex-col items-start space-y-8">
            <div className="flex items-center gap-2">
-              <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+              <Sparkle className="w-4 h-4 text-brand-primary fill-brand-primary/30" />
               <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50">{about.eyebrow}</span>
            </div>
            
@@ -89,7 +71,7 @@ export default function WhyChooseUs() {
              className="text-4xl lg:text-7xl font-black tracking-tighter text-foreground leading-[0.9]"
            >
              ABOUT <br />
-             <span className="text-[#87CEFA] italic font-light lowercase">aquatic </span>NATURE
+             <span className="text-brand-secondary italic font-light lowercase">aquatic </span>NATURE
            </motion.h2>
 
            <motion.p 
@@ -110,9 +92,9 @@ export default function WhyChooseUs() {
              transition={{ delay: 0.15 }}
              className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full pt-4 border-t border-foreground/10 normal-case"
            >
-              <div className="space-y-2 border-l-2 border-[#A8D0A6] pl-4">
-                 <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-[#A8D0A6] uppercase tracking-wider">
-                   <Compass className="w-3.5 h-3.5 text-[#A8D0A6]" />
+              <div className="space-y-2 border-l-2 border-brand-primary pl-4">
+                 <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-brand-primary uppercase tracking-wider">
+                   <Compass className="w-3.5 h-3.5 text-brand-primary" />
                    <span>OUR VISION</span>
                  </div>
                  <p className="text-xs text-foreground/80 leading-relaxed font-medium">
@@ -123,15 +105,15 @@ export default function WhyChooseUs() {
                  </p>
                  <button
                    onClick={() => setShowFullVision(!showFullVision)}
-                   className="inline-flex items-center gap-1 text-[11px] font-mono font-black text-[#87CEFA] hover:underline uppercase tracking-wider pt-0.5"
+                   className="inline-flex items-center gap-1 text-[11px] font-mono font-black text-brand-secondary hover:underline uppercase tracking-wider pt-0.5"
                  >
                    {showFullVision ? "Read Less ↑" : "Read More →"}
                  </button>
               </div>
 
-              <div className="space-y-2 border-l-2 border-[#A8D0A6] pl-4">
+              <div className="space-y-2 border-l-2 border-brand-primary pl-4">
                  <div className="flex items-center gap-2 text-xs font-mono font-extrabold text-foreground/90 uppercase tracking-wider">
-                   <Target className="w-3.5 h-3.5 text-[#101827] bg-[#A8D0A6] rounded-full p-0.5" />
+                   <Target className="w-3.5 h-3.5 text-brand-on-primary bg-brand-primary rounded-full p-0.5" />
                    <span>OUR MISSION</span>
                  </div>
                  <p className="text-xs text-foreground/80 leading-relaxed font-medium">
@@ -142,7 +124,7 @@ export default function WhyChooseUs() {
                  </p>
                  <button
                    onClick={() => setShowFullMission(!showFullMission)}
-                   className="inline-flex items-center gap-1 text-[11px] font-mono font-black text-[#87CEFA] hover:underline uppercase tracking-wider pt-0.5"
+                   className="inline-flex items-center gap-1 text-[11px] font-mono font-black text-brand-secondary hover:underline uppercase tracking-wider pt-0.5"
                  >
                    {showFullMission ? "Read Less ↑" : "Read More →"}
                  </button>
@@ -155,7 +137,7 @@ export default function WhyChooseUs() {
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
                transition={{ delay: 0.2 }}
-               className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] text-[10px] font-black tracking-widest px-10 py-4 rounded-full hover:scale-105 transition-transform shadow-xl shadow-[#A8D0A6]/20"
+               className="bg-brand-primary hover:bg-brand-hover text-brand-on-primary text-[10px] font-black tracking-widest px-10 py-4 rounded-full hover:scale-105 transition-transform shadow-xl shadow-brand-primary/20"
              >
                {about.discoverMoreLabel}
              </motion.button>
@@ -178,37 +160,6 @@ export default function WhyChooseUs() {
              priority
            />
         </motion.div>
-      </div>
-
-      {/* Decorative Divider (Exact match to original screenshot) */}
-      <div className="max-w-[1400px] mx-auto mb-12">
-         <div className="w-full h-px bg-foreground/5 relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-1/4 h-full bg-[#A8D0A6]" />
-         </div>
-      </div>
-
-      {/* Bottom Section: Original 4-Column Feature Strip (Exact match to screenshot) */}
-      <div className="max-w-[1400px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-        {bottomFeatures.map((f, i) => (
-          <motion.div 
-            key={i}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="flex flex-col space-y-3"
-          >
-            <div className="flex items-center gap-3">
-               <div className="w-8 h-8 rounded-lg bg-[#A8D0A6] flex items-center justify-center shadow-sm">
-                  {f.icon}
-               </div>
-               <h3 className="text-xs sm:text-sm font-black tracking-tight text-foreground">{f.title}</h3>
-            </div>
-            <p className="text-[11px] text-foreground/60 leading-relaxed font-bold normal-case">
-              {f.desc}
-            </p>
-          </motion.div>
-        ))}
       </div>
 
     </section>

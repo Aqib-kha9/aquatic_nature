@@ -190,7 +190,7 @@ function SectionCard({
     return (
         <div className="rounded-2xl border border-foreground/10 bg-card overflow-hidden">
             <div className="flex items-start gap-3 px-5 py-4 border-b border-foreground/10">
-                <div className="w-9 h-9 rounded-xl bg-[#A8D0A6]/20 text-[#3f7d4f] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-brand-primary/20 text-brand-text flex items-center justify-center shrink-0">
                     {icon}
                 </div>
                 <div>
@@ -379,7 +379,7 @@ export default function SiteConfigPage() {
                     type="button"
                     onClick={load}
                     disabled={loading}
-                    className="inline-flex items-center gap-2 text-xs font-black tracking-wide uppercase text-[#3f7d4f] hover:underline disabled:opacity-50"
+                    className="inline-flex items-center gap-2 text-xs font-black tracking-wide uppercase text-brand-text hover:underline disabled:opacity-50"
                 >
                     <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
                     Refresh
@@ -392,7 +392,7 @@ export default function SiteConfigPage() {
                     className={[
                         "flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-bold",
                         noticeType === "success"
-                            ? "border-[#A8D0A6]/40 bg-[#A8D0A6]/10 text-[#3f7d4f]"
+                            ? "border-brand-primary/40 bg-brand-primary/10 text-brand-text"
                             : "border-red-400/40 bg-red-50 text-red-600",
                     ].join(" ")}
                 >
@@ -680,7 +680,7 @@ export default function SiteConfigPage() {
                     {/* Save bar */}
                     <div className="sticky bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-foreground/10 bg-card/95 backdrop-blur px-5 py-4 shadow-lg">
                         <div className="flex items-center gap-2 text-xs font-bold text-foreground/60">
-                            <ShieldCheck className="w-4 h-4 text-[#3f7d4f]" />
+                            <ShieldCheck className="w-4 h-4 text-brand-text" />
                             {doc
                                 ? "Changes are saved over the existing configuration."
                                 : "No configuration exists yet — this will create the first one."}
@@ -688,7 +688,7 @@ export default function SiteConfigPage() {
                         <Button
                             type="submit"
                             disabled={saving}
-                            className="h-10 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-xl text-xs font-black tracking-wide uppercase disabled:opacity-60"
+                            className="h-10 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-xl text-xs font-black tracking-wide uppercase disabled:opacity-60"
                         >
                             {saving ? (
                                 <Loader2 className="w-4 h-4 animate-spin mr-1.5" />

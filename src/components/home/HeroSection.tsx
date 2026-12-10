@@ -46,9 +46,9 @@ const heroSlidesFallback: HeroSlide[] = [
     fallbackVideoSrc: "/hero-fish.mp4",
     posterSrc: "/Aquacare All Type Aquariam Reletated Work/Picture57.jpg",
     ctaText: "AQUACULTURE SOLUTIONS",
-    ctaHref: "/products/aquacare",
-    moreText: "VIEW NETWORK",
-    moreHref: "/network",
+    ctaHref: "/verticals/aquacare",
+    moreText: "CONTACT US",
+    moreHref: "/contact",
   },
   {
     id: "03",
@@ -59,10 +59,10 @@ const heroSlidesFallback: HeroSlide[] = [
     videoSrc: "/hero-bioinput.mp4",
     fallbackVideoSrc: "/hero-bioinput.mp4",
     posterSrc: "/AQUATIC Nature Bio Input/Picture33.jpg",
-    ctaText: "BIO-INPUT CATALOG",
-    ctaHref: "/products/bio-inputs",
-    moreText: "EXPLORE PRODUCTS",
-    moreHref: "/products",
+    ctaText: "BIO-INPUT SOLUTIONS",
+    ctaHref: "/verticals/aquaxtract",
+    moreText: "EXPLORE VERTICALS",
+    moreHref: "/verticals",
   },
   {
     id: "04",
@@ -141,7 +141,7 @@ export default function HeroSection() {
             </h1>
 
             {/* Category Sub-label */}
-            <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.25em] sm:tracking-[0.35em] text-[#87CEFA] uppercase pt-2 pb-1">
+            <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.25em] sm:tracking-[0.35em] text-brand-secondary uppercase pt-2 pb-1">
               {slide.categoryLabel}
             </div>
 
@@ -223,7 +223,7 @@ export default function HeroSection() {
             <div className="shrink-0">
               <Link
                 href={slide.moreHref}
-                className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider underline underline-offset-8 hover:text-[#87CEFA] transition-colors"
+                className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider underline underline-offset-8 hover:text-brand-secondary transition-colors"
               >
                 {slide.moreText}
               </Link>

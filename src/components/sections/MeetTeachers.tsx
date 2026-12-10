@@ -78,19 +78,19 @@ function TeamCard({ member, index, onImageClick }: { member: TeamMember; index: 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ delay: index * 0.1, duration: 0.5 }}
-      className="flex flex-col group cursor-pointer"
+      className="flex flex-col items-center text-center group p-3.5 sm:p-6 rounded-[15px] border border-foreground/10 bg-foreground/[0.015] hover:border-brand-primary/60 hover:shadow-lg transition-all duration-300 h-full"
     >
-      {/* Portrait */}
+      {/* Compact Centered Portrait */}
       <div 
         onClick={onImageClick}
-        className="relative aspect-[4/5] rounded-[15px] overflow-hidden mb-4 bg-accent border border-foreground/5 group-hover:shadow-2xl transition-shadow duration-500 cursor-pointer"
+        className="relative w-20 h-20 sm:w-32 sm:h-32 rounded-[15px] overflow-hidden mb-3 sm:mb-4 bg-accent border border-foreground/10 group-hover:shadow-md transition-shadow duration-500 cursor-pointer shrink-0 mx-auto"
       >
         <Image
           src={member.image}
           alt={member.name}
           fill
           priority={index === 0}
-          sizes="(max-width: 768px) 50vw, 25vw"
+          sizes="(max-width: 640px) 80px, 128px"
           style={{ objectPosition: member.objectPosition ?? "center top" }}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
@@ -98,14 +98,14 @@ function TeamCard({ member, index, onImageClick }: { member: TeamMember; index: 
       </div>
 
       {/* Name & Role */}
-      <div className="space-y-1">
-        <h3 className="text-sm md:text-lg lg:text-2xl font-black tracking-tighter text-foreground leading-none">
+      <div className="space-y-1 sm:space-y-1.5 flex-1 flex flex-col items-center">
+        <h3 className="text-xs sm:text-base lg:text-lg font-black tracking-tight text-foreground leading-tight">
           {member.name}
         </h3>
-        <p className="text-[7px] sm:text-[9px] lg:text-xs font-black tracking-[0.2em] text-foreground/40 uppercase mt-1">
+        <p className="text-[8px] sm:text-[10px] lg:text-xs font-black tracking-[0.14em] sm:tracking-[0.18em] text-foreground/45 uppercase">
           {member.role}
         </p>
-        <p className="text-[7px] sm:text-[8px] lg:text-[10px] font-bold tracking-wider text-[#A8D0A6]/80 uppercase">
+        <p className="text-[8px] sm:text-[10px] font-bold tracking-wider text-brand-primary/90 uppercase max-w-[240px]">
           {member.qualification}
         </p>
       </div>
@@ -113,7 +113,7 @@ function TeamCard({ member, index, onImageClick }: { member: TeamMember; index: 
       {/* Read Bio Toggle */}
       <button
         onClick={() => setShowBio(!showBio)}
-        className="mt-2 inline-flex items-center gap-1 text-[10px] font-mono font-bold text-foreground/50 hover:text-[#A8D0A6] uppercase tracking-wider transition-colors w-fit"
+        className="mt-3 sm:mt-4 inline-flex items-center justify-center gap-1 text-[9px] sm:text-[10px] font-mono font-bold text-foreground/50 hover:text-brand-primary uppercase tracking-wider transition-colors"
       >
         {showBio ? "Hide Bio ↑" : "Read Bio →"}
       </button>
@@ -125,7 +125,7 @@ function TeamCard({ member, index, onImageClick }: { member: TeamMember; index: 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden text-[10px] sm:text-xs text-foreground/70 leading-relaxed font-medium mt-2 pt-2 border-t border-foreground/10"
+            className="overflow-hidden text-[10px] sm:text-xs text-foreground/70 leading-relaxed font-medium mt-3 pt-3 border-t border-foreground/10 text-left w-full"
           >
             {member.bio}
           </motion.p>
@@ -147,10 +147,10 @@ export default function MeetTeachers() {
       <div className="max-w-[1400px] mx-auto">
         
         {/* ── Branded Header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 lg:mb-20">
-          <div className="flex flex-col items-start space-y-4 lg:space-y-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-14">
+          <div className="flex flex-col items-start space-y-3">
              <div className="flex items-center gap-2">
-                <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+                <Sparkle className="w-4 h-4 text-brand-primary fill-brand-primary/30" />
                 <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">{meetHeader?.eyebrow ?? "OUR TEAM"}</span>
              </div>
              
@@ -158,10 +158,10 @@ export default function MeetTeachers() {
                initial={{ opacity: 0, y: 20 }}
                whileInView={{ opacity: 1, y: 0 }}
                viewport={{ once: true }}
-               className="text-4xl lg:text-7xl font-black tracking-tighter text-foreground leading-[0.9] uppercase"
+               className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-tighter text-foreground leading-[0.95] uppercase"
              >
                {meetHeader?.headingLine1 ?? "MEET OUR"} <br />
-               <span className="text-[#87CEFA] italic font-light lowercase">{meetHeader?.headingHighlight ?? "experienced "}</span>{meetHeader?.headingLine2 ?? "EXPERTS"}
+               <span className="text-brand-secondary italic font-light lowercase">{meetHeader?.headingHighlight ?? "experienced "}</span>{meetHeader?.headingLine2 ?? "EXPERTS"}
              </motion.h2>
           </div>
           
@@ -170,14 +170,14 @@ export default function MeetTeachers() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="relative lg:pb-4 border-l-2 border-[#A8D0A6] pl-4 max-w-md"
+            className="relative lg:pb-4 border-l-2 border-brand-primary pl-4 max-w-md"
           >
              <p className="text-xs lg:text-sm text-foreground/80 leading-relaxed font-light italic">
                {meetHeader?.quote ?? "“Our team of experienced leaders and specialists guide every vertical to deliver real ground impact across all districts.”"}
              </p>
              <Link 
                href={meetHeader?.viewHref ?? "/team"}
-               className="inline-flex items-center gap-2 mt-5 text-[10px] sm:text-xs font-mono font-black text-foreground hover:text-[#A8D0A6] uppercase tracking-widest transition-all border-b-2 border-transparent hover:border-[#A8D0A6] pb-0.5 w-fit group"
+               className="inline-flex items-center gap-2 mt-5 text-[10px] sm:text-xs font-mono font-black text-foreground hover:text-brand-primary uppercase tracking-widest transition-all border-b-2 border-transparent hover:border-brand-primary pb-0.5 w-fit group"
              >
                {meetHeader?.viewLabel ?? "VIEW FULL TEAM DIRECTORY"} <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
              </Link>
@@ -185,7 +185,7 @@ export default function MeetTeachers() {
         </div>
 
         {/* ── Portrait Grid ── */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6">
           {teamMembers.map((member, i) => (
             <TeamCard key={i} member={member} index={i} onImageClick={() => setSelectedImage(member.image)} />
           ))}
@@ -204,7 +204,7 @@ export default function MeetTeachers() {
             onClick={() => setSelectedImage(null)}
           >
             <button 
-              className="absolute top-6 right-6 text-white hover:text-[#A8D0A6] transition-colors"
+              className="absolute top-6 right-6 text-white hover:text-brand-primary transition-colors"
               onClick={() => setSelectedImage(null)}
             >
               <X className="w-8 h-8" />

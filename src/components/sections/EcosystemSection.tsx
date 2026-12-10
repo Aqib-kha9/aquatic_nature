@@ -50,8 +50,8 @@ const corePillars: CorePillar[] = [
     icon: Sprout,
     href: "/verticals",
     color: "bg-background",
-    borderColor: "border-foreground/10 hover:border-[#A8D0A6]/50",
-    iconColor: "text-[#A8D0A6]",
+    borderColor: "border-foreground/10 hover:border-brand-primary/50",
+    iconColor: "text-brand-primary",
   },
   {
     id: "02",
@@ -60,8 +60,8 @@ const corePillars: CorePillar[] = [
     icon: Leaf,
     href: "/verticals",
     color: "bg-background",
-    borderColor: "border-foreground/10 hover:border-[#A8D0A6]/50",
-    iconColor: "text-[#A8D0A6]",
+    borderColor: "border-foreground/10 hover:border-brand-primary/50",
+    iconColor: "text-brand-primary",
   },
   {
     id: "03",
@@ -70,8 +70,8 @@ const corePillars: CorePillar[] = [
     icon: Building2,
     href: "/verticals",
     color: "bg-background",
-    borderColor: "border-foreground/10 hover:border-[#A8D0A6]/50",
-    iconColor: "text-[#A8D0A6]",
+    borderColor: "border-foreground/10 hover:border-brand-primary/50",
+    iconColor: "text-brand-primary",
   },
   {
     id: "04",
@@ -80,8 +80,8 @@ const corePillars: CorePillar[] = [
     icon: Users,
     href: "/verticals",
     color: "bg-background",
-    borderColor: "border-foreground/10 hover:border-[#A8D0A6]/50",
-    iconColor: "text-[#A8D0A6]",
+    borderColor: "border-foreground/10 hover:border-brand-primary/50",
+    iconColor: "text-brand-primary",
   },
   {
     id: "05",
@@ -90,8 +90,8 @@ const corePillars: CorePillar[] = [
     icon: FileText,
     href: "/verticals",
     color: "bg-background",
-    borderColor: "border-foreground/10 hover:border-[#A8D0A6]/50",
-    iconColor: "text-[#A8D0A6]",
+    borderColor: "border-foreground/10 hover:border-brand-primary/50",
+    iconColor: "text-brand-primary",
   },
   {
     id: "06",
@@ -100,8 +100,8 @@ const corePillars: CorePillar[] = [
     icon: Beaker,
     href: "/verticals",
     color: "bg-background",
-    borderColor: "border-foreground/10 hover:border-[#A8D0A6]/50",
-    iconColor: "text-[#A8D0A6]",
+    borderColor: "border-foreground/10 hover:border-brand-primary/50",
+    iconColor: "text-brand-primary",
   },
 ];
 
@@ -143,7 +143,7 @@ export default function EcosystemSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-card border-t-[6px] border-t-[#A8D0A6] border-x border-b border-foreground/15 shadow-xl shadow-foreground/5 rounded-2xl p-8 sm:p-10 max-w-3xl text-center relative z-20 flex flex-col items-center w-full"
+          className="bg-card border-t-[6px] border-t-brand-primary border-x border-b border-foreground/15 shadow-xl shadow-foreground/5 rounded-2xl p-8 sm:p-10 max-w-3xl text-center relative z-20 flex flex-col items-center w-full"
         >
           <div className="w-24 sm:w-32 h-auto mb-6">
             <img
@@ -156,13 +156,13 @@ export default function EcosystemSection() {
           <h4 className="text-xs font-mono font-bold tracking-[0.3em] uppercase text-foreground/50 mb-2">
             Our Ecosystem
           </h4>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#101827] dark:text-white tracking-tighter leading-tight capitalize">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-brand-dark dark:text-white tracking-tighter leading-tight capitalize">
             Six Core Pillars & <br /> Company Work Performance
           </h2>
         </motion.div>
 
         {/* --- VERTICAL TRUNK LINE (Connecting Top to Branches) --- */}
-        <div className="w-[3px] h-12 lg:h-16 bg-gradient-to-b from-[#A8D0A6] to-foreground/20 relative z-10" />
+        <div className="w-[3px] h-12 lg:h-16 bg-gradient-to-b from-brand-primary to-foreground/20 relative z-10" />
 
         {/* --- BRANCHING FLOWCHART LEVEL --- */}
         <div className="w-full relative mt-[-2px]">
@@ -184,7 +184,7 @@ export default function EcosystemSection() {
               >
 
                 {/* Vertical Drop Line to Each Node (Desktop Only) */}
-                <div className="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-[3px] h-8 bg-foreground/20 opacity-50 group-hover:bg-[#A8D0A6] group-hover:opacity-100 transition-colors" />
+                <div className="hidden lg:block absolute top-0 left-1/2 -translate-x-1/2 w-[3px] h-8 bg-foreground/20 opacity-50 group-hover:bg-brand-primary group-hover:opacity-100 transition-colors" />
 
                 {/* Vertical Drop Line (Mobile/Tablet Only) - connects each node in stack */}
                 <div className="block lg:hidden w-[3px] h-8 bg-foreground/20 opacity-50 mb-2" />

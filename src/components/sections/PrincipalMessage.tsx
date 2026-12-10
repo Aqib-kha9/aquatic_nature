@@ -3,8 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ArrowRight, Quote, UserCheck, ChevronDown, ChevronUp } from "lucide-react";
-import Link from "next/link";
+import { Sparkles, Quote } from "lucide-react";
 import { useCollection } from "@/lib/useContent";
 
 interface PrincipalSectionContent {
@@ -23,8 +22,8 @@ interface PrincipalSectionContent {
   hideBioLabel: string;
   footerName: string;
   footerTitle: string;
-  connectLabel: string;
-  connectHref: string;
+  connectLabel?: string;
+  connectHref?: string;
 }
 
 const principalFallback: PrincipalSectionContent = {
@@ -75,7 +74,7 @@ export default function PrincipalMessage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end p-6 lg:p-8">
             <div className="flex flex-col text-white space-y-1">
-              <span className="text-[#A8D0A6] font-mono font-black text-[10px] uppercase tracking-[0.25em]">
+              <span className="text-brand-primary font-mono font-black text-[10px] uppercase tracking-[0.25em]">
                 {principal.overlayLabel}
               </span>
               <h3 className="font-extrabold text-xl lg:text-2xl text-white">
@@ -84,7 +83,7 @@ export default function PrincipalMessage() {
               <p className="text-white/80 font-mono text-xs font-semibold uppercase tracking-wider">
                 {principal.role}
               </p>
-              <p className="text-[#87CEFA] font-mono text-[11px] font-bold">
+              <p className="text-brand-secondary font-mono text-[11px] font-bold">
                 {principal.credential}
               </p>
             </div>
@@ -95,7 +94,7 @@ export default function PrincipalMessage() {
         <div className="lg:col-span-7 flex flex-col items-start space-y-6">
 
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+            <Sparkles className="w-4 h-4 text-brand-primary fill-brand-primary/30" />
             <span className="text-xs font-mono font-extrabold tracking-[0.25em] text-foreground/50 uppercase">
               {principal.eyebrow}
             </span>
@@ -108,7 +107,7 @@ export default function PrincipalMessage() {
             className="text-3xl lg:text-5xl font-black tracking-tight text-foreground leading-[1.05]"
           >
             Comprehensive Solutions <br />
-            <span className="text-[#87CEFA] italic font-light lowercase">in agri & rural</span> Development
+            <span className="text-brand-secondary italic font-light lowercase">in agri & rural</span> Development
           </motion.h2>
 
           {/* Core Vision Quote Box */}
@@ -117,9 +116,9 @@ export default function PrincipalMessage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="relative pl-6 py-3 border-l-4 border-[#A8D0A6] bg-foreground/[0.02] rounded-r-[15px] w-full"
+            className="relative pl-6 py-3 border-l-4 border-brand-primary bg-foreground/[0.02] rounded-r-[15px] w-full"
           >
-            <Quote className="w-5 h-5 text-[#A8D0A6] mb-2 opacity-60" />
+            <Quote className="w-5 h-5 text-brand-primary mb-2 opacity-60" />
             <p className="text-xs sm:text-sm text-foreground/90 italic font-medium leading-relaxed">
               &ldquo;{principal.visionQuote}&rdquo;
             </p>
@@ -129,7 +128,7 @@ export default function PrincipalMessage() {
           <div>
             <button
               onClick={() => setShowBio(!showBio)}
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-foreground/60 hover:text-[#A8D0A6] uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-foreground/60 hover:text-brand-primary uppercase tracking-wider transition-colors"
             >
               {showBio ? "Hide Bio ↑" : "Read Bio →"}
             </button>
@@ -163,16 +162,10 @@ export default function PrincipalMessage() {
               <span className="text-base lg:text-lg font-extrabold text-foreground">
                 {principal.footerName}
               </span>
-              <span className="text-xs font-mono font-bold text-[#87CEFA] uppercase tracking-wider mt-0.5">
+              <span className="text-xs font-mono font-bold text-brand-secondary uppercase tracking-wider mt-0.5">
                 {principal.footerTitle}
               </span>
             </div>
-
-            <Link href={principal.connectHref}>
-              <button className="bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] text-xs font-black tracking-widest px-8 py-3.5 rounded-full transition-transform hover:scale-105 shadow-xl shadow-[#A8D0A6]/20 flex items-center gap-2 uppercase shrink-0">
-                {principal.connectLabel} <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </Link>
           </motion.div>
 
         </div>

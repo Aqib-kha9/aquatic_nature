@@ -32,8 +32,6 @@ const CONTENT_COLLECTIONS: Array<{ collection: string; label: string }> = [
     { collection: "sections", label: "Sections" },
     { collection: "timelineEvents", label: "Timeline Events" },
     { collection: "teamMembers", label: "Team Members" },
-    { collection: "products", label: "Products" },
-    { collection: "brands", label: "Brands" },
     { collection: "servicePillars", label: "Service Pillars" },
     { collection: "verticals", label: "Verticals" },
     { collection: "coreValues", label: "Core Values" },
@@ -43,9 +41,11 @@ const CONTENT_COLLECTIONS: Array<{ collection: string; label: string }> = [
     { collection: "locations", label: "Locations" },
     { collection: "operationalClusters", label: "Operational Clusters" },
     { collection: "galleryItems", label: "Gallery Items" },
+    { collection: "blogs", label: "Blogs & Categories" },
     { collection: "testimonials", label: "Testimonials" },
     { collection: "faqs", label: "FAQs" },
     { collection: "clients", label: "Clients" },
+    { collection: "projects", label: "Projects" },
     { collection: "jobs", label: "Jobs" },
 ];
 
@@ -149,7 +149,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                         className={cn(
                             "flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-colors",
                             isActive(item)
-                                ? "bg-[#A8D0A6]/20 text-foreground"
+                                ? "bg-brand-primary/20 text-foreground"
                                 : "text-foreground/60 hover:bg-foreground/5 hover:text-foreground"
                         )}
                     >
@@ -267,7 +267,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                         <span className="text-xs font-bold text-foreground/60 hidden sm:block">
                             {username ? `@${username}` : "…"}
                         </span>
-                        <div className="w-8 h-8 rounded-full bg-[#87CEFA]/20 text-[#101827] flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-brand-secondary/20 text-brand-dark flex items-center justify-center">
                             <Settings className="w-4 h-4 text-[#2c6fa8]" />
                         </div>
                     </div>

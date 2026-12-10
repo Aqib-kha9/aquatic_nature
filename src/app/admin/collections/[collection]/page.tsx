@@ -311,7 +311,7 @@ export default function CollectionAdminPage() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             placeholder="Search…"
-                            className="w-48 sm:w-56 bg-background border border-foreground/10 rounded-xl h-10 pl-9 pr-3 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors"
+                            className="w-48 sm:w-56 bg-background border border-foreground/10 rounded-xl h-10 pl-9 pr-3 text-xs font-medium focus:outline-none focus:border-brand-primary transition-colors"
                         />
                     </div>
                     <button
@@ -325,7 +325,7 @@ export default function CollectionAdminPage() {
                     <Button
                         type="button"
                         onClick={openCreate}
-                        className="h-10 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-xl text-xs font-black tracking-wide uppercase"
+                        className="h-10 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-xl text-xs font-black tracking-wide uppercase"
                     >
                         <Plus className="w-4 h-4 mr-1.5" /> New
                     </Button>
@@ -333,7 +333,7 @@ export default function CollectionAdminPage() {
             </div>
 
             {notice && (
-                <div className="rounded-xl border border-[#A8D0A6]/40 bg-[#A8D0A6]/10 px-4 py-3 text-sm font-bold text-[#3f7d4f]">
+                <div className="rounded-xl border border-brand-primary/40 bg-brand-primary/10 px-4 py-3 text-sm font-bold text-brand-text">
                     {notice}
                 </div>
             )}
@@ -358,7 +358,7 @@ export default function CollectionAdminPage() {
                             <button
                                 type="button"
                                 onClick={openCreate}
-                                className="mt-3 text-xs font-black uppercase tracking-wide text-[#3f7d4f] hover:underline"
+                                className="mt-3 text-xs font-black uppercase tracking-wide text-brand-text hover:underline"
                             >
                                 Create the first document
                             </button>
@@ -402,7 +402,7 @@ export default function CollectionAdminPage() {
                                                 <button
                                                     type="button"
                                                     onClick={() => openEdit(doc)}
-                                                    className="w-8 h-8 rounded-lg border border-foreground/10 flex items-center justify-center text-foreground/60 hover:text-[#3f7d4f] hover:border-[#A8D0A6]/50 transition-colors"
+                                                    className="w-8 h-8 rounded-lg border border-foreground/10 flex items-center justify-center text-foreground/60 hover:text-brand-text hover:border-brand-primary/50 transition-colors"
                                                     aria-label="Edit"
                                                 >
                                                     <Pencil className="w-3.5 h-3.5" />
@@ -470,7 +470,7 @@ export default function CollectionAdminPage() {
                         >
                             <div className="p-5 overflow-y-auto">
                                 {schema?.createHint && !editing && (
-                                    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-[#A8D0A6]/40 bg-[#A8D0A6]/10 px-4 py-3 text-xs font-semibold text-[#3f7d4f]">
+                                    <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-brand-primary/40 bg-brand-primary/10 px-4 py-3 text-xs font-semibold text-brand-text">
                                         <Info className="w-4 h-4 shrink-0 mt-0.5" />
                                         {schema.createHint}
                                     </div>
@@ -509,7 +509,7 @@ export default function CollectionAdminPage() {
                                 <Button
                                     type="submit"
                                     disabled={saving}
-                                    className="h-10 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-xl text-xs font-black tracking-wide uppercase disabled:opacity-60"
+                                    className="h-10 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-xl text-xs font-black tracking-wide uppercase disabled:opacity-60"
                                 >
                                     {saving ? (
                                         <Loader2 className="w-4 h-4 animate-spin mr-1.5" />

@@ -15,11 +15,9 @@ import {
     ChevronDown,
     Clock,
     Sparkle,
-    ArrowRight,
     HelpCircle,
     CheckCircle2
 } from "lucide-react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
@@ -67,7 +65,7 @@ export default function ContactPage() {
                     <div className="lg:col-span-7 space-y-3 sm:space-y-4">
 
                         {/* CATEGORY SUB-LABEL (EXACT MATCHING ABOUT/TEAM HERO) */}
-                        <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-[#A8D0A6] uppercase pt-4 sm:pt-2">
+                        <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-brand-primary uppercase pt-4 sm:pt-2">
                             GET IN TOUCH & CORPORATE HEADQUARTERS
                         </div>
 
@@ -77,7 +75,7 @@ export default function ContactPage() {
                         </h1>
 
                         {/* LINE 2: DRIVING RURAL INNOVATION. */}
-                        <h2 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[#A8D0A6] tracking-tight leading-tight sm:whitespace-nowrap">
+                        <h2 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-brand-primary tracking-tight leading-tight sm:whitespace-nowrap">
                             Driving Rural Innovation.
                         </h2>
 
@@ -106,38 +104,28 @@ export default function ContactPage() {
 
                 </div>
 
-                {/* ── QUICK CONTACT ACTION SNAPSHOT BAR (MATCHING ABOUT PAGE) ── */}
+                {/* ── STATS SNAPSHOT BAR UNDER HERO SECTION (MATCHING NETWORK PAGE) ── */}
                 <div className="py-2 sm:py-3 mt-8 sm:mt-12 font-mono">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-6 rounded-[15px] border border-foreground/10">
 
-                        <a href="tel:07554481984" className="group hover:text-[#A8D0A6] transition-colors">
-                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest flex items-center gap-1.5">
-                                <Phone className="w-3 h-3 text-[#A8D0A6]" /> DIRECT HELPLINE
-                            </span>
-                            <span className="text-xs sm:text-sm font-black uppercase text-foreground group-hover:text-[#A8D0A6]">0755-4481984</span>
-                        </a>
-
-                        <a href="mailto:support@aquaticnature.in" className="group hover:text-[#A8D0A6] transition-colors">
-                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest flex items-center gap-1.5">
-                                <Mail className="w-3 h-3 text-[#A8D0A6]" /> EMAIL INQUIRIES
-                            </span>
-                            <span className="text-xs sm:text-sm font-black uppercase text-foreground group-hover:text-[#A8D0A6] truncate block">support@aquaticnature.in</span>
-                        </a>
-
                         <div>
-                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest flex items-center gap-1.5">
-                                <Clock className="w-3 h-3 text-[#A8D0A6]" /> WORKING HOURS
-                            </span>
-                            <span className="text-xs sm:text-sm font-black uppercase text-[#A8D0A6]">MON - SAT (09:30 - 18:30)</span>
+                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest">ACTIVE STATES</span>
+                            <span className="text-xs sm:text-sm font-black uppercase text-foreground">6 STATES</span>
                         </div>
 
                         <div>
-                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest flex items-center gap-1.5">
-                                <MapPin className="w-3 h-3 text-[#A8D0A6]" /> PAN-INDIA OFFICES
-                            </span>
-                            <Link href="/network" className="text-xs sm:text-sm font-black uppercase text-foreground hover:text-[#87CEFA] flex items-center gap-1">
-                                <span>VIEW 13 HUBS</span> <ArrowRight className="w-3.5 h-3.5 text-[#87CEFA]" />
-                            </Link>
+                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest">DISTRICTS REACHED</span>
+                            <span className="text-xs sm:text-sm font-black uppercase text-foreground">25+ DISTRICTS</span>
+                        </div>
+
+                        <div>
+                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest">REGISTERED OFFICES &amp; HUBS</span>
+                            <span className="text-xs sm:text-sm font-black uppercase text-brand-primary">13 HUBS</span>
+                        </div>
+
+                        <div>
+                            <span className="block text-[9px] sm:text-[10px] font-black uppercase text-foreground/50 tracking-widest">FARMERS IMPACTED</span>
+                            <span className="text-xs sm:text-sm font-black uppercase text-brand-primary">50,000+ FARMERS</span>
                         </div>
 
                     </div>
@@ -156,7 +144,7 @@ export default function ContactPage() {
                         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                             <div className="space-y-3 max-w-2xl">
                                 <div className="flex items-center gap-2">
-                                    <Sparkles className="w-4 h-4 text-[#A8D0A6]" />
+                                    <Sparkles className="w-4 h-4 text-brand-primary" />
                                     <span className="text-[10px] sm:text-xs font-black tracking-[0.3em] text-foreground/50 uppercase">CONTACT US & HEADQUARTERS</span>
                                 </div>
 
@@ -166,7 +154,7 @@ export default function ContactPage() {
                                     viewport={{ once: true }}
                                     className="text-3xl lg:text-5xl font-black tracking-tight text-foreground leading-tight uppercase font-hero-heading"
                                 >
-                                    Get in Touch With <span className="text-[#87CEFA] italic font-light lowercase font-sans">AQUATIC Nature</span>
+                                    Get in Touch With <span className="text-brand-secondary italic font-light lowercase font-sans">AQUATIC Nature</span>
                                 </motion.h2>
 
                                 <p className="text-foreground/80 font-medium text-xs sm:text-sm leading-relaxed font-mono ">
@@ -182,16 +170,16 @@ export default function ContactPage() {
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-background font-black text-xs hover:opacity-90 transition-all shadow-md uppercase tracking-wider"
                                 >
-                                    <MapPin className="w-4 h-4 text-[#87CEFA]" /> Google Map Location <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                                    <MapPin className="w-4 h-4 text-brand-secondary" /> Google Map Location <ExternalLink className="w-3.5 h-3.5 opacity-60" />
                                 </a>
 
                                 <a
                                     href="https://wa.me/9107554481984"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#A8D0A6] text-[#101827] font-black text-xs hover:bg-[#96c494] transition-all shadow-md uppercase tracking-wider"
+                                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-primary text-brand-on-primary font-black text-xs hover:bg-brand-hover transition-all shadow-md uppercase tracking-wider"
                                 >
-                                    <MessageCircle className="w-4 h-4 fill-[#101827]" /> WhatsApp Support
+                                    <MessageCircle className="w-4 h-4 fill-brand-dark" /> WhatsApp Support
                                 </a>
                             </div>
                         </div>
@@ -200,7 +188,7 @@ export default function ContactPage() {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 font-mono">
 
                             <div className="flex items-start gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shrink-0 text-[#101827] dark:text-[#A8D0A6]">
+                                <div className="w-10 h-10 rounded-full bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center shrink-0 text-brand-dark dark:text-brand-primary">
                                     <MapPin className="w-5 h-5" />
                                 </div>
                                 <div className="space-y-1">
@@ -212,7 +200,7 @@ export default function ContactPage() {
                             </div>
 
                             <div className="flex items-start gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#87CEFA]/20 border border-[#87CEFA]/40 flex items-center justify-center shrink-0 text-[#87CEFA]">
+                                <div className="w-10 h-10 rounded-full bg-brand-secondary/20 border border-brand-secondary/40 flex items-center justify-center shrink-0 text-brand-secondary">
                                     <Phone className="w-5 h-5" />
                                 </div>
                                 <div className="space-y-1">
@@ -224,7 +212,7 @@ export default function ContactPage() {
                             </div>
 
                             <div className="flex items-start gap-4">
-                                <div className="w-10 h-10 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shrink-0 text-[#101827] dark:text-[#A8D0A6]">
+                                <div className="w-10 h-10 rounded-full bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center shrink-0 text-brand-dark dark:text-brand-primary">
                                     <Mail className="w-5 h-5" />
                                 </div>
                                 <div className="space-y-1">
@@ -253,7 +241,7 @@ export default function ContactPage() {
                                 referrerPolicy="no-referrer-when-downgrade"
                             />
                             <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-md border border-foreground/15 px-4 py-2 rounded-full pointer-events-none flex items-center gap-2 shadow-md">
-                                <MapPin className="w-4 h-4 text-[#87CEFA]" />
+                                <MapPin className="w-4 h-4 text-brand-secondary" />
                                 <span className="text-xs font-mono font-bold text-foreground uppercase">Bhopal Headquarters Map</span>
                             </div>
                         </div>
@@ -265,13 +253,13 @@ export default function ContactPage() {
                             <div className="flex items-center p-1 bg-foreground/5 border border-foreground/10 rounded-full w-fit">
                                 <button
                                     onClick={() => setActiveForm("enquiry")}
-                                    className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "enquiry" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
+                                    className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "enquiry" ? "bg-brand-primary text-brand-on-primary shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
                                 >
                                     General Enquiry
                                 </button>
                                 <button
                                     onClick={() => setActiveForm("project")}
-                                    className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "project" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
+                                    className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "project" ? "bg-brand-primary text-brand-on-primary shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
                                 >
                                     Project / Partnership Proposal
                                 </button>
@@ -303,20 +291,20 @@ export default function ContactPage() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-foreground/15 mb-8">
                     <div className="max-w-[600px] space-y-3">
                         <div className="flex items-center gap-2 mb-1">
-                            <HelpCircle className="w-4 h-4 text-[#A8D0A6]" />
+                            <HelpCircle className="w-4 h-4 text-brand-primary" />
                             <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase font-mono">
                                 HELP DESK & FAQ
                             </span>
                         </div>
                         <h2 className="text-3xl lg:text-5xl font-black text-foreground tracking-tighter leading-tight font-hero-heading">
-                            Frequently <span className="text-[#87CEFA] italic font-light lowercase font-sans">Asked </span> Questions
+                            Frequently <span className="text-brand-secondary italic font-light lowercase font-sans">Asked </span> Questions
                         </h2>
                         <p className="text-xs lg:text-sm text-foreground/60 leading-relaxed font-mono font-medium ">
                             Quick answers regarding DPR consultancy, student internships, bio-inputs, and FMCG dealerships.
                         </p>
                     </div>
 
-                    <div className="border-l-2 border-[#A8D0A6] pl-4 max-w-md shrink-0 font-mono">
+                    <div className="border-l-2 border-brand-primary pl-4 max-w-md shrink-0 font-mono">
                         <p className="text-xs sm:text-sm text-foreground/80 italic font-light leading-relaxed">
                             “Have specific technical questions about government schemes or bio-hatchery setup? Explore answers below or call our help desk.”
                         </p>
@@ -340,7 +328,7 @@ export default function ContactPage() {
                                     <h3 className="text-sm sm:text-base font-black font-heading text-foreground leading-snug">
                                         {faq.q}
                                     </h3>
-                                    <div className={`w-8 h-8 rounded-full border flex items-center justify-center transition-transform shrink-0 ${isOpen ? "rotate-180 bg-[#A8D0A6] text-[#101827] border-[#A8D0A6]" : "border-foreground/20 text-foreground"
+                                    <div className={`w-8 h-8 rounded-full border flex items-center justify-center transition-transform shrink-0 ${isOpen ? "rotate-180 bg-brand-primary text-brand-on-primary border-brand-primary" : "border-foreground/20 text-foreground"
                                         }`}>
                                         <ChevronDown className="w-4 h-4 stroke-[2.5]" />
                                     </div>
@@ -364,24 +352,6 @@ export default function ContactPage() {
                     })}
                 </div>
 
-            </section>
-
-            {/* ── 4. CTA BANNER ── */}
-            <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 pt-4 sm:pt-6 font-mono">
-                <div className="p-6 sm:p-12 rounded-[15px] bg-[#101827] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl border border-foreground/10">
-                    <div className="space-y-2">
-                        <h3 className="text-xl sm:text-3xl font-black font-heading text-[#A8D0A6]">Ready To Start Your Project?</h3>
-                        <p className="text-xs sm:text-sm text-[#F0FDF4]/70 font-bold tracking-wider max-w-xl leading-relaxed">
-                            Explore our Pan-India operational map or connect with our Bhopal Regional Office.
-                        </p>
-                    </div>
-                    <Link
-                        href="/network"
-                        className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-mono font-black text-xs tracking-widest uppercase transition-transform hover:scale-105 shadow-lg shrink-0 flex items-center justify-center gap-2 text-center"
-                    >
-                        <span>VIEW NETWORK MAP</span> <ArrowRight className="w-4 h-4" />
-                    </Link>
-                </div>
             </section>
 
         </main>
@@ -464,7 +434,7 @@ function EnquiryForm() {
                 </div>
                 <select
                     name="subject"
-                    className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer uppercase"
+                    className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-brand-primary appearance-none cursor-pointer uppercase"
                     defaultValue=""
                     required
                 >
@@ -487,7 +457,7 @@ function EnquiryForm() {
                     required
                     placeholder="How can AQUATIC Nature help you?"
                     rows={4}
-                    className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50 uppercase"
+                    className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-brand-primary transition-colors resize-none placeholder:text-foreground/50 uppercase"
                 />
             </div>
 
@@ -495,7 +465,7 @@ function EnquiryForm() {
                 <p className="text-[11px] font-mono text-red-500 font-bold">{error}</p>
             )}
 
-            <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
+            <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
                 {sending ? "Sending..." : <>Send Message <Send className="ml-2 w-4 h-4 stroke-[2.5]" /></>}
             </Button>
         </form>
@@ -567,7 +537,7 @@ function ProjectForm() {
                     </div>
                     <select
                         name="projectType"
-                        className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer uppercase"
+                        className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-brand-primary appearance-none cursor-pointer uppercase"
                         defaultValue="dpr"
                         required
                     >
@@ -587,7 +557,7 @@ function ProjectForm() {
                     required
                     placeholder="Describe your Project Proposal / DPR Requirements / Partnership Scope..."
                     rows={4}
-                    className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50 uppercase"
+                    className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-brand-primary transition-colors resize-none placeholder:text-foreground/50 uppercase"
                 />
             </div>
 
@@ -595,7 +565,7 @@ function ProjectForm() {
                 <p className="text-[11px] font-mono text-red-500 font-bold">{error}</p>
             )}
 
-            <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
+            <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
                 {sending ? "Submitting..." : <>Submit Project Proposal <Send className="ml-2 w-4 h-4 stroke-[2.5]" /></>}
             </Button>
 
@@ -609,7 +579,7 @@ function ProjectForm() {
 function Input({ name, placeholder, icon, type = "text", required = false }: { name?: string, placeholder: string, icon: React.ReactNode, type?: string, required?: boolean }) {
     return (
         <div className="relative group font-mono">
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 group-focus-within:text-[#A8D0A6] transition-colors">
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 group-focus-within:text-brand-primary transition-colors">
                 {icon}
             </div>
             <input
@@ -617,7 +587,7 @@ function Input({ name, placeholder, icon, type = "text", required = false }: { n
                 type={type}
                 required={required}
                 placeholder={placeholder}
-                className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-4 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] transition-all placeholder:text-foreground/50 uppercase"
+                className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-4 text-xs font-semibold text-foreground focus:outline-none focus:border-brand-primary transition-all placeholder:text-foreground/50 uppercase"
             />
         </div>
     );

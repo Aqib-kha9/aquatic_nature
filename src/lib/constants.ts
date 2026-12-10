@@ -44,12 +44,16 @@ export const COLLECTIONS = {
   operationalClusters: "operationalClusters",
   /** Gallery items (home strip + full page). */
   galleryItems: "galleryItems",
+  /** Blogs, publications, research papers & dynamic blog categories. */
+  blogs: "blogs",
   /** Home testimonials. */
   testimonials: "testimonials",
   /** Contact + home FAQ. */
   faqs: "faqs",
   /** Existing client rows for the clients marquee. */
   clients: "clients",
+  /** Ongoing and completed projects shown on the home page. */
+  projects: "projects",
   /** Careers listings. */
   jobs: "jobs",
   /** Submissions inbox (enquiries / job applications / portal applications). */
@@ -83,9 +87,11 @@ export const PUBLIC_COLLECTIONS = new Set<string>([
   COLLECTIONS.locations,
   COLLECTIONS.operationalClusters,
   COLLECTIONS.galleryItems,
+  COLLECTIONS.blogs,
   COLLECTIONS.testimonials,
   COLLECTIONS.faqs,
   COLLECTIONS.clients,
+  COLLECTIONS.projects,
   COLLECTIONS.jobs,
 ])
 

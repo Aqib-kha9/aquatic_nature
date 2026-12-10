@@ -56,8 +56,8 @@ export const aboutSection: AboutSectionContent = {
   missionShort: "Empowering farmers, women & youth while supporting government initiatives through sustainable ground execution.",
   missionFull:
     "To provide comprehensive solutions in agriculture, aquaculture, and rural development while empowering farmers, women, and youth, and assisting government initiatives through professional impact assessment, monitoring, and sustainable implementation.",
-  imageSrc: "/AQUATIC Finance & Development Pvt. Ltd/Picture50.jpg",
-  imageAlt: "AQUATIC Nature About Us",
+  imageSrc: "/images/about-aquatic-nature.jpg",
+  imageAlt: "AQUATIC Nature sustainable agriculture and aquaculture field operations",
   bottomFeatures: [
     {
       icon: "BookOpen",
@@ -319,6 +319,7 @@ export interface OngoingProject {
   location: string;
   img: string;
   highlights: string[];
+  status?: "ongoing" | "completed";
 }
 
 export const ongoingProjects: OngoingProject[] = [
@@ -328,8 +329,9 @@ export const ongoingProjects: OngoingProject[] = [
     title: "Women Training Center – Airajpur",
     desc: "Established a Women Training Center at Airajpur, focusing on skill development, livelihood enhancement and entrepreneurship for rural women.",
     location: "Airajpur",
-    img: "/Incubation Center/Picture147.jpg",
-    highlights: ["Women Entrepreneurship", "Livelihood Training", "Skill Certification"]
+    img: "/images/project_placeholder.svg",
+    highlights: ["Women Entrepreneurship", "Livelihood Training", "Skill Certification"],
+    status: "ongoing"
   },
   {
     id: 2,
@@ -337,8 +339,9 @@ export const ongoingProjects: OngoingProject[] = [
     title: "Impact Assessment – Jal Jeevan Mission (Bhabhra Block)",
     desc: "Conducting a comprehensive impact assessment study in Bhabhra Block under the Jal Jeevan Mission, evaluating service delivery, community outcomes and sustainability.",
     location: "Bhabhra Block",
-    img: "/AQUACONS Baseline Survey & Monitoring/Picture14.jpg",
-    highlights: ["Service Delivery Study", "Community Outcomes", "Water Sustainability"]
+    img: "/images/project_placeholder.svg",
+    highlights: ["Service Delivery Study", "Community Outcomes", "Water Sustainability"],
+    status: "ongoing"
   },
   {
     id: 3,
@@ -346,8 +349,9 @@ export const ongoingProjects: OngoingProject[] = [
     title: "Community & Rural Development Initiative – Atul Gramin Prakriti, Maihar",
     desc: "Actively working with Atul Gramin Prakriti, Maihar on community-based natural resource management and rural development activities.",
     location: "Maihar",
-    img: "/Farmer Traning & Visit/Picture152.jpg",
-    highlights: ["Natural Resource Mgmt", "Rural Development", "Community Action"]
+    img: "/images/project_placeholder.svg",
+    highlights: ["Natural Resource Mgmt", "Rural Development", "Community Action"],
+    status: "ongoing"
   },
   {
     id: 4,
@@ -355,8 +359,9 @@ export const ongoingProjects: OngoingProject[] = [
     title: "Internship Certification Program",
     desc: "Launched structured Internship Certification, ensuring standardized learning outcomes, skill validation and professional recognition for participating students.",
     location: "AQUATIC AgriX",
-    img: "/Agri ex (Farmer Natural Farming traning)/Picture26.jpg",
-    highlights: ["Skill Validation", "Standardized Learning", "Student Recognition"]
+    img: "/images/project_placeholder.svg",
+    highlights: ["Skill Validation", "Standardized Learning", "Student Recognition"],
+    status: "ongoing"
   },
   {
     id: 5,
@@ -364,8 +369,9 @@ export const ongoingProjects: OngoingProject[] = [
     title: "DPR Development & Project Planning",
     desc: "Currently engaged in 10 Detailed Project Report (DPR) assignments across agriculture, fisheries, livelihood and rural development sectors.",
     location: "AQUACONS",
-    img: "/AQUACONS Baseline Survey & Monitoring/Picture15.jpg",
-    highlights: ["10 DPR Assignments", "Fisheries & Livelihood", "Technical Planning"]
+    img: "/images/project_placeholder.svg",
+    highlights: ["10 DPR Assignments", "Fisheries & Livelihood", "Technical Planning"],
+    status: "ongoing"
   },
   {
     id: 6,
@@ -373,14 +379,79 @@ export const ongoingProjects: OngoingProject[] = [
     title: "Fisheries & Women Livelihood Impact Assessment",
     desc: "Conducting impact assessment of women livelihood activities in collaboration with the Fisheries Department, focusing on income generation, skill enhancement and sustainability.",
     location: "Fisheries Vertical",
-    img: "/Fisheries Tranning/Picture103.jpg",
-    highlights: ["Fisheries Dept Advisory", "Income Generation", "Skill Enhancement"]
+    img: "/images/project_placeholder.svg",
+    highlights: ["Fisheries Dept Advisory", "Income Generation", "Skill Enhancement"],
+    status: "ongoing"
+  }
+];
+
+export const completedProjects: OngoingProject[] = [
+  {
+    id: 101,
+    tag: "Consultancy & DPR",
+    title: "Institutional Consultancy for 15 NGOs, 10 FPOs & 20+ SHGs",
+    desc: "Completed end-to-end project planning, Detailed Project Report (DPR) preparation, impact assessment, and SOP development for partner organizations.",
+    location: "AQUACONS • 49+ Districts",
+    img: "/images/project_placeholder.svg",
+    highlights: ["15 NGOs & 10 FPOs", "20+ SHGs Supported", "DPR & SOP Reporting"],
+    status: "completed"
+  },
+  {
+    id: 102,
+    tag: "Research & M&E",
+    title: "23+ Baseline Survey & Impact Assessment Studies",
+    desc: "Delivered evidence-based baseline surveys, mid-term reviews, and monitoring & evaluation reports across rural development and government schemes.",
+    location: "Madhya Pradesh",
+    img: "/images/project_placeholder.svg",
+    highlights: ["23+ Studies Completed", "Baseline Surveys", "Evidence-Based M&E"],
+    status: "completed"
+  },
+  {
+    id: 103,
+    tag: "Skill & Agriculture",
+    title: "Natural Farming Demo Sites & Farmer Training (2,000+ Farmers)",
+    desc: "Conducted field demonstrations, natural farming workshops, and capacity-building programs reaching 2,000+ farmers and 570+ students.",
+    location: "AQUATIC AgriX",
+    img: "/images/project_placeholder.svg",
+    highlights: ["2,000+ Farmers Reached", "570+ Students Trained", "Natural Farming Demos"],
+    status: "completed"
+  },
+  {
+    id: 104,
+    tag: "Sustainable Inputs",
+    title: "Bundelkhand Bio-Input & Soil Health Program",
+    desc: "Supplied eco-friendly bio-inputs, organic soil conditioners, and soil testing guidance to improve crop productivity across the Bundelkhand belt.",
+    location: "Bundelkhand Region",
+    img: "/images/project_placeholder.svg",
+    highlights: ["Organic Bio-Inputs", "Soil Health Guidance", "Improved Crop Yields"],
+    status: "completed"
+  },
+  {
+    id: 105,
+    tag: "Women Enterprise",
+    title: "Mahima ALF Women-Led Food Processing Launch (7+ Products)",
+    desc: "Established women-led food processing operations and launched 7+ nutritious, hygienic value-added food products with market linkages.",
+    location: "Bhopal, MP",
+    img: "/images/project_placeholder.svg",
+    highlights: ["7+ Food Products", "Women-Led Unit", "Nutrition & Packaging"],
+    status: "completed"
+  },
+  {
+    id: 106,
+    tag: "Aquatic Solutions",
+    title: "950+ Aquarium Design & Aquatic Health Installations",
+    desc: "Completed 950+ custom aquarium design, installation, maintenance, and aquatic health advisory projects for homes, offices, and institutions.",
+    location: "AQUATIC AquaCare",
+    img: "/images/project_placeholder.svg",
+    highlights: ["950+ Services Delivered", "Homes & Institutions", "Aquatic Health Care"],
+    status: "completed"
   }
 ];
 
 export const eventsHeader = {
   eyebrow: "PROJECTS & PROGRAMS",
   headingLine1: "Ongoing Projects",
+  completedHeadingLine1: "Completed Projects",
   headingLine2: "& Strategic Activities"
 } as const;
 

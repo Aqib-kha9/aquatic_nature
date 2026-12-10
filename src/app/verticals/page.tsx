@@ -18,6 +18,7 @@ import {
   X
 } from "lucide-react";
 import Link from "next/link";
+import { VERTICAL_NAV_GROUPS } from "@/data/verticalDetails";
 
 interface Vertical {
   id: string;
@@ -179,21 +180,21 @@ export default function VerticalsPage() {
   const [SUBSIDIARIES] = useCollection<Vertical>("verticals", {}, SUBSIDIARIESFallback);
   const [CORE_VALUES] = useCollection<CoreValue>("coreValues", {}, CORE_VALUESFallback);
 
-  // Filter pills derived from the seeded category values (first-appearance order —
-  // identical to the previously hardcoded list: Consultancy, Product & FMCG,
-  // Aquaculture, Rural & Finance, Skill & Education, Impact & NGO).
   const categories = [
     "ALL",
-    ...SUBSIDIARIES.reduce<string[]>((acc, sub) => {
-      if (!acc.includes(sub.category)) acc.push(sub.category);
-      return acc;
-    }, [])
+    ...VERTICAL_NAV_GROUPS.map((g) => g.label),
   ];
 
-  const filteredSubsidiaries =
+  const visibleGroups = (
     selectedCategory === "ALL"
-      ? SUBSIDIARIES
-      : SUBSIDIARIES.filter((sub) => sub.category === selectedCategory);
+      ? VERTICAL_NAV_GROUPS
+      : VERTICAL_NAV_GROUPS.filter((g) => g.label === selectedCategory)
+  ).map((group) => ({
+    ...group,
+    verticals: group.items
+      .map((navItem) => SUBSIDIARIES.find((sub) => sub.slug === navItem.slug))
+      .filter((v): v is Vertical => Boolean(v)),
+  }));
 
   return (
     <main className="min-h-screen bg-background text-foreground font-heading pt-24 sm:pt-20 pb-16 sm:pb-20 overflow-hidden">
@@ -206,7 +207,7 @@ export default function VerticalsPage() {
           <div className="lg:col-span-7 space-y-3 sm:space-y-4">
 
             {/* CATEGORY SUB-LABEL */}
-            <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-[#A8D0A6] uppercase pt-4 sm:pt-2">
+            <div className="text-[10px] sm:text-xs md:text-sm font-hero-heading font-extrabold tracking-[0.2em] sm:tracking-[0.3em] text-brand-primary uppercase pt-4 sm:pt-2">
               AQUATIC NATURE ECOSYSTEM & 11 VERTICALS
             </div>
 
@@ -216,7 +217,7 @@ export default function VerticalsPage() {
             </h1>
 
             {/* LINE 2: SUSTAINABLE IMPACT. */}
-            <h2 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-[#A8D0A6] tracking-tight leading-tight sm:whitespace-nowrap">
+            <h2 className="font-heading font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-brand-primary tracking-tight leading-tight sm:whitespace-nowrap">
               Sustainable Impact.
             </h2>
 
@@ -253,7 +254,7 @@ export default function VerticalsPage() {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-foreground/15">
           <div>
-            <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-[#87CEFA] uppercase">
+            <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-brand-secondary uppercase">
               PORTFOLIO BRANDS
             </span>
             <h2 className="text-2xl sm:text-5xl font-black tracking-tight font-heading text-foreground mt-1">
@@ -268,7 +269,7 @@ export default function VerticalsPage() {
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider transition-all ${selectedCategory === cat
-                  ? "bg-[#A8D0A6] text-[#101827] shadow-sm"
+                  ? "bg-brand-primary text-brand-on-primary shadow-sm"
                   : "bg-foreground/5 text-foreground/70 hover:bg-foreground/10"
                   }`}
               >
@@ -278,85 +279,129 @@ export default function VerticalsPage() {
           </div>
         </div>
 
-        {/* Full-Width Magazine Editorial Rows */}
-        <div className="divide-y divide-foreground/10 border-b border-foreground/10 font-mono">
-          {filteredSubsidiaries.map((item, idx) => {
-            const logoText = item.logo || "AQN";
-
-            return (
-              <div
-                key={item.id}
-                className="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start hover:bg-foreground/[0.015] transition-colors px-2 group"
-              >
-                {/* Left Column (3 Cols): Index + Logo Emblem + Category */}
-                <div className="lg:col-span-3 space-y-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-base font-black text-[#A8D0A6]">
-                      {idx < 9 ? `0${idx + 1}` : idx + 1}
+        {/* Grouped Category Bento Containers + Side-by-Side Vertical Cards */}
+        <div className="space-y-8 pt-8">
+          {visibleGroups.map((group, groupIdx) => (
+            <div
+              key={group.id}
+              className="rounded-[20px] border border-foreground/10 bg-foreground/[0.015] p-5 sm:p-7 space-y-6"
+            >
+              {/* Category Group Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-foreground/10">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-brand-primary text-brand-on-primary text-[10px] font-mono font-black uppercase tracking-wider">
+                      {String(groupIdx + 1).padStart(2, "0")}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#A8D0A6]/20 text-[#101827] dark:text-[#A8D0A6] font-mono font-black text-[9px] uppercase">
-                      {item.category}
+                    <span className="text-[10px] font-mono font-black uppercase tracking-[0.22em] text-foreground/50">
+                      CATEGORY
                     </span>
                   </div>
-
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
-                    <div
-                      onClick={() => logoText.startsWith("/") && setActiveLogo(logoText)}
-                      className={`w-24 h-24 sm:w-32 sm:h-32 flex items-center justify-center font-mono font-black text-xs shrink-0 transition-transform relative ${logoText.startsWith("/") ? "cursor-pointer hover:scale-105" : "group-hover:scale-105"}`}
-                    >
-                      {logoText.startsWith("/") ? (
-                        <img src={logoText} alt={item.name} className="w-full h-full object-contain drop-shadow-sm" />
-                      ) : (
-                        <div className="w-full h-full rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shadow-sm">
-                          <span className="text-[#101827]">{logoText}</span>
-                        </div>
-                      )}
-                    </div>
-                    <div className="space-y-1">
-                      <span className="text-[10px] font-mono font-bold text-foreground/40 block uppercase tracking-widest">BRAND UNIT</span>
-                      <span className="text-xs sm:text-sm font-mono font-bold text-[#87CEFA] uppercase tracking-wide leading-tight">{item.subtitle}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Middle Column (6 Cols): Brand Title & Full Narrative Description */}
-                <div className="lg:col-span-6 space-y-2">
-                  <h3 className="text-2xl sm:text-4xl font-black tracking-tight font-heading text-foreground group-hover:text-[#87CEFA] transition-colors leading-tight">
-                    {item.name}
+                  <h3 className="text-xl sm:text-3xl font-black font-heading text-foreground tracking-tight">
+                    {group.label}
                   </h3>
-
-                  <p className="text-xs sm:text-sm font-mono text-foreground/80 tracking-wide leading-relaxed font-medium text-justify">
-                    {item.description}
+                  <p className="text-xs sm:text-sm text-foreground/65 font-medium">
+                    {group.description}
                   </p>
                 </div>
 
-                {/* Right Column (3 Cols): Focus Area Tags + Product CTA Link */}
-                <div className="lg:col-span-3 space-y-3">
-                  <span className="text-[9px] font-mono font-black uppercase text-foreground/40 block tracking-widest">KEY FOCUS AREAS</span>
-                  <div className="flex flex-wrap gap-1">
-                    {item.focusAreas.map((fa) => (
-                      <span key={fa} className="text-[9px] font-bold uppercase px-2.5 py-1 rounded bg-foreground/5 text-foreground/80 border border-foreground/5">
-                        {fa}
-                      </span>
-                    ))}
-                  </div>
+                <span className="px-3.5 py-1.5 rounded-full bg-background border border-foreground/10 text-[10px] font-mono font-black uppercase text-foreground/75 shrink-0 self-start sm:self-auto">
+                  {group.verticals.length} {group.verticals.length === 1 ? "Vertical" : "Verticals"}
+                </span>
+              </div>
 
-                  {(item.id === "nariva-foods" || item.id === "mahima-alf" || item.id === "aquaxtract" || item.id === "aquatic-aquacare") && (
-                    <div className="pt-2">
+              {/* Side-by-Side Vertical Cards Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {group.verticals.map((item, idx) => {
+                  const logoText = item.logo || "AQN";
+                  const navMeta = group.items.find((n) => n.slug === item.slug);
+
+                  return (
+                    <div
+                      key={`${group.id}-${item.id}`}
+                      className="group rounded-[16px] bg-background border border-foreground/10 hover:border-brand-primary hover:shadow-xl transition-all duration-300 p-5 flex flex-col justify-between gap-5"
+                    >
+                      <div className="space-y-4">
+                        {/* Card Top: Logo + Title */}
+                        <div className="flex items-start gap-3.5">
+                          <div
+                            onClick={() => logoText.startsWith("/") && setActiveLogo(logoText)}
+                            className={`w-14 h-14 rounded-xl border border-foreground/10 bg-foreground/[0.02] p-1.5 flex items-center justify-center shrink-0 ${logoText.startsWith("/") ? "cursor-pointer hover:scale-105 transition-transform" : ""}`}
+                          >
+                            {logoText.startsWith("/") ? (
+                              <img src={logoText} alt={item.name} className="w-full h-full object-contain" />
+                            ) : (
+                              <span className="text-xs font-mono font-black text-brand-dark">{logoText}</span>
+                            )}
+                          </div>
+
+                          <div className="min-w-0 flex-1 space-y-0.5">
+                            <span className="text-[9px] font-mono font-black uppercase tracking-widest text-foreground/45 block">
+                              {String(idx + 1).padStart(2, "0")} • {group.label}
+                            </span>
+                            <Link href={`/verticals/${item.slug}`} className="block">
+                              <h4 className="text-lg sm:text-xl font-black font-heading text-foreground group-hover:text-brand-text dark:group-hover:text-brand-primary transition-colors leading-tight">
+                                {item.name}
+                              </h4>
+                            </Link>
+                            <p className="text-[11px] font-mono font-bold text-brand-secondary leading-snug">
+                              {item.subtitle}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Description */}
+                        <p className="text-xs text-foreground/75 leading-relaxed font-medium">
+                          {item.description}
+                        </p>
+
+                        {/* Focus Areas */}
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.focusAreas.map((fa) => (
+                            <span
+                              key={fa}
+                              className="text-[9px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full bg-foreground/5 text-foreground/75 border border-foreground/10"
+                            >
+                              {fa}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Sub-divisions (e.g. AQUACONS Consultancy Services) */}
+                        {navMeta?.subLinks && navMeta.subLinks.length > 0 && (
+                          <div className="pt-2 border-t border-foreground/10 space-y-1.5">
+                            <span className="text-[9px] font-mono font-black uppercase tracking-wider text-foreground/45 block">
+                              Practice Divisions
+                            </span>
+                            <div className="flex flex-wrap gap-1.5">
+                              {navMeta.subLinks.map((sub) => (
+                                <Link
+                                  key={sub.href}
+                                  href={sub.href}
+                                  className="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-brand-primary/15 hover:bg-brand-primary text-foreground hover:text-brand-on-primary transition-colors"
+                                >
+                                  {sub.label}
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Bottom Action Button */}
                       <Link
-                        href={`/products/${item.slug}`}
-                        className="text-xs font-mono font-black text-[#87CEFA] hover:text-[#A8D0A6] inline-flex items-center gap-1.5 uppercase transition-colors"
+                        href={`/verticals/${item.slug}`}
+                        className="w-full py-2.5 px-4 rounded-xl bg-brand-primary/15 hover:bg-brand-primary text-foreground hover:text-brand-on-primary text-xs font-mono font-black uppercase tracking-wider flex items-center justify-between transition-all"
                       >
-                        <span>VIEW PRODUCTS</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>Explore Vertical</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </Link>
                     </div>
-                  )}
-                </div>
-
+                  );
+                })}
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
 
       </section>
@@ -364,7 +409,7 @@ export default function VerticalsPage() {
       {/* ── 4. CORE VALUES ── */}
       <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 py-8 sm:py-12 border-t border-foreground/10 font-mono">
         <div className="text-center max-w-2xl mx-auto space-y-2 mb-8 sm:mb-12">
-          <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-[#A8D0A6] uppercase">ECOSYSTEM VALUES</span>
+          <span className="text-[10px] sm:text-xs font-mono font-black tracking-[0.25em] text-brand-primary uppercase">ECOSYSTEM VALUES</span>
           <h2 className="text-2xl sm:text-5xl font-black tracking-tight font-heading text-foreground">
             Our Foundation & Principles
           </h2>
@@ -373,29 +418,11 @@ export default function VerticalsPage() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 font-mono">
           {CORE_VALUES.map((cv) => (
             <div key={cv.title} className="p-5 sm:p-6 rounded-[15px] bg-foreground/[0.02] border border-foreground/10 text-center space-y-2">
-              <HeartHandshake className="w-6 h-6 text-[#A8D0A6] mx-auto" />
+              <HeartHandshake className="w-6 h-6 text-brand-primary mx-auto" />
               <h3 className="text-sm sm:text-base font-black font-heading text-foreground">{cv.title}</h3>
               <p className="text-[10px] sm:text-[11px] text-foreground/60 font-bold tracking-wider leading-relaxed">{cv.desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ── CTA BANNER ── */}
-      <section className="max-w-[1400px] mx-auto px-3 sm:px-4 lg:px-2 pt-4 sm:pt-6">
-        <div className="p-6 sm:p-12 rounded-[15px] bg-[#101827] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl border border-foreground/10 font-mono">
-          <div className="space-y-2">
-            <h3 className="text-xl sm:text-3xl font-black font-heading text-[#A8D0A6]">Partner With Our Verticals</h3>
-            <p className="text-xs sm:text-sm text-[#F0FDF4]/70 font-bold tracking-wider max-w-xl leading-relaxed">
-              Inquire about DPR preparation, SHG incubation, bio-input supply, or products distribution.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] font-mono font-black text-xs tracking-widest uppercase transition-transform hover:scale-105 shadow-lg shrink-0 flex items-center justify-center gap-2 text-center"
-          >
-            <span>GET IN TOUCH</span> <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
       </section>
 

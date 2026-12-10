@@ -396,7 +396,7 @@ function FieldControl({
                     <select
                         value={toStr(value)}
                         onChange={(e) => onChange(e.target.value)}
-                        className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors"
+                        className="h-9 w-full rounded-lg border border-input bg-background px-2.5 text-xs font-medium focus:outline-none focus:border-brand-primary transition-colors"
                     >
                         <option value="">—</option>
                         {(field.options ?? []).map((o) => (
@@ -417,8 +417,8 @@ function FieldControl({
                         aria-checked={on}
                         onClick={() => onChange(!on)}
                         className={cn(
-                            "relative h-6 w-11 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A8D0A6]",
-                            on ? "bg-[#A8D0A6]" : "bg-foreground/20"
+                            "relative h-6 w-11 shrink-0 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary",
+                            on ? "bg-brand-primary" : "bg-foreground/20"
                         )}
                     >
                         <span

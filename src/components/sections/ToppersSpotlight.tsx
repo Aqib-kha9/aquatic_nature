@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Sparkle, ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { Sparkle, CheckCircle2, ChevronRight } from "lucide-react";
 import { useCollection } from "@/lib/useContent";
 
 interface AchievementItem {
@@ -105,7 +104,7 @@ export default function ToppersSpotlight() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 lg:gap-8 mb-10 lg:mb-16">
           <div className="flex flex-col items-start space-y-3">
             <div className="flex items-center gap-2">
-              <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+              <Sparkle className="w-4 h-4 text-brand-primary fill-brand-primary/30" />
               <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">{toppersHeader?.eyebrow ?? "COMPANY ACHIEVEMENTS"}</span>
             </div>
 
@@ -116,7 +115,7 @@ export default function ToppersSpotlight() {
               className="text-3xl lg:text-6xl font-black tracking-tight text-foreground leading-[1.05]"
             >
               {toppersHeader?.headingLine1 ?? "Company Achievements"} <br />
-              <span className="text-[#87CEFA] italic font-light">{toppersHeader?.headingLine2 ?? "& Impact Summary"}</span>
+              <span className="text-brand-secondary italic font-light">{toppersHeader?.headingLine2 ?? "& Impact Summary"}</span>
             </motion.h2>
           </div>
 
@@ -125,7 +124,7 @@ export default function ToppersSpotlight() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="border-l-2 border-[#A8D0A6] pl-4 max-w-md shrink-0"
+            className="border-l-2 border-brand-primary pl-4 max-w-md shrink-0"
           >
             <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed font-light italic">
               &ldquo;AQUATIC Nature Private Limited has consistently delivered impactful solutions across agriculture, aquaculture, skill development, women empowerment and rural entrepreneurship through its integrated ecosystem.&rdquo;
@@ -142,7 +141,7 @@ export default function ToppersSpotlight() {
                 key={item.id}
                 onClick={() => setActiveIdx(i)}
                 className={`rounded-[15px] border transition-all duration-300 overflow-hidden ${isExpanded
-                    ? "bg-background border-[#A8D0A6] shadow-lg"
+                    ? "bg-background border-brand-primary shadow-lg"
                     : "bg-background border-foreground/10 hover:border-foreground/20"
                   }`}
               >
@@ -150,7 +149,7 @@ export default function ToppersSpotlight() {
                 <div className="p-3.5 flex items-center justify-between gap-3 cursor-pointer">
                   <div className="flex items-center gap-3">
                     <span className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black shrink-0 ${isExpanded
-                        ? "bg-[#A8D0A6] text-[#101827]"
+                        ? "bg-brand-primary text-brand-on-primary"
                         : "bg-foreground/5 text-foreground/40"
                       }`}>
                       {item.id}
@@ -167,10 +166,10 @@ export default function ToppersSpotlight() {
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-[#87CEFA]/15 text-[#87CEFA] border border-[#87CEFA]/30">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-brand-secondary/15 text-brand-secondary border border-brand-secondary/30">
                       {item.metric}
                     </span>
-                    <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? "rotate-90 text-[#A8D0A6]" : "text-foreground/30"
+                    <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${isExpanded ? "rotate-90 text-brand-primary" : "text-foreground/30"
                       }`} />
                   </div>
                 </div>
@@ -202,7 +201,7 @@ export default function ToppersSpotlight() {
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
                         {item.highlights.map((h, idx) => (
                           <span key={idx} className="text-[10px] font-semibold text-foreground/80 bg-foreground/5 border border-foreground/10 px-2 py-0.5 rounded-full flex items-center gap-1">
-                            <CheckCircle2 className="w-3 h-3 text-[#A8D0A6]" />
+                            <CheckCircle2 className="w-3 h-3 text-brand-primary" />
                             <span>{h}</span>
                           </span>
                         ))}
@@ -213,12 +212,6 @@ export default function ToppersSpotlight() {
               </div>
             );
           })}
-
-          <Link href="#contact" className="pt-2 block">
-            <button className="w-full bg-[#A8D0A6] text-[#101827] text-xs font-black tracking-widest px-6 py-3.5 rounded-full shadow-lg flex items-center justify-center gap-2 uppercase">
-              PARTNER ON DEVELOPMENT PROJECTS <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-            </button>
-          </Link>
         </div>
 
         {/* ── DESKTOP LAYOUT (Clean Editorial 2-Column Split Canvas) ── */}
@@ -250,7 +243,7 @@ export default function ToppersSpotlight() {
                   <span className="bg-background/90 backdrop-blur-md border border-foreground/15 px-4 py-1.5 rounded-full text-xs font-mono font-black uppercase text-foreground shadow-sm">
                     Milestone {activeItem.id} / {activeItem.unit}
                   </span>
-                  <span className="bg-[#A8D0A6] text-[#101827] font-mono text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
+                  <span className="bg-brand-primary text-brand-on-primary font-mono text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
                     {activeItem.tag}
                   </span>
                 </div>
@@ -259,7 +252,7 @@ export default function ToppersSpotlight() {
                 <div className="relative z-10 p-5">
                   <div className="p-5 rounded-[15px] bg-background/90 backdrop-blur-xl border border-foreground/15 shadow-xl space-y-2">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="text-2xl sm:text-3xl font-black text-[#87CEFA] tracking-tight block leading-none">
+                      <span className="text-2xl sm:text-3xl font-black text-brand-secondary tracking-tight block leading-none">
                         {activeItem.metric}
                       </span>
                       <span className="text-[10px] font-mono font-bold uppercase text-foreground/50 tracking-wider">
@@ -278,7 +271,7 @@ export default function ToppersSpotlight() {
                     <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-foreground/10">
                       {activeItem.highlights.map((h, idx) => (
                         <span key={idx} className="text-xs font-semibold text-foreground/80 bg-foreground/5 border border-foreground/10 px-2.5 py-1 rounded-full flex items-center gap-1.5">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#A8D0A6]" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-brand-primary" />
                           <span>{h}</span>
                         </span>
                       ))}
@@ -299,13 +292,13 @@ export default function ToppersSpotlight() {
                   onClick={() => setActiveIdx(i)}
                   onMouseEnter={() => setActiveIdx(i)}
                   className={`group cursor-pointer py-3 px-4 rounded-[15px] border transition-all duration-300 flex items-center justify-between gap-3 ${isSelected
-                      ? "bg-background border-[#A8D0A6] shadow-md shadow-[#A8D0A6]/10 translate-x-1"
+                      ? "bg-background border-brand-primary shadow-md shadow-brand-primary/10 translate-x-1"
                       : "bg-background border-foreground/10 hover:border-foreground/20"
                     }`}
                 >
                   <div className="flex items-center gap-3">
                     <span className={`w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-black transition-all shrink-0 ${isSelected
-                        ? "bg-[#A8D0A6] text-[#101827] shadow-sm"
+                        ? "bg-brand-primary text-brand-on-primary shadow-sm"
                         : "bg-foreground/5 text-foreground/40 group-hover:text-foreground/70"
                       }`}>
                       {item.id}
@@ -324,24 +317,17 @@ export default function ToppersSpotlight() {
 
                   <div className="flex items-center gap-2 shrink-0">
                     <span className={`text-[10px] sm:text-xs font-black px-3 py-1 rounded-full transition-all ${isSelected
-                        ? "bg-[#87CEFA] text-[#101827] shadow-sm font-black"
-                        : "bg-foreground/5 text-[#87CEFA] border border-foreground/10"
+                        ? "bg-brand-secondary text-brand-on-primary shadow-sm font-black"
+                        : "bg-foreground/5 text-brand-secondary border border-foreground/10"
                       }`}>
                       {item.metric}
                     </span>
-                    <ChevronRight className={`w-3.5 h-3.5 transition-transform ${isSelected ? "translate-x-1 text-[#A8D0A6]" : "text-foreground/30"
+                    <ChevronRight className={`w-3.5 h-3.5 transition-transform ${isSelected ? "translate-x-1 text-brand-primary" : "text-foreground/30"
                       }`} />
                   </div>
                 </div>
               );
             })}
-
-            {/* General Partner Action CTA Button */}
-            <Link href="#contact" className="pt-1 block">
-              <button className="w-full bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] text-xs font-black tracking-widest px-8 py-3.5 rounded-full transition-transform hover:scale-[1.01] shadow-lg shadow-[#A8D0A6]/20 flex items-center justify-center gap-3 uppercase">
-                PARTNER ON DEVELOPMENT PROJECTS <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-              </button>
-            </Link>
           </div>
 
         </div>

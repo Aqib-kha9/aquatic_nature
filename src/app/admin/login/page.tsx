@@ -96,7 +96,7 @@ function LoginForm() {
                                 placeholder="Username"
                                 autoComplete="username"
                                 required
-                                className="w-full bg-background border border-foreground/10 rounded-xl h-12 pl-11 pr-4 text-sm font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors"
+                                className="w-full bg-background border border-foreground/10 rounded-xl h-12 pl-11 pr-4 text-sm font-medium focus:outline-none focus:border-brand-primary transition-colors"
                             />
                         </div>
 
@@ -110,7 +110,7 @@ function LoginForm() {
                                 placeholder="Password"
                                 autoComplete="current-password"
                                 required
-                                className="w-full bg-background border border-foreground/10 rounded-xl h-12 pl-11 pr-4 text-sm font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors"
+                                className="w-full bg-background border border-foreground/10 rounded-xl h-12 pl-11 pr-4 text-sm font-medium focus:outline-none focus:border-brand-primary transition-colors"
                             />
                         </div>
 
@@ -121,7 +121,7 @@ function LoginForm() {
                         <Button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full h-12 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-xl text-xs font-black tracking-widest uppercase shadow-lg transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                            className="w-full h-12 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-xl text-xs font-black tracking-widest uppercase shadow-lg transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                         >
                             {isSubmitting ? "Signing in..." : "Sign in"}{" "}
                             <LogIn className="ml-2 w-4 h-4" />

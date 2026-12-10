@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -28,6 +28,19 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
 function ChromeInner({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const isAdmin = pathname.startsWith("/admin");
+
+    useEffect(() => {
+        try {
+            const saved = localStorage.getItem("aquaticnature-brand-theme");
+            if (saved === "logo") {
+                document.documentElement.setAttribute("data-brand-theme", "logo");
+            } else {
+                document.documentElement.removeAttribute("data-brand-theme");
+            }
+        } catch {
+            // ignore storage errors
+        }
+    }, []);
 
     return (
         <>

@@ -47,21 +47,9 @@ export const homeGrowthEvents: HomeGrowthEvent[] = [
     placement: "home"
   },
   {
-    year: "2024",
-    title: "Brand Identity Updated",
-    desc: "Company logo and brand identity were redesigned to reflect growth, innovation and ecosystem-based development approach.",
-    placement: "home"
-  },
-  {
     year: "April 2025",
     title: "AQUATIC AgriX Launched",
     desc: "Student internship and training vertical AQUATIC AgriX established to promote skill development and practical exposure for youth and farmers.",
-    placement: "home"
-  },
-  {
-    year: "September 2025",
-    title: "Mahima ALF Enterprises Started",
-    desc: "Women-led food processing unit launched, focusing on nutritious, value-added food products and rural livelihoods.",
     placement: "home"
   },
   {

@@ -36,7 +36,7 @@ export default function VirtualTour() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
-              <Sparkle className="w-4 h-4 text-[#A8D0A6] fill-[#A8D0A6]/30" />
+              <Sparkle className="w-4 h-4 text-brand-primary fill-brand-primary/30" />
               <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">{tour.eyebrow}</span>
             </div>
             <h2 className="text-3xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-foreground">
@@ -63,7 +63,7 @@ export default function VirtualTour() {
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
           
           <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 z-10 text-white">
-            <span className="bg-[#A8D0A6] text-[#101827] text-[10px] font-mono font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-3 inline-block">
+            <span className="bg-brand-primary text-brand-on-primary text-[10px] font-mono font-bold uppercase tracking-widest px-4 py-2 rounded-full mb-3 inline-block">
               {tour.cardBadge}
             </span>
             <p className="font-extrabold text-xl md:text-3xl leading-tight">

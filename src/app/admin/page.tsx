@@ -26,8 +26,8 @@ interface Kpi {
 }
 
 const SUMMARY_COLLECTIONS = [
-    { collection: "products", label: "Products", href: "/admin/collections/products", icon: <Package className="w-5 h-5" />, accent: "bg-[#A8D0A6]/20 text-[#3f7d4f]" },
-    { collection: "teamMembers", label: "Team Members", href: "/admin/collections/teamMembers", icon: <Users className="w-5 h-5" />, accent: "bg-[#87CEFA]/20 text-[#2c6fa8]" },
+    { collection: "projects", label: "Projects", href: "/admin/collections/projects", icon: <Package className="w-5 h-5" />, accent: "bg-brand-primary/20 text-brand-text" },
+    { collection: "teamMembers", label: "Team Members", href: "/admin/collections/teamMembers", icon: <Users className="w-5 h-5" />, accent: "bg-brand-secondary/20 text-[#2c6fa8]" },
     { collection: "galleryItems", label: "Gallery Items", href: "/admin/collections/galleryItems", icon: <Images className="w-5 h-5" />, accent: "bg-[#e8c9a0]/20 text-[#9a6b2f]" },
     { collection: "jobs", label: "Open Jobs", href: "/admin/collections/jobs", icon: <Briefcase className="w-5 h-5" />, accent: "bg-[#d4a8d0]/20 text-[#8a3f8a]" },
 ];
@@ -92,7 +92,7 @@ export default function AdminDashboardPage() {
                 </div>
                 <Link
                     href="/admin/submissions"
-                    className="inline-flex items-center gap-2 text-xs font-black tracking-wide uppercase text-[#3f7d4f] hover:underline"
+                    className="inline-flex items-center gap-2 text-xs font-black tracking-wide uppercase text-brand-text hover:underline"
                 >
                     <Inbox className="w-4 h-4" />
                     {pendingCount > 0 ? `${pendingCount} unread submission${pendingCount === 1 ? "" : "s"}` : "Open inbox"}
@@ -142,7 +142,7 @@ export default function AdminDashboardPage() {
                     </h2>
                     <Link
                         href="/admin/submissions"
-                        className="text-xs font-bold text-[#3f7d4f] hover:underline"
+                        className="text-xs font-bold text-brand-text hover:underline"
                     >
                         View all
                     </Link>
@@ -170,7 +170,7 @@ export default function AdminDashboardPage() {
                                     key={String(s.id ?? "")}
                                     className="flex items-center gap-4 px-5 py-3.5 hover:bg-foreground/5 transition-colors"
                                 >
-                                    <div className="w-9 h-9 rounded-full bg-[#A8D0A6]/20 text-[#3f7d4f] flex items-center justify-center shrink-0">
+                                    <div className="w-9 h-9 rounded-full bg-brand-primary/20 text-brand-text flex items-center justify-center shrink-0">
                                         <span className="text-xs font-black uppercase">
                                             {name.slice(0, 2) || "?"}
                                         </span>

@@ -764,6 +764,39 @@ export const FORM_SCHEMAS: Record<string, CollectionFormSchema> = {
     metaKeys: ["kind"],
   },
 
+  blogs: {
+    collection: "blogs",
+    title: "Blogs & Categories",
+    description: "Blog posts, publications, research papers and dynamic navigation categories.",
+    discriminator: {
+      key: "kind",
+      map: {
+        blogDirectory: [
+          f("categories", "Categories", "list"),
+          ORDER,
+          ACTIVE,
+        ],
+      },
+    },
+    fields: [
+      ID(),
+      f("slug", "Slug", "text"),
+      f("title", "Title", "text"),
+      f("category", "Category", "text"),
+      f("excerpt", "Excerpt", "textarea", { rows: 2 }),
+      f("content", "Full Content", "textarea", { rows: 6 }),
+      f("coverImage", "Cover Image", "image"),
+      f("attachmentUrl", "Attachment / PDF URL", "text"),
+      f("author", "Author", "text"),
+      f("publishedDate", "Published Date", "text"),
+      f("readTime", "Read Time", "text"),
+      f("featured", "Featured", "toggle"),
+      ORDER,
+      ACTIVE,
+    ],
+    metaKeys: ["kind"],
+  },
+
   testimonials: {
     collection: "testimonials",
     title: "Testimonials",
@@ -827,6 +860,30 @@ export const FORM_SCHEMAS: Record<string, CollectionFormSchema> = {
       f("fallbackLabel", "Fallback Label", "text", { hint: "Shown if the logo fails to load." }),
       ORDER,
     ],
+  },
+
+  projects: {
+    collection: "projects",
+    title: "Projects",
+    description: "Ongoing and completed projects displayed on the home page.",
+    fields: [
+      ID(),
+      f("status", "Project Status", "select", {
+        options: [
+          { value: "ongoing", label: "Ongoing" },
+          { value: "completed", label: "Completed" },
+        ],
+      }),
+      f("tag", "Tag / Category", "text", { placeholder: "e.g. Women Livelihood" }),
+      f("title", "Title", "text"),
+      f("location", "Location / Vertical", "text", { placeholder: "e.g. Bhopal, MP" }),
+      f("desc", "Description", "textarea", { rows: 3 }),
+      f("img", "Project Image", "image"),
+      f("highlights", "Highlights", "list"),
+      ORDER,
+      ACTIVE,
+    ],
+    metaKeys: ["status"],
   },
 
   jobs: {

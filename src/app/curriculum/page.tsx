@@ -16,13 +16,13 @@ export default function CurriculumPage() {
  animate={{ opacity: 1, y: 0 }}
  className="flex flex-col items-center text-center space-y-6"
  >
- <div className="flex items-center gap-2 px-5 py-2 bg-[#87CEFA]/15 rounded-full border border-[#87CEFA]/30">
- <Building2 className="w-4 h-4 text-[#87CEFA]" />
- <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#87CEFA]">ECOSYSTEM ARCHITECTURE</span>
+ <div className="flex items-center gap-2 px-5 py-2 bg-brand-secondary/15 rounded-full border border-brand-secondary/30">
+ <Building2 className="w-4 h-4 text-brand-secondary" />
+ <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-secondary">ECOSYSTEM ARCHITECTURE</span>
  </div>
  <h1 className="text-4xl md:text-7xl lg:text-8xl font-black tracking-tight text-foreground">
  Integrated Verticals <br />
- <span className="text-[#87CEFA] italic font-light">& Strategic Branches</span>
+ <span className="text-brand-secondary italic font-light">& Strategic Branches</span>
  </h1>
  <p className="text-foreground/70 font-medium max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
  Central Entity: AQUATIC Nature Private Limited. Delivering end-to-end impact in agriculture, fisheries, bio-inputs, finance, and food processing.
@@ -39,7 +39,7 @@ export default function CurriculumPage() {
  title="AQUACONS"
  subtitle="Policy, Project & Business Consultancy"
  desc="Government & NGO project consultancy, Detailed Project Reports (DPRs), Concept Notes, SOPs, CSR Advisory & Impact Assessment. Consulted for 15 NGOs, 10 FPOs & 20+ SHGs."
- icon={<Building2 className="w-8 h-8 text-[#101827]" />}
+ icon={<Building2 className="w-8 h-8 text-brand-dark" />}
  bullets={["DPR & SOP Preparation", "Government Project Advisory", "CSR Advisory & M&E", "Agricultural & Fisheries DPRs"]}
  />
 
@@ -47,7 +47,7 @@ export default function CurriculumPage() {
  title="AQUATIC AgriX"
  subtitle="Student Internship & Training Unit"
  desc="Learn • Skill • Grow. Providing structured student internship programs, farmer capacity building workshops, and field exposure."
- icon={<BookOpen className="w-8 h-8 text-[#101827]" />}
+ icon={<BookOpen className="w-8 h-8 text-brand-dark" />}
  bullets={["Student Internship Certification", "Farmer Training Workshops", "Field Skill Exposure", "570+ Students & 2,000+ Farmers Reached"]}
  reverse
  />
@@ -56,7 +56,7 @@ export default function CurriculumPage() {
  title="Aquatic Nature Bio Input"
  subtitle="Agriculture Input Supply Unit"
  desc="Sustainable farming solutions featuring eco-friendly bio-fertilizers, organic soil conditioners, and crop nutrition products across Bundelkhand."
- icon={<Leaf className="w-8 h-8 text-[#101827]" />}
+ icon={<Leaf className="w-8 h-8 text-brand-dark" />}
  bullets={["Organic Soil Conditioners", "Bio-Fertilizers & Stimulants", "Soil Testing & Crop Health", "Bundelkhand Region Footprint"]}
  />
 
@@ -64,7 +64,7 @@ export default function CurriculumPage() {
  title="Mahima ALF Enterprises"
  subtitle="Women-Led Food Processing Unit"
  desc="Nutrition • Value Addition • Women Led. Hygienic processing and packaging of 7+ nutrient-rich food products."
- icon={<Utensils className="w-8 h-8 text-[#101827]" />}
+ icon={<Utensils className="w-8 h-8 text-brand-dark" />}
  bullets={["7+ Food Products Launched", "Hygienic Processing & Packaging", "Women Employment & Leadership", "Local Raw Material Sourcing"]}
  reverse
  />
@@ -73,7 +73,7 @@ export default function CurriculumPage() {
  title="AQUATIC AquaCare"
  subtitle="Aquarium & Aquatic Solutions"
  desc="Tagline: Complete Aquarium & Aquatic Solutions. Aquarium designing, manufacturing, maintenance, and fish health care."
- icon={<Waves className="w-8 h-8 text-[#101827]" />}
+ icon={<Waves className="w-8 h-8 text-brand-dark" />}
  bullets={["Commercial & Home Aquarium Designing", "Aquarium Manufacturing", "Maintenance & Water Care", "Fish Medicine & Hatchery Support"]}
  />
 
@@ -88,7 +88,7 @@ export default function CurriculumPage() {
  </h3>
  <div className="flex flex-wrap justify-center gap-4">
  <Link href="/#contact">
- <Button className="h-14 px-10 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full font-black uppercase tracking-widest text-xs shadow-xl transition-all">
+ <Button className="h-14 px-10 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-full font-black uppercase tracking-widest text-xs shadow-xl transition-all">
  Partner With Us <ArrowRight className="ml-2 h-4 w-4" />
  </Button>
  </Link>
@@ -109,7 +109,7 @@ function VerticalCard({ title, subtitle, desc, icon, bullets, reverse = false }:
  >
  <div className="w-full lg:w-1/2 space-y-6">
  <div className="space-y-1">
- <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#87CEFA]">{subtitle}</span>
+ <span className="text-xs font-mono font-bold uppercase tracking-wider text-brand-secondary">{subtitle}</span>
  <h3 className="text-3xl md:text-5xl font-extrabold tracking-tight text-foreground">{title}</h3>
  </div>
  <p className="text-foreground/75 text-sm md:text-base font-medium leading-relaxed">
@@ -118,7 +118,7 @@ function VerticalCard({ title, subtitle, desc, icon, bullets, reverse = false }:
  <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
  {bullets.map((b: string) => (
  <div key={b} className="flex items-center gap-2 p-3 rounded-xl bg-background border border-foreground/10">
- <div className="w-1.5 h-1.5 rounded-full bg-[#A8D0A6]" />
+ <div className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
  <span className="text-xs font-medium text-foreground">{b}</span>
  </div>
  ))}
@@ -127,7 +127,7 @@ function VerticalCard({ title, subtitle, desc, icon, bullets, reverse = false }:
 
  <div className="w-full lg:w-1/2 aspect-video rounded-[2rem] bg-slate-950 text-white border border-slate-800 flex items-center justify-center p-8 relative overflow-hidden">
  <div className="space-y-3 text-center flex flex-col items-center">
- <div className="w-12 h-12 rounded-2xl bg-[#A8D0A6] flex items-center justify-center">
+ <div className="w-12 h-12 rounded-2xl bg-brand-primary flex items-center justify-center">
  {icon}
  </div>
  <h4 className="text-xl font-extrabold">{title}</h4>

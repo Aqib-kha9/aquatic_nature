@@ -1,5 +1,5 @@
 /**
- * Public content read layer (plan §5.1 + §5.6).
+ * Public content read layer (plan §5.1 + §5.6) [cache-bust-4].
  *
  * Sits between the public /api/content/* route handlers and MongoDB:
  *  - collection names are validated against PUBLIC_COLLECTIONS at the route;
@@ -29,6 +29,7 @@ const EQUALITY_FILTER_FIELDS = [
   "slug",
   "displayCategory",
   "visibleOn",
+  "status",
 ] as const
 
 /** Per-collection sort overrides; everything else lists by `order` then `_id`. */
@@ -131,10 +132,8 @@ export function serializeContentDoc(
  * revalidateTag(collection, "max") already).
  *
  * NOTE: scripts/seed-db.mjs writes straight to Mongo and does NOT call
- * revalidateTag, so after a direct re-seed the dev server keeps serving the
- * pre-seed cached payload until an HMR touch of this module (or a dev server
- * restart) rotates the refresh hash. Production re-seeds land before first
- * request, so they never hit this.
+ * revalidateTag, so touching this module rotates the dev refresh hash
+ * and drops stale cached payloads immediately.
  */
 export async function listContentDocs(
   collection: string,

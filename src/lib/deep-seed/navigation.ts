@@ -22,11 +22,8 @@ export const navLinks: NavLink[] = [
   { id: "01", title: "Home", href: "/" },
   { id: "02", title: "About Us", href: "/about" },
   { id: "03", title: "Our Verticals", href: "/verticals" },
-  { id: "04", title: "Products", href: "/products" },
-  { id: "05", title: "Leadership & Team", href: "/team" },
-  { id: "06", title: "Presence & Network", href: "/network" },
-  { id: "07", title: "Gallery", href: "/gallery" },
-  { id: "08", title: "Careers", href: "/careers" },
+  { id: "04", title: "Blogs", href: "/blogs" },
+  { id: "05", title: "Careers", href: "/careers" },
 ];
 
 export interface FooterLink {
@@ -39,20 +36,28 @@ export const footerCompanyLinks: FooterLink[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Verticals", href: "/verticals" },
-  { label: "Products", href: "/products" },
   { label: "Leadership & Team", href: "/team" },
-  { label: "Presence & Network", href: "/network" },
   { label: "Contact Us", href: "/contact" },
 ];
 
-/** Footer Col 2 "ECOSYSTEM VERTICALS" (6 links). */
+/** Footer Col 2 "IMPORTANT LINKS" (16 external institution links). */
 export const footerVerticalLinks: FooterLink[] = [
-  { label: "Aquacons Consultancy", href: "/verticals" },
-  { label: "Nariva Foods", href: "/products/nariva" },
-  { label: "Mahima ALF Enterprises", href: "/products/mahima" },
-  { label: "AquaXtract Waste-to-Wealth", href: "/products/aquaxtract" },
-  { label: "Aquatic Bio Inputs", href: "/products/bio-inputs" },
-  { label: "Aquatic AquaCare", href: "/products/aquacare" },
+  { label: "Nabard", href: "https://www.nabard.org/EngDefault.aspx" },
+  { label: "National Fisheries Development Board", href: "https://nfdb.gov.in/" },
+  { label: "Department of Animal Husbandary and Dairying", href: "https://dahd.gov.in/" },
+  { label: "Khadi and Village Industries Commission", href: "https://www.kvic.gov.in/kvicres/index.php" },
+  { label: "ICAR - CIFE", href: "https://www.cife.edu.in/" },
+  { label: "Central Marine Fisheries Research Institute", href: "https://www.cmfri.org.in/" },
+  { label: "ICAR - CIBA", href: "https://ciba.icar.gov.in/" },
+  { label: "ICAR - CIFT", href: "https://www.cift.res.in/" },
+  { label: "ICAR - CIFRI", href: "https://www.cifri.res.in/" },
+  { label: "ICAR - CIFA", href: "https://cifa.nic.in/" },
+  { label: "ICAR - DCFR", href: "https://www.dcfr.res.in/" },
+  { label: "ICAR - NBFGR", href: "https://www.nbfgr.res.in/" },
+  { label: "OFTRI", href: "https://www.oftri.org/" },
+  { label: "MP Department of Fisheries", href: "https://dof.gov.in/documents/state-fisheries-profile/madhya-pradesh" },
+  { label: "Department of Agriculture and Farmers Welfare", href: "https://agriwelfare.gov.in/" },
+  { label: "Nanaji Deshmukh Veterinary Science University, Jabalpur", href: "https://www.ndvsu.org/index.php/departments/colleges-institutes-cl01/fishery-college-jabalpur" },
 ];
 
 export type SocialType =

@@ -64,12 +64,12 @@ export default function AdmissionsPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="flex flex-col items-center text-center space-y-4"
                     >
-                        <span className="text-xs font-mono font-extrabold uppercase tracking-[0.25em] text-[#87CEFA]">
+                        <span className="text-xs font-mono font-extrabold uppercase tracking-[0.25em] text-brand-secondary">
                             JOIN THE ECOSYSTEM
                         </span>
                         <h1 className="text-4xl md:text-6xl font-black tracking-tight text-foreground">
                             Career & Internship{" "}
-                            <span className="text-[#87CEFA] italic font-light">Portal</span>
+                            <span className="text-brand-secondary italic font-light">Portal</span>
                         </h1>
                         <p className="text-foreground/70 font-medium max-w-xl text-xs sm:text-sm leading-relaxed">
                             Apply for Student Internships (AQUATIC AgriX), Field Staff
@@ -95,7 +95,7 @@ export default function AdmissionsPage() {
 
                             {isSubmitted ? (
                                 <div className="text-center py-12 px-4">
-                                    <div className="w-16 h-16 rounded-full bg-[#A8D0A6]/20 text-[#A8D0A6] flex items-center justify-center mx-auto mb-4">
+                                    <div className="w-16 h-16 rounded-full bg-brand-primary/20 text-brand-primary flex items-center justify-center mx-auto mb-4">
                                         <CheckCircle2 className="w-8 h-8" />
                                     </div>
                                     <h4 className="text-xl font-black text-foreground">
@@ -137,7 +137,7 @@ export default function AdmissionsPage() {
                                             <select
                                                 name="opportunityType"
                                                 required
-                                                className="w-full bg-background border border-foreground/10 rounded-full h-14 pl-14 pr-6 text-xs font-medium appearance-none focus:outline-none focus:border-[#A8D0A6] transition-all cursor-pointer"
+                                                className="w-full bg-background border border-foreground/10 rounded-full h-14 pl-14 pr-6 text-xs font-medium appearance-none focus:outline-none focus:border-brand-primary transition-all cursor-pointer"
                                             >
                                                 <option value="">Select Opportunity Type</option>
                                                 <option value="internship">
@@ -159,7 +159,7 @@ export default function AdmissionsPage() {
                                             name="background"
                                             placeholder="Qualification, College/Organization Name & Relevant Background..."
                                             rows={4}
-                                            className="w-full bg-background border border-foreground/10 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none"
+                                            className="w-full bg-background border border-foreground/10 rounded-2xl p-4 text-xs font-medium focus:outline-none focus:border-brand-primary transition-colors resize-none"
                                         />
                                     </div>
 
@@ -172,7 +172,7 @@ export default function AdmissionsPage() {
                                     <Button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="w-full h-14 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-black tracking-widest uppercase shadow-xl transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+                                        className="w-full h-14 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-full text-xs font-black tracking-widest uppercase shadow-xl transition-all disabled:opacity-60 disabled:cursor-not-allowed"
                                     >
                                         {isSubmitting ? "Submitting..." : "Submit Application"}{" "}
                                         <Send className="ml-2 w-4 h-4" />
@@ -188,7 +188,7 @@ export default function AdmissionsPage() {
                             className="lg:col-span-5 space-y-6"
                         >
                             <div className="p-8 bg-slate-950 text-white rounded-[2rem] space-y-4 border border-slate-800">
-                                <div className="w-10 h-10 rounded-xl bg-[#87CEFA]/20 flex items-center justify-center text-[#87CEFA]">
+                                <div className="w-10 h-10 rounded-xl bg-brand-secondary/20 flex items-center justify-center text-brand-secondary">
                                     <GraduationCap className="w-5 h-5" />
                                 </div>
                                 <h4 className="text-xl font-extrabold">
@@ -241,7 +241,7 @@ function Input({
 }) {
     return (
         <div className="relative group">
-            <div className="absolute left-6 top-1/2 -translate-y-1/2 text-foreground/40 group-focus-within:text-[#A8D0A6] transition-colors">
+            <div className="absolute left-6 top-1/2 -translate-y-1/2 text-foreground/40 group-focus-within:text-brand-primary transition-colors">
                 {icon}
             </div>
             <input
@@ -249,7 +249,7 @@ function Input({
                 type={type}
                 required={required}
                 placeholder={placeholder}
-                className="w-full bg-background border border-foreground/10 rounded-full h-14 pl-14 pr-6 text-xs font-medium focus:outline-none focus:border-[#A8D0A6] transition-all placeholder:text-foreground/40"
+                className="w-full bg-background border border-foreground/10 rounded-full h-14 pl-14 pr-6 text-xs font-medium focus:outline-none focus:border-brand-primary transition-all placeholder:text-foreground/40"
             />
         </div>
     );
@@ -266,7 +266,7 @@ function FeatureStep({
 }) {
     return (
         <div className="p-5 rounded-2xl border border-foreground/10 bg-card flex items-start gap-4">
-            <span className="text-lg font-mono font-bold text-[#87CEFA]">{num}</span>
+            <span className="text-lg font-mono font-bold text-brand-secondary">{num}</span>
             <div>
                 <h5 className="text-sm font-extrabold text-foreground">{title}</h5>
                 <p className="text-xs text-foreground/60 font-medium mt-0.5">{desc}</p>

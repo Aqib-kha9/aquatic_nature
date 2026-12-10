@@ -95,6 +95,7 @@ const deep = {
   faqs: await import("../src/lib/deep-seed/faqs.ts"),
   clients: await import("../src/lib/deep-seed/clients.ts"),
   gallery: await import("../src/lib/deep-seed/gallery.ts"),
+  blogs: await import("../src/lib/deep-seed/blogs.ts"),
   brands: await import("../src/lib/deep-seed/brands.ts"),
   teamHome: await import("../src/lib/deep-seed/team-home.ts"),
   gps: await import("../src/lib/deep-seed/gps.ts"),
@@ -161,6 +162,7 @@ const inputs = {
     events: {
       header: deep.sections.eventsHeader,
       projects: deep.sections.ongoingProjects,
+      completedProjects: deep.sections.completedProjects,
     },
     meetTeachers: {
       header: deep.teamHome.meetTeachersHeader,
@@ -187,6 +189,10 @@ const inputs = {
     categories: deep.gallery.galleryCategories,
     pageItems: deep.gallery.galleryPageItems,
     homeItems: deep.gallery.homeGalleryItems,
+  },
+  blogs: {
+    categories: deep.blogs.blogCategories,
+    posts: deep.blogs.blogPosts,
   },
   brands: {
     heroes: deep.brands.brandHeroes,
@@ -244,16 +250,18 @@ console.log("============================================================\n")
 
 // Sanity checks against the plan's expected counts (catches accidental data edits).
 const expectations = {
-  navigation: 27, // 8 main nav + 7 company + 6 verticals footer + 5 socials + 1 footer copy
+  navigation: 32, // 5 main nav + 5 company + 16 important links footer + 5 socials + 1 footer copy
   heroSlides: 4,
   stats: 4, // home StatsBar items (placement home)
   sections: 12, // home narrative blocks in page-assembly order (statsBar→clients + ecosystem + admissionsCta)
-  timelineEvents: 20, // 12 about (growthTimeline) + 8 home (growthStory)
+  timelineEvents: 18, // 12 about (growthTimeline) + 6 home (growthStory)
   brands: 6, // 5 brand heroes + 1 brandDirectory config doc
-  galleryItems: 107, // 1 galleryDirectory config + 100 /gallery page + 6 home featured
+  galleryItems: 1, // 1 empty galleryDirectory config doc (media & filters managed from admin)
+  blogs: 5, // 1 blogDirectory config doc + 4 starter posts across categories
   testimonials: 4,
   faqs: 11, // 6 home + 1 home support strip + 4 contact
   clients: 45, // 3 marquee rows x 15
+  projects: 12, // 6 ongoing + 6 completed home projects
   products: 43,
   teamMembers: 25,
   locations: 28, // 13 offices + 15 network map markers (kind: gpsMarker)

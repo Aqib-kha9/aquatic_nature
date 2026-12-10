@@ -60,7 +60,7 @@ export default function Contact() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#A8D0A6]" />
+                <Sparkles className="w-4 h-4 text-brand-primary" />
                 <span className="text-[10px] sm:text-xs font-black tracking-[0.3em] text-foreground/50 uppercase">CONTACT US & HEADQUARTERS</span>
               </div>
 
@@ -70,7 +70,7 @@ export default function Contact() {
                 viewport={{ once: true }}
                 className="text-3xl lg:text-5xl font-black tracking-tight text-foreground leading-tight"
               >
-                Get in Touch With <span className="text-[#87CEFA] italic font-light">AQUATIC Nature</span>
+                Get in Touch With <span className="text-brand-secondary italic font-light">AQUATIC Nature</span>
               </motion.h2>
 
               <p className="text-foreground/80 font-medium text-xs sm:text-sm leading-relaxed">
@@ -86,16 +86,16 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-foreground text-background font-black text-xs hover:opacity-90 transition-all shadow-md uppercase tracking-wider"
               >
-                <MapPin className="w-4 h-4 text-[#87CEFA]" /> Google Map Location <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                <MapPin className="w-4 h-4 text-brand-secondary" /> Google Map Location <ExternalLink className="w-3.5 h-3.5 opacity-60" />
               </a>
 
               <a
                 href={`https://wa.me/${whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#A8D0A6] text-[#101827] font-black text-xs hover:bg-[#96c494] transition-all shadow-md uppercase tracking-wider"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-brand-primary text-brand-on-primary font-black text-xs hover:bg-brand-hover transition-all shadow-md uppercase tracking-wider"
               >
-                <MessageCircle className="w-4 h-4 fill-[#101827]" /> WhatsApp Support
+                <MessageCircle className="w-4 h-4 fill-brand-dark" /> WhatsApp Support
               </a>
             </div>
           </div>
@@ -104,7 +104,7 @@ export default function Contact() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
             
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shrink-0 text-[#101827] dark:text-[#A8D0A6]">
+              <div className="w-10 h-10 rounded-full bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center shrink-0 text-brand-dark dark:text-brand-primary">
                 <MapPin className="w-5 h-5" />
               </div>
               <div className="space-y-1">
@@ -116,7 +116,7 @@ export default function Contact() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#87CEFA]/20 border border-[#87CEFA]/40 flex items-center justify-center shrink-0 text-[#87CEFA]">
+              <div className="w-10 h-10 rounded-full bg-brand-secondary/20 border border-brand-secondary/40 flex items-center justify-center shrink-0 text-brand-secondary">
                 <Phone className="w-5 h-5" />
               </div>
               <div className="space-y-1">
@@ -128,7 +128,7 @@ export default function Contact() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#A8D0A6]/20 border border-[#A8D0A6]/40 flex items-center justify-center shrink-0 text-[#101827] dark:text-[#A8D0A6]">
+              <div className="w-10 h-10 rounded-full bg-brand-primary/20 border border-brand-primary/40 flex items-center justify-center shrink-0 text-brand-dark dark:text-brand-primary">
                 <Mail className="w-5 h-5" />
               </div>
               <div className="space-y-1">
@@ -158,7 +158,7 @@ export default function Contact() {
                referrerPolicy="no-referrer-when-downgrade"
              />
              <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-md border border-foreground/15 px-4 py-2 rounded-full pointer-events-none flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#87CEFA]" />
+                <MapPin className="w-4 h-4 text-brand-secondary" />
                 <span className="text-xs font-mono font-bold text-foreground">Bhopal Headquarters Map</span>
              </div>
           </div>
@@ -170,13 +170,13 @@ export default function Contact() {
             <div className="flex items-center p-1 bg-foreground/5 border border-foreground/10 rounded-full w-fit">
               <button 
                 onClick={() => setActiveForm("enquiry")}
-                className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "enquiry" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
+                className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "enquiry" ? "bg-brand-primary text-brand-on-primary shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
               >
                 General Enquiry
               </button>
               <button 
                 onClick={() => setActiveForm("project")}
-                className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "project" ? "bg-[#A8D0A6] text-[#101827] shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
+                className={`px-6 py-2.5 rounded-full text-xs font-mono font-black tracking-wider uppercase transition-all ${activeForm === "project" ? "bg-brand-primary text-brand-on-primary shadow-sm" : "text-foreground/60 hover:text-foreground"}`}
               >
                 Project / Partnership Proposal
               </button>
@@ -279,7 +279,7 @@ function EnquiryForm() {
         </div>
         <select 
           name="subject"
-          className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer"
+          className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-brand-primary appearance-none cursor-pointer"
           defaultValue=""
           required
         >
@@ -304,7 +304,7 @@ function EnquiryForm() {
           required
           placeholder="How can AQUATIC Nature help you?" 
           rows={4}
-          className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50"
+          className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-brand-primary transition-colors resize-none placeholder:text-foreground/50"
         />
       </div>
 
@@ -312,7 +312,7 @@ function EnquiryForm() {
         <p className="text-[11px] font-mono text-red-500 font-bold">{error}</p>
       )}
 
-      <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
+      <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
         {sending ? "Sending..." : <>Send Message <Send className="ml-2 w-4 h-4 stroke-[2.5]" /></>}
       </Button>
     </form>
@@ -384,7 +384,7 @@ function ProjectForm() {
           </div>
           <select
             name="projectType"
-            className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] appearance-none cursor-pointer"
+            className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-10 text-xs font-semibold text-foreground focus:outline-none focus:border-brand-primary appearance-none cursor-pointer"
             defaultValue="dpr"
             required
           >
@@ -404,7 +404,7 @@ function ProjectForm() {
           required
           placeholder="Describe your Project Proposal / DPR Requirements / Partnership Scope..."
           rows={4}
-          className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-[#A8D0A6] transition-colors resize-none placeholder:text-foreground/50"
+          className="w-full bg-background border border-foreground/15 rounded-[15px] p-4 text-xs font-medium text-foreground focus:outline-none focus:border-brand-primary transition-colors resize-none placeholder:text-foreground/50"
         />
       </div>
 
@@ -412,7 +412,7 @@ function ProjectForm() {
         <p className="text-[11px] font-mono text-red-500 font-bold">{error}</p>
       )}
 
-      <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-[#A8D0A6] hover:bg-[#96c494] text-[#101827] rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
+      <Button type="submit" size="lg" disabled={sending} className="w-full h-13 bg-brand-primary hover:bg-brand-hover text-brand-on-primary rounded-full text-xs font-mono font-black tracking-widest uppercase shadow-md transition-all hover:scale-[1.01] disabled:opacity-60 disabled:hover:scale-100">
         {sending ? "Submitting..." : <>Submit Project Proposal <Send className="ml-2 w-4 h-4 stroke-[2.5]" /></>}
       </Button>
 
@@ -426,7 +426,7 @@ function ProjectForm() {
 function Input({ name, placeholder, icon, type = "text", required = false }: { name?: string, placeholder: string, icon: React.ReactNode, type?: string, required?: boolean }) {
   return (
     <div className="relative group">
-      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 group-focus-within:text-[#A8D0A6] transition-colors">
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-foreground/50 group-focus-within:text-brand-primary transition-colors">
         {icon}
       </div>
       <input
@@ -434,7 +434,7 @@ function Input({ name, placeholder, icon, type = "text", required = false }: { n
         type={type}
         required={required}
         placeholder={placeholder}
-        className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-4 text-xs font-semibold text-foreground focus:outline-none focus:border-[#A8D0A6] transition-all placeholder:text-foreground/50"
+        className="w-full bg-background border border-foreground/15 rounded-[15px] h-12 pl-11 pr-4 text-xs font-semibold text-foreground focus:outline-none focus:border-brand-primary transition-all placeholder:text-foreground/50"
       />
     </div>
   );

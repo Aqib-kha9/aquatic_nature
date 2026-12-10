@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Suspense } from "react";
-import { Waves, MessageCircle, ArrowUp, ArrowUpRight } from "lucide-react";
+import { Suspense, useEffect, useState } from "react";
+import { Waves, MessageCircle, ArrowUp, ArrowUpRight, Palette } from "lucide-react";
 import { useCollection } from "@/lib/useContent";
 
 interface FooterLinkItem {
@@ -38,19 +38,27 @@ const footerCompanyFallback: FooterLinkItem[] = [
    { label: "Home", href: "/" },
    { label: "About Us", href: "/about" },
    { label: "Our Verticals", href: "/verticals" },
-   { label: "Products", href: "/products" },
    { label: "Leadership & Team", href: "/team" },
-   { label: "Presence & Network", href: "/network" },
    { label: "Contact Us", href: "/contact" },
 ];
 
 const footerVerticalFallback: FooterLinkItem[] = [
-   { label: "Aquacons Consultancy", href: "/verticals" },
-   { label: "Nariva Foods", href: "/products/nariva" },
-   { label: "Mahima ALF Enterprises", href: "/products/mahima" },
-   { label: "AquaXtract Waste-to-Wealth", href: "/products/aquaxtract" },
-   { label: "Aquatic Bio Inputs", href: "/products/bio-inputs" },
-   { label: "Aquatic AquaCare", href: "/products/aquacare" },
+   { label: "Nabard", href: "https://www.nabard.org/EngDefault.aspx" },
+   { label: "National Fisheries Development Board", href: "https://nfdb.gov.in/" },
+   { label: "Department of Animal Husbandary and Dairying", href: "https://dahd.gov.in/" },
+   { label: "Khadi and Village Industries Commission", href: "https://www.kvic.gov.in/kvicres/index.php" },
+   { label: "ICAR - CIFE", href: "https://www.cife.edu.in/" },
+   { label: "Central Marine Fisheries Research Institute", href: "https://www.cmfri.org.in/" },
+   { label: "ICAR - CIBA", href: "https://ciba.icar.gov.in/" },
+   { label: "ICAR - CIFT", href: "https://www.cift.res.in/" },
+   { label: "ICAR - CIFRI", href: "https://www.cifri.res.in/" },
+   { label: "ICAR - CIFA", href: "https://cifa.nic.in/" },
+   { label: "ICAR - DCFR", href: "https://www.dcfr.res.in/" },
+   { label: "ICAR - NBFGR", href: "https://www.nbfgr.res.in/" },
+   { label: "OFTRI", href: "https://www.oftri.org/" },
+   { label: "MP Department of Fisheries", href: "https://dof.gov.in/documents/state-fisheries-profile/madhya-pradesh" },
+   { label: "Department of Agriculture and Farmers Welfare", href: "https://agriwelfare.gov.in/" },
+   { label: "Nanaji Deshmukh Veterinary Science University, Jabalpur", href: "https://www.ndvsu.org/index.php/departments/colleges-institutes-cl01/fishery-college-jabalpur" },
 ];
 
 const socialFallback: FooterSocialItem[] = [
@@ -88,8 +96,10 @@ const siteConfigFallback: SiteConfigDoc = {
 };
 
 export function Footer() {
-   const [footerCompanyLinks] = useCollection<FooterLinkItem>("navigation", { kind: "footerCompanyLink" }, footerCompanyFallback);
-   const [footerVerticalLinks] = useCollection<FooterLinkItem>("navigation", { kind: "footerVerticalLink" }, footerVerticalFallback);
+   const [rawFooterCompanyLinks] = useCollection<FooterLinkItem>("navigation", { kind: "footerCompanyLink" }, footerCompanyFallback);
+   const [rawFooterVerticalLinks] = useCollection<FooterLinkItem>("navigation", { kind: "footerVerticalLink" }, footerVerticalFallback);
+   const footerCompanyLinks = rawFooterCompanyLinks.filter((l) => !l.href?.startsWith("/products") && l.href !== "/network");
+   const footerVerticalLinks = rawFooterVerticalLinks;
    const [socialLinks] = useCollection<FooterSocialItem>("navigation", { kind: "socialLink" }, socialFallback);
    const [footerContentDocs] = useCollection<FooterContentDoc>("navigation", { kind: "footerContent" }, [footerContentFallback]);
    const [siteConfigDocs] = useCollection<SiteConfigDoc>("siteConfig", {}, [siteConfigFallback]);
@@ -100,6 +110,36 @@ export function Footer() {
    const footerLogoSrc = siteConfig.logo?.src ?? fc.logo?.src ?? "/websitelogo/aquaticnature_logo.png";
    const footerLogoAlt = siteConfig.logo?.alt ?? fc.logo?.alt ?? "Aquatic Nature Logo";
    const copyrightParts = (fc.copyright ?? "© {year} Aquatic Nature Private Limited. All rights reserved.").split("{year}");
+   const [brandTheme, setBrandTheme] = useState<"sage" | "logo">("sage");
+
+   useEffect(() => {
+      try {
+         const saved = localStorage.getItem("aquaticnature-brand-theme");
+         const active =
+            saved === "logo" || document.documentElement.getAttribute("data-brand-theme") === "logo"
+               ? "logo"
+               : "sage";
+         setBrandTheme(active);
+      } catch {
+         // ignore storage errors
+      }
+   }, []);
+
+   const toggleBrandTheme = () => {
+      const next = brandTheme === "logo" ? "sage" : "logo";
+      setBrandTheme(next);
+      if (next === "logo") {
+         document.documentElement.setAttribute("data-brand-theme", "logo");
+      } else {
+         document.documentElement.removeAttribute("data-brand-theme");
+      }
+      try {
+         localStorage.setItem("aquaticnature-brand-theme", next);
+      } catch {
+         // ignore storage errors
+      }
+   };
+
    const scrollToTop = () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
    };
@@ -110,7 +150,7 @@ export function Footer() {
 
             {/* 1. TOP GIANT BRAND TITLE WATERMARK */}
             <div className="w-full text-center overflow-hidden select-none pointer-events-none pb-4 border-b border-foreground/10">
-               <h1 className="text-4xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-[#A8D0A6]/40 leading-none whitespace-nowrap font-heading">
+               <h1 className="text-4xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight text-brand-primary/40 leading-none whitespace-nowrap font-heading">
                   {fc.watermarkText}
                </h1>
             </div>
@@ -118,13 +158,13 @@ export function Footer() {
             {/* 2. 4-COLUMN CONTENT LAYOUT */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
 
-               {/* Col 1 (4 Cols): Brand Mark, Bio, Black Action Button & Social Badges */}
-               <div className="lg:col-span-4 space-y-6">
+               {/* Col 1 (3 Cols): Brand Mark, Bio, Black Action Button & Social Badges */}
+               <div className="lg:col-span-3 space-y-6">
                   <div className="flex items-center gap-3">
                      <div className="relative w-10 h-10 transition-transform duration-300 hover:scale-105">
                         <Image src={footerLogoSrc} alt={footerLogoAlt} fill className="object-contain" />
                      </div>
-                     <span className="font-mono text-xs font-black uppercase tracking-[0.25em] text-[#A8D0A6]">
+                     <span className="font-mono text-xs font-black uppercase tracking-[0.25em] text-brand-primary">
                         {fc.headquartersLabel}
                      </span>
                   </div>
@@ -139,9 +179,9 @@ export function Footer() {
                         href={fc.whatsappCta?.href ?? "https://wa.me/9107554481984"}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#101827] text-white font-mono font-black text-xs hover:bg-black transition-all uppercase tracking-widest"
+                        className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-brand-dark text-white font-mono font-black text-xs hover:bg-black transition-all uppercase tracking-widest"
                      >
-                        <MessageCircle className="w-4 h-4 text-[#A8D0A6]" /> {fc.whatsappCta?.label ?? "Plan / Advisory Chat"}
+                        <MessageCircle className="w-4 h-4 text-brand-primary" /> {fc.whatsappCta?.label ?? "Plan / Advisory Chat"}
                      </a>
                   </div>
 
@@ -153,17 +193,33 @@ export function Footer() {
                   </div>
                </div>
 
-               {/* Col 2 (3 Cols): ECOSYSTEM VERTICALS */}
-               <div className="lg:col-span-3 space-y-4">
+               {/* Col 2 (4 Cols): IMPORTANT LINKS */}
+               <div className="lg:col-span-4 space-y-4">
                   <h4 className="text-xs font-mono font-black uppercase tracking-[0.25em] text-foreground/50">
-                     ECOSYSTEM VERTICALS
+                     IMPORTANT LINKS
                   </h4>
-                  <ul className="space-y-3 font-mono text-xs font-bold tracking-wider text-foreground/80">
-                     {footerVerticalLinks.map((link) => (
-                        <li key={link.href}>
-                           <Link href={link.href} className="hover:text-[#A8D0A6] transition-colors">{link.label}</Link>
-                        </li>
-                     ))}
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 font-mono text-[11px] font-bold tracking-wide text-foreground/80">
+                     {footerVerticalLinks.map((link) => {
+                        const isExternal = /^https?:\/\//i.test(link.href);
+                        return (
+                           <li key={`${link.label}-${link.href}`}>
+                              {isExternal ? (
+                                 <a
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-brand-primary transition-colors inline-flex items-start gap-1 leading-snug"
+                                 >
+                                    <span>{link.label}</span>
+                                 </a>
+                              ) : (
+                                 <Link href={link.href} className="hover:text-brand-primary transition-colors leading-snug">
+                                    {link.label}
+                                 </Link>
+                              )}
+                           </li>
+                        );
+                     })}
                   </ul>
                </div>
 
@@ -175,7 +231,7 @@ export function Footer() {
                   <ul className="space-y-3 font-mono text-xs font-bold tracking-wider text-foreground/80">
                      {footerCompanyLinks.map((link) => (
                         <li key={link.href}>
-                           <Link href={link.href} className="hover:text-[#A8D0A6] transition-colors">{link.label}</Link>
+                           <Link href={link.href} className="hover:text-brand-primary transition-colors">{link.label}</Link>
                         </li>
                      ))}
                   </ul>
@@ -195,7 +251,7 @@ export function Footer() {
                      <div className="pt-2">
                         <Link
                            href={fc.viewAllOfficesHref ?? "/contact"}
-                           className="text-[11px] font-mono font-black text-[#A8D0A6] hover:underline uppercase tracking-widest"
+                           className="text-[11px] font-mono font-black text-brand-primary hover:underline uppercase tracking-widest"
                         >
                            {fc.viewAllOfficesLabel}
                         </Link>
@@ -218,15 +274,28 @@ export function Footer() {
                      href={fc.developer?.href ?? "https://www.softuitionitsolutions.com/"}
                      target="_blank"
                      rel="noopener noreferrer"
-                     className="text-[#A8D0A6] hover:underline flex items-center gap-1 font-black"
+                     className="text-brand-primary hover:underline flex items-center gap-1 font-black"
                   >
                      {fc.developer?.label ?? "Developed by Softuition IT Solutions"} <ArrowUpRight className="w-3 h-3" />
                   </a>
                   <span className="opacity-40">•</span>
                   <span>{fc.cityTag}</span>
                   <button
+                     type="button"
+                     onClick={toggleBrandTheme}
+                     title="Switch accent color between Sage Green and Blue (#1b3c8e)"
+                     className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-foreground/15 bg-card text-foreground hover:border-brand-primary transition-all font-black uppercase text-[10px]"
+                  >
+                     <Palette className="w-3 h-3 text-brand-primary" />
+                     <span
+                        className="w-2.5 h-2.5 rounded-full border border-black/15"
+                        style={{ backgroundColor: brandTheme === "logo" ? "#1b3c8e" : "#A8D0A6" }}
+                     />
+                     <span>{brandTheme === "logo" ? "Theme: Blue" : "Theme: Sage"}</span>
+                  </button>
+                  <button
                      onClick={scrollToTop}
-                     className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#101827] text-white hover:bg-black transition-all font-black uppercase"
+                     className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-brand-dark text-white hover:bg-black transition-all font-black uppercase"
                   >
                      Top <ArrowUp className="w-3 h-3" />
                   </button>

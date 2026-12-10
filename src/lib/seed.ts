@@ -54,6 +54,7 @@ import type { ContactFaq } from "./deep-seed/faqs"
 import type { ClientLogo } from "./deep-seed/clients"
 import type { GalleryPageItem } from "./deep-seed/gallery"
 import type { HomeGalleryItem } from "./deep-seed/gallery"
+import type { BlogPostSeed } from "./deep-seed/blogs"
 import type { BrandHeroContent } from "./deep-seed/brands"
 import type { BrandTab } from "./deep-seed/brands"
 import type { HomeLeader } from "./deep-seed/team-home"
@@ -119,6 +120,7 @@ export interface StatsBarHeaderInput {
 export interface SectionHeadingInput {
   eyebrow: string
   headingLine1: string
+  completedHeadingLine1?: string
   headingLine2: string
 }
 
@@ -206,7 +208,7 @@ export interface SeedInputs {
     facilities: FacilitiesSectionContent
     virtualTour: VirtualTourSectionContent
     toppers: { header: SectionHeadingInput; items: AchievementItem[] }
-    events: { header: SectionHeadingInput; projects: OngoingProject[] }
+    events: { header: SectionHeadingInput; projects: OngoingProject[]; completedProjects: OngoingProject[] }
     meetTeachers: { header: MeetTeachersHeaderInput; leaders: HomeLeader[] }
     // §GAP#1 — EcosystemSection six core pillars (deep-seed/sections.ts).
     ecosystem: EcosystemSectionContent
@@ -227,6 +229,8 @@ export interface SeedInputs {
   clients: { header: ClientsHeaderInput; rows: [ClientLogo[], ClientLogo[], ClientLogo[]] }
   // §4.16 — gallery categories + page items + home featured (deep-seed/gallery.ts).
   gallery: { categories: string[]; pageItems: GalleryPageItem[]; homeItems: HomeGalleryItem[] }
+  // Blogs directory + posts (deep-seed/blogs.ts).
+  blogs: { categories: string[]; posts: BlogPostSeed[] }
   // §4.10 — brand heroes/tile images/detail URLs/tabs (deep-seed/brands.ts).
   brands: {
     heroes: BrandHeroContent[]
@@ -266,6 +270,7 @@ export const SEED_COLLECTION_NAMES = [
   "locations",
   "operationalClusters",
   "galleryItems",
+  "blogs",
   "testimonials",
   "faqs",
   "clients",
@@ -690,6 +695,7 @@ export function buildSeedData(inputs: SeedInputs): SeedCollection[] {
       payload: {
         header: inputs.sections.events.header,
         projects: inputs.sections.events.projects,
+        completedProjects: inputs.sections.events.completedProjects,
       },
     },
     {
@@ -845,6 +851,64 @@ export function buildSeedData(inputs: SeedInputs): SeedCollection[] {
     },
   ]
 
+  const blogDocs: SeedDoc[] = [
+    {
+      id: "blog-directory",
+      kind: "blogDirectory",
+      categories: inputs.blogs.categories,
+      order: 0,
+      active: true,
+      ...stamp,
+    },
+    ...inputs.blogs.posts.map((post, i) => ({
+      id: post.id,
+      slug: post.slug,
+      kind: "blogPost",
+      title: post.title,
+      category: post.category,
+      excerpt: post.excerpt,
+      content: post.content,
+      coverImage: post.coverImage,
+      ...(post.attachmentUrl ? { attachmentUrl: post.attachmentUrl } : {}),
+      author: post.author,
+      publishedDate: post.publishedDate,
+      readTime: post.readTime,
+      featured: post.featured,
+      order: i + 1,
+      active: true,
+      ...stamp,
+    })),
+  ]
+
+  const projectDocs: SeedDoc[] = [
+    ...inputs.sections.events.projects.map((p, i) => ({
+      id: `project-ongoing-${p.id ?? i + 1}`,
+      status: p.status ?? "ongoing",
+      tag: p.tag,
+      title: p.title,
+      location: p.location,
+      desc: p.desc,
+      img: p.img,
+      highlights: p.highlights,
+      order: i + 1,
+      active: true,
+      ...stamp,
+    })),
+    ...inputs.sections.events.completedProjects.map((p, i) => ({
+      id: `project-completed-${p.id ?? i + 1}`,
+      status: p.status ?? "completed",
+      tag: p.tag,
+      title: p.title,
+      location: p.location,
+      desc: p.desc,
+      img: p.img,
+      highlights: p.highlights,
+      order: inputs.sections.events.projects.length + i + 1,
+      active: true,
+      ...stamp,
+    })),
+  ]
+
   return [
     { name: "siteConfig", docs: [companyDoc] },
     {
@@ -903,6 +967,11 @@ export function buildSeedData(inputs: SeedInputs): SeedCollection[] {
       note: "1 galleryDirectory config doc + 100 /gallery page items + 6 home featured (featuredHome: true) = 107.",
     },
     {
+      name: "blogs",
+      docs: blogDocs,
+      note: "1 blogDirectory config doc + editorial posts/publications/research papers.",
+    },
+    {
       name: "testimonials",
       docs: testimonialDocs,
       note: "4 home testimonials (img key drives the carousel avatar).",
@@ -912,11 +981,8 @@ export function buildSeedData(inputs: SeedInputs): SeedCollection[] {
       docs: faqDocs,
       note: "11 docs — home 6 + home support strip + contact 4.",
     },
-    {
-      name: "clients",
-      docs: clientDocs,
-      note: "45 marquee logos (rows 15/15/15) with fallbackLabel = name.",
-    },
+    { name: "clients", docs: clientDocs, note: "45 marquee logos (rows 15/15/15) with fallbackLabel = name." },
+    { name: "projects", docs: projectDocs, note: "12 home projects (6 ongoing + 6 completed) with status field." },
     { name: "jobs", docs: jobDocs },
     {
       name: "submissions",
