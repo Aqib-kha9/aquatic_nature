@@ -352,36 +352,6 @@ export const ongoingProjects: OngoingProject[] = [
     img: "/images/project_placeholder.svg",
     highlights: ["Natural Resource Mgmt", "Rural Development", "Community Action"],
     status: "ongoing"
-  },
-  {
-    id: 4,
-    tag: "Youth Internship",
-    title: "Internship Certification Program",
-    desc: "Launched structured Internship Certification, ensuring standardized learning outcomes, skill validation and professional recognition for participating students.",
-    location: "AQUATIC AgriX",
-    img: "/images/project_placeholder.svg",
-    highlights: ["Skill Validation", "Standardized Learning", "Student Recognition"],
-    status: "ongoing"
-  },
-  {
-    id: 5,
-    tag: "Consultancy & DPR",
-    title: "DPR Development & Project Planning",
-    desc: "Currently engaged in 10 Detailed Project Report (DPR) assignments across agriculture, fisheries, livelihood and rural development sectors.",
-    location: "AQUACONS",
-    img: "/images/project_placeholder.svg",
-    highlights: ["10 DPR Assignments", "Fisheries & Livelihood", "Technical Planning"],
-    status: "ongoing"
-  },
-  {
-    id: 6,
-    tag: "Fisheries Department",
-    title: "Fisheries & Women Livelihood Impact Assessment",
-    desc: "Conducting impact assessment of women livelihood activities in collaboration with the Fisheries Department, focusing on income generation, skill enhancement and sustainability.",
-    location: "Fisheries Vertical",
-    img: "/images/project_placeholder.svg",
-    highlights: ["Fisheries Dept Advisory", "Income Generation", "Skill Enhancement"],
-    status: "ongoing"
   }
 ];
 
@@ -414,36 +384,6 @@ export const completedProjects: OngoingProject[] = [
     location: "AQUATIC AgriX",
     img: "/images/project_placeholder.svg",
     highlights: ["2,000+ Farmers Reached", "570+ Students Trained", "Natural Farming Demos"],
-    status: "completed"
-  },
-  {
-    id: 104,
-    tag: "Sustainable Inputs",
-    title: "Bundelkhand Bio-Input & Soil Health Program",
-    desc: "Supplied eco-friendly bio-inputs, organic soil conditioners, and soil testing guidance to improve crop productivity across the Bundelkhand belt.",
-    location: "Bundelkhand Region",
-    img: "/images/project_placeholder.svg",
-    highlights: ["Organic Bio-Inputs", "Soil Health Guidance", "Improved Crop Yields"],
-    status: "completed"
-  },
-  {
-    id: 105,
-    tag: "Women Enterprise",
-    title: "Mahima ALF Women-Led Food Processing Launch (7+ Products)",
-    desc: "Established women-led food processing operations and launched 7+ nutritious, hygienic value-added food products with market linkages.",
-    location: "Bhopal, MP",
-    img: "/images/project_placeholder.svg",
-    highlights: ["7+ Food Products", "Women-Led Unit", "Nutrition & Packaging"],
-    status: "completed"
-  },
-  {
-    id: 106,
-    tag: "Aquatic Solutions",
-    title: "950+ Aquarium Design & Aquatic Health Installations",
-    desc: "Completed 950+ custom aquarium design, installation, maintenance, and aquatic health advisory projects for homes, offices, and institutions.",
-    location: "AQUATIC AquaCare",
-    img: "/images/project_placeholder.svg",
-    highlights: ["950+ Services Delivered", "Homes & Institutions", "Aquatic Health Care"],
     status: "completed"
   }
 ];

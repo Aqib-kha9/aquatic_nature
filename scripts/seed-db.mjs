@@ -261,7 +261,7 @@ const expectations = {
   testimonials: 4,
   faqs: 11, // 6 home + 1 home support strip + 4 contact
   clients: 45, // 3 marquee rows x 15
-  projects: 12, // 6 ongoing + 6 completed home projects
+  projects: 6, // 3 ongoing + 3 completed home projects
   products: 43,
   teamMembers: 25,
   locations: 28, // 13 offices + 15 network map markers (kind: gpsMarker)

@@ -1,5 +1,5 @@
 /**
- * Public content read layer (plan §5.1 + §5.6) [cache-bust-5].
+ * Public content read layer (plan §5.1 + §5.6) [cache-bust-6].
  *
  * Sits between the public /api/content/* route handlers and MongoDB:
  *  - collection names are validated against PUBLIC_COLLECTIONS at the route;
