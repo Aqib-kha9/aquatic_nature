@@ -31,9 +31,9 @@ function ChromeInner({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         try {
-            const saved = localStorage.getItem("aquaticnature-brand-theme");
-            if (saved === "logo") {
-                document.documentElement.setAttribute("data-brand-theme", "logo");
+            const saved = localStorage.getItem("aquaticnature-brand-theme-v2");
+            if (saved === "sage") {
+                document.documentElement.setAttribute("data-brand-theme", "sage");
             } else {
                 document.documentElement.removeAttribute("data-brand-theme");
             }

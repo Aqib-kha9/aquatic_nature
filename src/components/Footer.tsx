@@ -110,15 +110,15 @@ export function Footer() {
    const footerLogoSrc = siteConfig.logo?.src ?? fc.logo?.src ?? "/websitelogo/aquaticnature_logo.png";
    const footerLogoAlt = siteConfig.logo?.alt ?? fc.logo?.alt ?? "Aquatic Nature Logo";
    const copyrightParts = (fc.copyright ?? "© {year} Aquatic Nature Private Limited. All rights reserved.").split("{year}");
-   const [brandTheme, setBrandTheme] = useState<"sage" | "logo">("sage");
+   const [brandTheme, setBrandTheme] = useState<"blue" | "sage">("blue");
 
    useEffect(() => {
       try {
-         const saved = localStorage.getItem("aquaticnature-brand-theme");
+         const saved = localStorage.getItem("aquaticnature-brand-theme-v2");
          const active =
-            saved === "logo" || document.documentElement.getAttribute("data-brand-theme") === "logo"
-               ? "logo"
-               : "sage";
+            saved === "sage" || document.documentElement.getAttribute("data-brand-theme") === "sage"
+               ? "sage"
+               : "blue";
          setBrandTheme(active);
       } catch {
          // ignore storage errors
@@ -126,15 +126,15 @@ export function Footer() {
    }, []);
 
    const toggleBrandTheme = () => {
-      const next = brandTheme === "logo" ? "sage" : "logo";
+      const next = brandTheme === "blue" ? "sage" : "blue";
       setBrandTheme(next);
-      if (next === "logo") {
-         document.documentElement.setAttribute("data-brand-theme", "logo");
+      if (next === "sage") {
+         document.documentElement.setAttribute("data-brand-theme", "sage");
       } else {
          document.documentElement.removeAttribute("data-brand-theme");
       }
       try {
-         localStorage.setItem("aquaticnature-brand-theme", next);
+         localStorage.setItem("aquaticnature-brand-theme-v2", next);
       } catch {
          // ignore storage errors
       }
@@ -283,15 +283,15 @@ export function Footer() {
                   <button
                      type="button"
                      onClick={toggleBrandTheme}
-                     title="Switch accent color between Sage Green and Blue (#1b3c8e)"
+                     title="Switch accent color between Blue (#1b3c8e) and Sage Green"
                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-foreground/15 bg-card text-foreground hover:border-brand-primary transition-all font-black uppercase text-[10px]"
                   >
                      <Palette className="w-3 h-3 text-brand-primary" />
                      <span
                         className="w-2.5 h-2.5 rounded-full border border-black/15"
-                        style={{ backgroundColor: brandTheme === "logo" ? "#1b3c8e" : "#A8D0A6" }}
+                        style={{ backgroundColor: brandTheme === "blue" ? "#1b3c8e" : "#A8D0A6" }}
                      />
-                     <span>{brandTheme === "logo" ? "Theme: Blue" : "Theme: Sage"}</span>
+                     <span>{brandTheme === "blue" ? "Theme: Blue" : "Theme: Sage"}</span>
                   </button>
                   <button
                      onClick={scrollToTop}

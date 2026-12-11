@@ -29,6 +29,20 @@ interface ContactDetailsDoc {
   whatsapp?: { primary?: string };
 }
 
+interface StateClusterItem {
+  state: string;
+  code?: string;
+}
+
+const operationalStatesFallback: StateClusterItem[] = [
+  { state: "Madhya Pradesh", code: "MP" },
+  { state: "Uttar Pradesh", code: "UP" },
+  { state: "Chhattisgarh", code: "CG" },
+  { state: "Rajasthan", code: "RJ" },
+  { state: "Maharashtra", code: "MH" },
+  { state: "Assam", code: "AS" },
+];
+
 /** Pixel-identical fallback — mirrors the values the site rendered before the swap. */
 const contactDetailsFallback: ContactDetailsDoc = {
   regionalOffice: "Shahpura Near Bansal Hospital , Bhopal 462016",
@@ -42,6 +56,7 @@ export default function Contact() {
   const [activeForm, setActiveForm] = useState<FormType>("enquiry");
 
   const [companyDocs] = useCollection<ContactDetailsDoc>("siteConfig", {}, [contactDetailsFallback]);
+  const [operationalStates] = useCollection<StateClusterItem>("operationalClusters", undefined, operationalStatesFallback);
   const details = companyDocs[0] ?? contactDetailsFallback;
 
   const whatsappNumber = details.whatsapp?.primary ?? details.phone.replace(/\D/g, "");
@@ -108,7 +123,7 @@ export default function Contact() {
                 <MapPin className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Office Address</span>
+                <span className="text-[10px] font-mono font-bold tracking-widest text-foreground/50 uppercase">Head Office Address</span>
                 <p className="text-xs sm:text-sm font-extrabold text-foreground leading-snug">
                   {details.regionalOffice}
                 </p>
@@ -139,6 +154,24 @@ export default function Contact() {
               </div>
             </div>
 
+          </div>
+
+          {/* Operational States Strip (6 States) */}
+          <div className="pt-4 border-t border-foreground/10 flex flex-col sm:flex-row sm:items-center gap-3 font-mono">
+            <span className="text-[10px] font-bold tracking-widest text-foreground/50 uppercase shrink-0">
+              Operational Presence ({operationalStates.length} States):
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {operationalStates.map((cluster) => (
+                <span
+                  key={cluster.state}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-primary/15 border border-brand-primary/30 text-[11px] font-extrabold text-foreground"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                  {cluster.state}
+                </span>
+              ))}
+            </div>
           </div>
 
         </div>

@@ -56,20 +56,20 @@
 }
 
 :root {
-  --background: oklch(0.98 0.01 280); /* Very slight cool tint on white */
+  --background: #ffffff; /* Pure white */
   --foreground: oklch(0.15 0.02 20); /* Soft dark gray-brown for text */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.15 0.02 20);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0.02 20);
-  --primary: #A8D0A6; /* Sage Green */
-  --primary-foreground: oklch(0.15 0.02 20);
+  --primary: #1b3c8e; /* Default Brand Blue */
+  --primary-foreground: #ffffff;
   --secondary: #87CEFA; /* Light Sky */
   --secondary-foreground: oklch(0.15 0.02 20);
   --muted: oklch(0.95 0 0);
   --muted-foreground: oklch(0.5 0 0);
-  --accent: #A8D0A6; /* Sage Green */
-  --accent-foreground: oklch(0.15 0.02 20);
+  --accent: #1b3c8e; /* Default Brand Blue */
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0 0);
   --input: oklch(0.92 0 0);
@@ -81,26 +81,26 @@
   --chart-5: oklch(0.269 0 0);
   --radius: 1.5rem; /* Large rounded corners */
 
-  /* Active Brand Palette (Default: Sage & Sky) */
-  --brand-primary: #A8D0A6;
-  --brand-hover: #96c494;
-  --brand-secondary: #87CEFA;
-  --brand-dark: #101827;
-  --brand-text: #3f7d4f;
-  --brand-on-primary: #101827;
-}
-
-/* Blue Theme: keeps all backgrounds, text, cards & layout identical, swapping only Sage Green accents to Blue (#1b3c8e) */
-html[data-brand-theme="logo"] {
-  --primary: #1b3c8e;
-  --primary-foreground: #ffffff;
-  --accent: #1b3c8e;
-  --accent-foreground: #ffffff;
-
+  /* Active Brand Palette (Default: Blue #1b3c8e) */
   --brand-primary: #1b3c8e;
   --brand-hover: #152f70;
+  --brand-secondary: #87CEFA;
+  --brand-dark: #101827;
   --brand-text: #1b3c8e;
   --brand-on-primary: #ffffff;
+}
+
+/* Sage Theme: optional toggle keeping backgrounds, text, cards & layout identical, swapping only Blue accents to Sage Green (#A8D0A6) */
+html[data-brand-theme="sage"] {
+  --primary: #A8D0A6;
+  --primary-foreground: oklch(0.15 0.02 20);
+  --accent: #A8D0A6;
+  --accent-foreground: oklch(0.15 0.02 20);
+
+  --brand-primary: #A8D0A6;
+  --brand-hover: #96c494;
+  --brand-text: #3f7d4f;
+  --brand-on-primary: #101827;
 }
 
 .dark {

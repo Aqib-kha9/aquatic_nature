@@ -53,7 +53,7 @@ export default function Testimonials() {
   const prev = () => setCurrent((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section className="py-12 lg:py-20 bg-background border-t border-foreground/5 overflow-hidden font-heading">
+    <section className="py-10 lg:py-16 bg-background border-t border-foreground/5 overflow-hidden font-heading">
       <div className="container mx-auto px-2 max-w-[1400px]">
         
         {/* Header */}
@@ -64,7 +64,7 @@ export default function Testimonials() {
               <span className="text-[10px] sm:text-xs font-black tracking-[0.4em] text-foreground/50 uppercase">VOICES & TESTIMONIALS</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-foreground leading-tight">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground leading-tight">
               Voices of Farmers, <span className="text-brand-secondary italic font-light">Women & Partners</span>
             </h2>
           </div>
@@ -149,16 +149,16 @@ export default function Testimonials() {
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -15 }}
                   transition={{ duration: 0.4 }}
-                  className="relative space-y-5 sm:space-y-6"
+                  className="relative space-y-4 sm:space-y-5"
                 >
-                  <h3 className="text-base sm:text-xl md:text-2xl lg:text-[28px] font-bold tracking-tight leading-snug text-foreground">
+                  <p className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold tracking-normal leading-relaxed text-foreground/90">
                      &ldquo;{testimonials[current].quote}&rdquo;
-                  </h3>
+                  </p>
 
                   {/* Authorship Row */}
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-foreground/10 pt-5 sm:pt-6">
-                     <div className="space-y-1.5">
-                        <h4 className="text-base sm:text-lg md:text-xl font-black text-foreground leading-none">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-t border-foreground/10 pt-4 sm:pt-5">
+                     <div className="space-y-1">
+                        <h4 className="text-sm sm:text-base md:text-lg font-black text-foreground leading-none">
                           {testimonials[current].name}
                         </h4>
                         <div className="flex items-center gap-2 sm:gap-3">

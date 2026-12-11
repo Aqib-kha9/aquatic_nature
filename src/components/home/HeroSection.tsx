@@ -30,7 +30,7 @@ const heroSlidesFallback: HeroSlide[] = [
     description: "2,896+ Registered Farmers • Sustainable Organic Bio-Inputs & Advisory",
     videoSrc: "/hero-agri.mp4",
     fallbackVideoSrc: "/hero-agri.mp4",
-    posterSrc: "/Agri ex (Farmer Natural Farming traning)/Picture23.jpg",
+    posterSrc: "",
     ctaText: "EXPLORE VERTICALS",
     ctaHref: "/verticals",
     moreText: "ABOUT US",
@@ -44,7 +44,7 @@ const heroSlidesFallback: HeroSlide[] = [
     description: "1,985+ Aquariums Delivered • Fish Farming, Feed & Hatchery Management",
     videoSrc: "/hero-fish.mp4",
     fallbackVideoSrc: "/hero-fish.mp4",
-    posterSrc: "/Aquacare All Type Aquariam Reletated Work/Picture57.jpg",
+    posterSrc: "",
     ctaText: "AQUACULTURE SOLUTIONS",
     ctaHref: "/verticals/aquacare",
     moreText: "CONTACT US",
@@ -58,7 +58,7 @@ const heroSlidesFallback: HeroSlide[] = [
     description: "12+ Bio-Inputs & Sea Power Organic Soil Growth Promoters",
     videoSrc: "/hero-bioinput.mp4",
     fallbackVideoSrc: "/hero-bioinput.mp4",
-    posterSrc: "/AQUATIC Nature Bio Input/Picture33.jpg",
+    posterSrc: "",
     ctaText: "BIO-INPUT SOLUTIONS",
     ctaHref: "/verticals/aquaxtract",
     moreText: "EXPLORE VERTICALS",
@@ -72,7 +72,7 @@ const heroSlidesFallback: HeroSlide[] = [
     description: "31+ NGOs & 29+ FPOs Supported • Detailed Project Reports (DPRs)",
     videoSrc: "/hero-consultancy.mp4",
     fallbackVideoSrc: "/hero-consultancy.mp4",
-    posterSrc: "/AQUACONS Baseline Survey & Monitoring/Picture10.jpg",
+    posterSrc: "",
     ctaText: "AQUACONS ADVISORY",
     ctaHref: "/verticals",
     moreText: "MEET LEADERSHIP",
@@ -112,7 +112,7 @@ export default function HeroSection() {
               loop
               muted
               playsInline
-              poster={item.posterSrc}
+              preload="auto"
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${isVideoActive ? "opacity-100 z-[1]" : "opacity-0 z-0 pointer-events-none"
                 }`}
             >
