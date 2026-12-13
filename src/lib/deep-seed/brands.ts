@@ -125,7 +125,7 @@ export const brandHeroes: BrandHeroContent[] = [
     tagline: "Aquarium Design & Hardware",
     sub: "CUSTOM TANKS • BIO-FILTERS • MEDICINES & FEED • WATER CONDITIONERS",
     desc: "Complete aquatic ecosystem solutions — from custom home & commercial aquarium designing and biofloc fish pond equipment to specialized fish healthcare medicines and maintenance contracts.",
-    logo: "/Our Domains  (Sub – Branches)/Picture211-removebg-preview.png",
+    logo: "/websitelogo/aquatic-aquacare-logo.png",
     logoAlt: "Aquatic Aquacare Logo",
     values: [
       "Custom Acrylic & Glass Tanks",

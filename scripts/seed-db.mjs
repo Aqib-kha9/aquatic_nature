@@ -251,7 +251,7 @@ console.log("============================================================\n")
 // Sanity checks against the plan's expected counts (catches accidental data edits).
 const expectations = {
   navigation: 32, // 5 main nav + 5 company + 16 important links footer + 5 socials + 1 footer copy
-  heroSlides: 4,
+  heroSlides: 6,
   stats: 4, // home StatsBar items (placement home)
   sections: 12, // home narrative blocks in page-assembly order (statsBar→clients + ecosystem + admissionsCta)
   timelineEvents: 18, // 12 about (growthTimeline) + 6 home (growthStory)
@@ -261,7 +261,7 @@ const expectations = {
   testimonials: 4,
   faqs: 11, // 6 home + 1 home support strip + 4 contact
   clients: 45, // 3 marquee rows x 15
-  projects: 6, // 3 ongoing + 3 completed home projects
+  projects: 12, // 6 ongoing + 6 completed home projects
   products: 43,
   teamMembers: 25,
   locations: 28, // 13 offices + 15 network map markers (kind: gpsMarker)

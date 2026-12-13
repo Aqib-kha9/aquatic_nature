@@ -108,11 +108,11 @@ export default function ClientsMarquee() {
         <div className="relative flex flex-col gap-8 pb-4">
 
           {/* Row 1: Clients & Partners (1 Single Row - Scrolls Left) */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between px-2">
-              <span className="text-[10px] sm:text-xs font-mono font-black uppercase tracking-[0.25em] text-foreground/50">
+          <div className="space-y-4">
+            <div className="flex items-center justify-center px-2 text-center">
+              <h3 className="text-sm sm:text-base font-heading font-black uppercase tracking-[0.2em] text-foreground  border-brand-primary pb-1">
                 Clients &amp; Partners
-              </span>
+              </h3>
             </div>
 
             <div className="relative flex overflow-hidden group">
@@ -154,11 +154,11 @@ export default function ClientsMarquee() {
           </div>
 
           {/* Row 2: Government Associations (1 Single Row - Scrolls Right) */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between px-2">
-              <span className="text-[10px] sm:text-xs font-mono font-black uppercase tracking-[0.25em] text-brand-primary">
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-center gap-3 px-2 text-center">
+              <h3 className="text-sm sm:text-base font-heading font-black uppercase tracking-[0.2em] text-brand-primary pb-1">
                 Government Affiliations &amp; Associations
-              </span>
+              </h3>
               <span className="px-3 py-0.5 rounded-full bg-brand-primary/20 text-brand-dark font-mono font-black text-[10px] uppercase">
                 {displayPartners.length} Key Bodies
               </span>

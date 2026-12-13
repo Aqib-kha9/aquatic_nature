@@ -12,6 +12,7 @@ interface ProjectItem {
    title: string;
    desc: string;
    location: string;
+   timeline?: string;
    img: string;
    highlights: string[];
    status?: "ongoing" | "completed";
@@ -24,6 +25,7 @@ const projectsFallback: ProjectItem[] = [
       title: "Women Training Center – Airajpur",
       desc: "Established a Women Training Center at Airajpur, focusing on skill development, livelihood enhancement and entrepreneurship for rural women.",
       location: "Airajpur",
+      timeline: "2025 – Present",
       img: "/images/project_placeholder.svg",
       highlights: ["Women Entrepreneurship", "Livelihood Training", "Skill Certification"],
       status: "ongoing"
@@ -34,6 +36,7 @@ const projectsFallback: ProjectItem[] = [
       title: "Impact Assessment – Jal Jeevan Mission (Bhabhra Block)",
       desc: "Conducting a comprehensive impact assessment study in Bhabhra Block under the Jal Jeevan Mission, evaluating service delivery, community outcomes and sustainability.",
       location: "Bhabhra Block",
+      timeline: "Oct 2025 – Present",
       img: "/images/project_placeholder.svg",
       highlights: ["Service Delivery Study", "Community Outcomes", "Water Sustainability"],
       status: "ongoing"
@@ -44,8 +47,42 @@ const projectsFallback: ProjectItem[] = [
       title: "Community & Rural Development Initiative – Atul Gramin Prakriti, Maihar",
       desc: "Actively working with Atul Gramin Prakriti, Maihar on community-based natural resource management and rural development activities.",
       location: "Maihar",
+      timeline: "2025 – Present",
       img: "/images/project_placeholder.svg",
       highlights: ["Natural Resource Mgmt", "Rural Development", "Community Action"],
+      status: "ongoing"
+   },
+   {
+      id: "project-ongoing-4",
+      tag: "Youth Internship",
+      title: "Internship Certification Program",
+      desc: "Launched structured Internship Certification, ensuring standardized learning outcomes, skill validation and professional recognition for participating students.",
+      location: "AQUATIC AgriX",
+      timeline: "Apr 2025 – Present",
+      img: "/images/project_placeholder.svg",
+      highlights: ["Skill Validation", "Standardized Learning", "Student Recognition"],
+      status: "ongoing"
+   },
+   {
+      id: "project-ongoing-5",
+      tag: "Consultancy & DPR",
+      title: "DPR Development & Project Planning",
+      desc: "Currently engaged in 10 Detailed Project Report (DPR) assignments across agriculture, fisheries, livelihood and rural development sectors.",
+      location: "AQUACONS",
+      timeline: "2025 – Present",
+      img: "/images/project_placeholder.svg",
+      highlights: ["10 DPR Assignments", "Fisheries & Livelihood", "Technical Planning"],
+      status: "ongoing"
+   },
+   {
+      id: "project-ongoing-6",
+      tag: "Fisheries Department",
+      title: "Fisheries & Women Livelihood Impact Assessment",
+      desc: "Conducting impact assessment of women livelihood activities in collaboration with the Fisheries Department, focusing on income generation, skill enhancement and sustainability.",
+      location: "Fisheries Vertical",
+      timeline: "Nov 2025 – Present",
+      img: "/images/project_placeholder.svg",
+      highlights: ["Fisheries Dept Advisory", "Income Generation", "Skill Enhancement"],
       status: "ongoing"
    },
    {
@@ -54,6 +91,7 @@ const projectsFallback: ProjectItem[] = [
       title: "Institutional Consultancy for 15 NGOs, 10 FPOs & 20+ SHGs",
       desc: "Completed end-to-end project planning, Detailed Project Report (DPR) preparation, impact assessment, and SOP development for partner organizations.",
       location: "AQUACONS • 49+ Districts",
+      timeline: "2023 – 2025",
       img: "/images/project_placeholder.svg",
       highlights: ["15 NGOs & 10 FPOs", "20+ SHGs Supported", "DPR & SOP Reporting"],
       status: "completed"
@@ -64,6 +102,7 @@ const projectsFallback: ProjectItem[] = [
       title: "23+ Baseline Survey & Impact Assessment Studies",
       desc: "Delivered evidence-based baseline surveys, mid-term reviews, and monitoring & evaluation reports across rural development and government schemes.",
       location: "Madhya Pradesh",
+      timeline: "2023 – 2025",
       img: "/images/project_placeholder.svg",
       highlights: ["23+ Studies Completed", "Baseline Surveys", "Evidence-Based M&E"],
       status: "completed"
@@ -74,8 +113,42 @@ const projectsFallback: ProjectItem[] = [
       title: "Natural Farming Demo Sites & Farmer Training (2,000+ Farmers)",
       desc: "Conducted field demonstrations, natural farming workshops, and capacity-building programs reaching 2,000+ farmers and 570+ students.",
       location: "AQUATIC AgriX",
+      timeline: "2024 – 2025",
       img: "/images/project_placeholder.svg",
       highlights: ["2,000+ Farmers Reached", "570+ Students Trained", "Natural Farming Demos"],
+      status: "completed"
+   },
+   {
+      id: "project-completed-104",
+      tag: "Sustainable Inputs",
+      title: "Bundelkhand Bio-Input & Soil Health Program",
+      desc: "Supplied eco-friendly bio-inputs, organic soil conditioners, and soil testing guidance to improve crop productivity across the Bundelkhand belt.",
+      location: "Bundelkhand Region",
+      timeline: "Sep 2024 – 2025",
+      img: "/images/project_placeholder.svg",
+      highlights: ["Organic Bio-Inputs", "Soil Health Guidance", "Improved Crop Yields"],
+      status: "completed"
+   },
+   {
+      id: "project-completed-105",
+      tag: "Women Enterprise",
+      title: "Mahima ALF Women-Led Food Processing Launch (7+ Products)",
+      desc: "Established women-led food processing operations and launched 7+ nutritious, hygienic value-added food products with market linkages.",
+      location: "Bhopal, MP",
+      timeline: "2025",
+      img: "/images/project_placeholder.svg",
+      highlights: ["7+ Food Products", "Women-Led Unit", "Nutrition & Packaging"],
+      status: "completed"
+   },
+   {
+      id: "project-completed-106",
+      tag: "Aquatic Solutions",
+      title: "950+ Aquarium Design & Aquatic Health Installations",
+      desc: "Completed 950+ custom aquarium design, installation, maintenance, and aquatic health advisory projects for homes, offices, and institutions.",
+      location: "AQUATIC AquaCare",
+      timeline: "Jan 2024 – 2025",
+      img: "/images/project_placeholder.svg",
+      highlights: ["950+ Services Delivered", "Homes & Institutions", "Aquatic Health Care"],
       status: "completed"
    }
 ];
@@ -200,30 +273,39 @@ export default function Events() {
                      </h2>
                   </div>
 
-                  {/* Ongoing vs Completed Switcher */}
-                  <div className="inline-flex items-center p-1.5 rounded-full bg-foreground/[0.04] border border-foreground/10 self-start md:self-auto shrink-0">
-                     <button
-                        type="button"
-                        onClick={() => setProjectTab("ongoing")}
-                        className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
-                           projectTab === "ongoing"
-                              ? "bg-brand-primary text-brand-on-primary shadow-sm"
-                              : "text-foreground/60 hover:text-foreground"
-                        }`}
-                     >
-                        Ongoing ({ongoingProjects.length})
-                     </button>
-                     <button
-                        type="button"
-                        onClick={() => setProjectTab("completed")}
-                        className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
-                           projectTab === "completed"
-                              ? "bg-brand-secondary text-brand-on-primary shadow-sm"
-                              : "text-foreground/60 hover:text-foreground"
-                        }`}
-                     >
-                        Completed ({completedProjects.length})
-                     </button>
+                  {/* Total Projects Count Badge + Ongoing / Completed Switcher */}
+                  <div className="flex flex-col items-start md:items-end gap-2.5 shrink-0">
+                     <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-brand-primary/30 bg-brand-primary/10 text-[10px] font-mono font-bold uppercase tracking-wider text-foreground/80">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-primary" />
+                        {projectTab === "ongoing"
+                           ? "10+ Active Projects Total • Showing 6 Key Highlights"
+                           : "23+ Completed Projects Total • Showing 6 Key Highlights"}
+                     </span>
+
+                     <div className="inline-flex items-center p-1.5 rounded-full bg-foreground/[0.04] border border-foreground/10">
+                        <button
+                           type="button"
+                           onClick={() => setProjectTab("ongoing")}
+                           className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
+                              projectTab === "ongoing"
+                                 ? "bg-brand-primary text-brand-on-primary shadow-sm"
+                                 : "text-foreground/60 hover:text-foreground"
+                           }`}
+                        >
+                           Ongoing ({ongoingProjects.length})
+                        </button>
+                        <button
+                           type="button"
+                           onClick={() => setProjectTab("completed")}
+                           className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all ${
+                              projectTab === "completed"
+                                 ? "bg-brand-secondary text-brand-on-primary shadow-sm"
+                                 : "text-foreground/60 hover:text-foreground"
+                           }`}
+                        >
+                           Completed ({completedProjects.length})
+                        </button>
+                     </div>
                   </div>
                </div>
 
@@ -254,17 +336,25 @@ export default function Events() {
                               </div>
                            </div>
 
-                           <div className="flex items-center justify-between">
+                           <div className="flex flex-wrap items-center justify-between gap-2">
                               <span className="text-[11px] font-mono font-bold text-foreground/60 flex items-center gap-1.5 uppercase">
-                                 <MapPin className="w-3.5 h-3.5 text-brand-primary" /> {p.location}
+                                 <MapPin className="w-3.5 h-3.5 text-brand-primary shrink-0" /> {p.location}
                               </span>
-                              <span
-                                 className={`text-[9px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full text-brand-on-primary shadow-sm ${
-                                    projectTab === "completed" ? "bg-brand-secondary" : "bg-brand-primary"
-                                 }`}
-                              >
-                                 {projectTab === "completed" ? "Completed" : "Active"}
-                              </span>
+                              <div className="flex items-center gap-2 shrink-0">
+                                 {p.timeline && (
+                                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-foreground/55">
+                                       <Clock className="w-3 h-3 text-brand-primary" />
+                                       {p.timeline}
+                                    </span>
+                                 )}
+                                 <span
+                                    className={`text-[9px] font-mono font-extrabold uppercase px-2.5 py-0.5 rounded-full text-brand-on-primary shadow-sm ${
+                                       projectTab === "completed" ? "bg-brand-secondary" : "bg-brand-primary"
+                                    }`}
+                                 >
+                                    {projectTab === "completed" ? "Completed" : "Active"}
+                                 </span>
+                              </div>
                            </div>
 
                            <h3 className="text-base sm:text-lg font-extrabold text-foreground leading-tight group-hover:text-brand-secondary transition-colors">

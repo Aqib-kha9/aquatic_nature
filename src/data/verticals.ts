@@ -150,7 +150,7 @@ export const SUBSIDIARIES: Vertical[] = [
     category: "Aquaculture",
     focusAreas: ["Custom Tank Design", "Aquarium Maintenance", "Fish Medicines & Feed", "Water Conditioners"],
     slug: "aquacare",
-    logo: "/Our Domains  (Sub – Branches)/Picture210-removebg-preview (1).png"
+    logo: "/websitelogo/aquatic-aquacare-logo.png"
   },
   {
     id: "aquavital",

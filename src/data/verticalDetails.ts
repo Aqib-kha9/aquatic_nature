@@ -880,7 +880,7 @@ export const VERTICAL_DETAILS: Record<string, VerticalDetail> = {
     name: "AQUATIC AquaCare",
     subtitle: "Complete Aquarium & Aquatic Ecosystem Solutions",
     group: "Aquarium Service",
-    logo: "/Our Domains  (Sub – Branches)/Picture210-removebg-preview (1).png",
+    logo: "/websitelogo/aquatic-aquacare-logo.png",
     eyebrow: "950+ Installations • Design • Maintenance • Aquatic Health",
     tagline: "Complete Aquarium Design, Manufacturing, Maintenance & Fish Care",
     aboutHeading: "About AQUATIC AquaCare",

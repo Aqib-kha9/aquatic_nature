@@ -877,6 +877,7 @@ export const FORM_SCHEMAS: Record<string, CollectionFormSchema> = {
       f("tag", "Tag / Category", "text", { placeholder: "e.g. Women Livelihood" }),
       f("title", "Title", "text"),
       f("location", "Location / Vertical", "text", { placeholder: "e.g. Bhopal, MP" }),
+      f("timeline", "Timeline / Duration", "text", { placeholder: "e.g. 2025 – Present" }),
       f("desc", "Description", "textarea", { rows: 3 }),
       f("img", "Project Image", "image"),
       f("highlights", "Highlights", "list"),

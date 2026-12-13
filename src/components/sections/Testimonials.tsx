@@ -71,12 +71,12 @@ export default function Testimonials() {
         </div>
 
         {/* Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center relative px-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center relative px-2">
           
-          {/* Left Column: Balanced Portrait Container */}
-          <div className="lg:col-span-5">
-             <div className="relative group max-w-[420px]">
-                <div className="absolute -inset-2 sm:-inset-3 border border-brand-primary/20 rounded-[15px] group-hover:scale-[1.02] transition-transform duration-700" />
+          {/* Left Column: Compact Portrait Container */}
+          <div className="lg:col-span-3 flex justify-center lg:justify-start">
+             <div className="relative group w-full max-w-[180px] sm:max-w-[220px]">
+                <div className="absolute -inset-2 border border-brand-primary/20 rounded-[15px] group-hover:scale-[1.02] transition-transform duration-700" />
 
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -85,7 +85,7 @@ export default function Testimonials() {
                     animate={{ opacity: 1, scale: 1, x: 0 }}
                     exit={{ opacity: 0, scale: 1.02, x: 10 }}
                     transition={{ duration: 0.4 }}
-                    className="relative w-full aspect-[4/3] sm:aspect-[4/3.5] max-h-[240px] sm:max-h-[340px] rounded-[15px] overflow-hidden shadow-xl bg-card z-10 border border-foreground/10"
+                    className="relative w-full aspect-square max-h-[180px] sm:max-h-[220px] rounded-[15px] overflow-hidden shadow-lg bg-card z-10 border border-foreground/10"
                   >
                     <Image 
                        src={testimonials[current].img} 
@@ -100,7 +100,7 @@ export default function Testimonials() {
           </div>
 
           {/* Right Column: Quote + Top Avatars Navigation Bar */}
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <div className="lg:col-span-9 flex flex-col justify-center">
 
              {/* ── Top Reviewer Avatars Navigation Bar ── */}
              <div className="flex items-center justify-between gap-4 mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-foreground/10">

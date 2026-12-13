@@ -42,8 +42,8 @@ const heroSlidesFallback: HeroSlide[] = [
     titleLine1: "Sustaining",
     titleLine2: "Aquatic Life.",
     description: "1,985+ Aquariums Delivered • Fish Farming, Feed & Hatchery Management",
-    videoSrc: "/hero-fish.mp4",
-    fallbackVideoSrc: "/hero-fish.mp4",
+    videoSrc: "/2.mp4",
+    fallbackVideoSrc: "/2.mp4",
     posterSrc: "",
     ctaText: "AQUACULTURE SOLUTIONS",
     ctaHref: "/verticals/aquacare",
@@ -56,8 +56,8 @@ const heroSlidesFallback: HeroSlide[] = [
     titleLine1: "Nurturing",
     titleLine2: "Soil Health.",
     description: "12+ Bio-Inputs & Sea Power Organic Soil Growth Promoters",
-    videoSrc: "/hero-bioinput.mp4",
-    fallbackVideoSrc: "/hero-bioinput.mp4",
+    videoSrc: "/3.mp4",
+    fallbackVideoSrc: "/3.mp4",
     posterSrc: "",
     ctaText: "BIO-INPUT SOLUTIONS",
     ctaHref: "/verticals/aquaxtract",
@@ -66,17 +66,45 @@ const heroSlidesFallback: HeroSlide[] = [
   },
   {
     id: "04",
-    categoryLabel: "RESEARCH & AQUACONS",
-    titleLine1: "Delivering",
-    titleLine2: "AQUACONS.",
-    description: "31+ NGOs & 29+ FPOs Supported • Detailed Project Reports (DPRs)",
-    videoSrc: "/hero-consultancy.mp4",
-    fallbackVideoSrc: "/hero-consultancy.mp4",
+    categoryLabel: "SUSTAINABLE WATER CONSERVATION",
+    titleLine1: "Conserving",
+    titleLine2: "Water Life.",
+    description: "Watershed Restoration, Pond Ecology & Sustainable Water Resource Management",
+    videoSrc: "/4.mp4",
+    fallbackVideoSrc: "/4.mp4",
     posterSrc: "",
-    ctaText: "AQUACONS ADVISORY",
+    ctaText: "EXPLORE VERTICALS",
     ctaHref: "/verticals",
-    moreText: "MEET LEADERSHIP",
-    moreHref: "/team",
+    moreText: "CONTACT US",
+    moreHref: "/contact",
+  },
+  {
+    id: "05",
+    categoryLabel: "SUSTAINABLE LIVELIHOODS IN ANIMAL",
+    titleLine1: "Sustainable",
+    titleLine2: "Animal Care.",
+    description: "Dairy, Livestock Nutrition & Rural Animal Husbandry Livelihood Programs",
+    videoSrc: "/5.mp4",
+    fallbackVideoSrc: "/5.mp4",
+    posterSrc: "",
+    ctaText: "EXPLORE VERTICALS",
+    ctaHref: "/verticals",
+    moreText: "CONTACT US",
+    moreHref: "/contact",
+  },
+  {
+    id: "06",
+    categoryLabel: "FISH FARMING MANAGEMENT",
+    titleLine1: "Fish Farming",
+    titleLine2: "Management.",
+    description: "Seed Distribution, Pond Advisory, Water Quality & Yield Optimization",
+    videoSrc: "/6.mp4",
+    fallbackVideoSrc: "/6.mp4",
+    posterSrc: "",
+    ctaText: "FISH FARMING SOLUTIONS",
+    ctaHref: "/verticals/aquavex",
+    moreText: "EXPLORE VERTICALS",
+    moreHref: "/verticals",
   },
 
 ];
@@ -92,7 +120,7 @@ export default function HeroSection() {
       setActiveIdx((prev) => (prev + 1) % heroSlides.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [heroSlides.length]);
 
   const currentIdx = activeIdx >= heroSlides.length ? 0 : activeIdx;
   const slide = heroSlides[currentIdx];
