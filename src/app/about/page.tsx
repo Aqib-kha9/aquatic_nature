@@ -422,31 +422,16 @@ export default function AboutPage() {
         </div>
 
         {/* FULL-WIDTH VIDEO PLAYER CONTAINER */}
-        <div className="relative w-full rounded-[20px] overflow-hidden border-2 border-emerald-600/40 shadow-xl bg-black h-[300px] sm:h-[420px] lg:h-[480px] group">
+        <div className="relative w-full rounded-[20px] overflow-hidden border-2 border-brand-primary/40 shadow-xl bg-black h-[300px] sm:h-[420px] lg:h-[480px] group">
           <video
-            autoPlay
-            loop
-            muted
+            controls
             playsInline
+            preload="metadata"
             className="w-full h-full object-cover"
           >
-            <source src="/hero-consultancy.mp4" type="video/mp4" />
+            <source src="/VN20261214_150424.mp4" type="video/mp4" />
             Your browser does not support video playback.
           </video>
-
-          {/* Video Overlay Bottom Caption Bar */}
-          <div className="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-t from-black/95 via-black/60 to-transparent p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono pointer-events-none">
-            <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase text-brand-primary tracking-widest">DR. ANKIT R. UPADHYAY • CHAIRMAN & FOUNDER</span>
-              <h4 className="text-base sm:text-xl font-black font-heading text-white">“Building Sustainable Aquatic Ecosystems For Rural India”</h4>
-            </div>
-            <Link
-              href="/team"
-              className="pointer-events-auto px-6 py-3 rounded-full bg-brand-primary hover:bg-brand-hover text-brand-on-primary font-black text-xs uppercase tracking-wider transition-transform hover:scale-105 shrink-0 shadow-md"
-            >
-              MEET LEADERSHIP TEAM →
-            </Link>
-          </div>
         </div>
       </section>
 
