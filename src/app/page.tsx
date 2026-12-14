@@ -1,4 +1,5 @@
 import Hero from "@/components/sections/Hero";
+import NewsTicker from "@/components/sections/NewsTicker";
 import StatsBar from "@/components/sections/StatsBar";
 import ClientsMarquee from "@/components/sections/ClientsMarquee";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
@@ -16,6 +17,7 @@ export default function Home() {
  return (
  <div className="flex flex-col w-full min-h-screen bg-background text-foreground font-sans overflow-hidden">
  <div id="home"><Hero /></div>
+ <NewsTicker />
  <StatsBar />
  <div id="about">
  <WhyChooseUs />

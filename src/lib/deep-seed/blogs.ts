@@ -32,6 +32,21 @@ export interface BlogPostSeed {
 
 export const blogPosts: BlogPostSeed[] = [
   {
+    id: "blog-aqua-connect-vol-10",
+    slug: "aqua-connect-volume-10-2026-call-for-research-papers",
+    title: "AQUA CONNect – Volume 10 (2026): Call for Research Papers",
+    category: "News and Event",
+    excerpt:
+      "Inviting original research papers, field case studies, and technical articles on sustainable aquaculture, bio-inputs, water conservation, and rural development for AQUA CONNect Volume 10 (2026).",
+    content:
+      "AQUATIC Nature Private Limited invites researchers, academicians, field practitioners, NGOs, and agricultural/fisheries students to contribute original manuscripts and applied field insights to AQUA CONNect – Volume 10 (2026).\n\nFocus Themes:\n• Sustainable Aquaculture & Pond Ecosystem Management\n• Organic Bio-Inputs, Soil Diagnostics & Circular Waste-to-Wealth\n• Watershed Conservation, Community Livelihoods & Women-Led Enterprises\n• Evidence-Based DPR Planning & Rural Impact Assessments\n\nFor submission guidelines and editorial queries, contact our editorial team via projects@aquaticnature.in or support@aquaticnature.in.",
+    coverImage: "/images/project_placeholder.svg",
+    author: "AQUATIC Nature Editorial Board",
+    publishedDate: "2026-12-01",
+    readTime: "Call for Papers",
+    featured: false,
+  },
+  {
     id: "blog-eoi-water-bodies-mp",
     slug: "eoi-water-bodies-survey-livelihood-assessment-mp",
     title: "EOI – Water Bodies Survey & Livelihood Assessment (MP)",
