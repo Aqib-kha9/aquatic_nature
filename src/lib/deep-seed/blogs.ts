@@ -32,6 +32,21 @@ export interface BlogPostSeed {
 
 export const blogPosts: BlogPostSeed[] = [
   {
+    id: "blog-eoi-water-bodies-mp",
+    slug: "eoi-water-bodies-survey-livelihood-assessment-mp",
+    title: "EOI – Water Bodies Survey & Livelihood Assessment (MP)",
+    category: "News and Event",
+    excerpt:
+      "Evaluation and Selection Criteria • December 5, 2026 — Survey, GPS mapping, technical assessment & livelihood potential study across 5 MP districts (Dindori, Mandla, Chhindwara, Sheopur, Shivpuri). Last date: 14.12.2026.",
+    content:
+      "Published By: AQUATIC Nature Pvt. Ltd. Admin | Evaluation and Selection Criteria | December 5, 2026\n\nAQUATIC Nature Pvt. Ltd. Madhya Pradesh ke 5 districts (Dindori, Mandla, Chhindwara, Sheopur, Shivpuri) mein unused/underutilized water bodies ka survey, GPS mapping, technical assessment aur livelihood potential study karwana chahta hai. Focus Baiga, Bharia aur Sahariya PVTG communities par hai.\n\nEligible Organizations: NGOs, Societies, Trusts, Section 8, Pvt Ltd, FPOs, Cooperatives etc.\n\nScope of Work (Kaam): Water bodies identify karna, condition check karna, fisheries/aquaculture potential dekhna, community assessment, reports banana.\n\nSubmission Details:\n• Fee: ₹1,500 (Non-refundable)\n• Last Date: 14.12.2026\n• Email: projects@aquaticnature.in",
+    coverImage: "/images/eoi-water-bodies-mp-2026.jpg",
+    author: "AQUATIC Nature Pvt. Ltd. Admin",
+    publishedDate: "2026-12-05",
+    readTime: "EOI Notice",
+    featured: true,
+  },
+  {
     id: "blog-1",
     slug: "farmer-natural-farming-training-bundelkhand",
     title: "Natural Farming & Bio-Input Training Across Bundelkhand Clusters",
@@ -44,7 +59,7 @@ export const blogPosts: BlogPostSeed[] = [
     author: "AQUATIC Nature Field Desk",
     publishedDate: "2026-11-18",
     readTime: "4 min read",
-    featured: true,
+    featured: false,
   },
   {
     id: "blog-2",

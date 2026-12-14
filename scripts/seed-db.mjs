@@ -257,7 +257,7 @@ const expectations = {
   timelineEvents: 18, // 12 about (growthTimeline) + 6 home (growthStory)
   brands: 6, // 5 brand heroes + 1 brandDirectory config doc
   galleryItems: 1, // 1 empty galleryDirectory config doc (media & filters managed from admin)
-  blogs: 5, // 1 blogDirectory config doc + 4 starter posts across categories
+  blogs: 6, // 1 blogDirectory config doc + 5 starter posts across categories
   testimonials: 4,
   faqs: 11, // 6 home + 1 home support strip + 4 contact
   clients: 45, // 3 marquee rows x 15
